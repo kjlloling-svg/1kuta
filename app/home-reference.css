@@ -19,7 +19,7 @@ html body .reference-hero .hero-search input::placeholder{color:#486b59;opacity:
 html body .kuta-welcome.reference-hero .hero-search button{flex:none;width:auto;min-height:48px;padding:12px 24px;border:0;border-radius:8px;background:#006b40;color:#fff;box-shadow:none;font-size:16px}
 html body .kuta-welcome.reference-hero .hero-search button:hover{background:#005332}
 .hero-archive-stats{display:flex;flex-wrap:wrap;gap:40px;margin:28px 0 0;padding-top:24px;border-top:1px solid var(--line)}
-.hero-archive-stats>div{display:flex;flex-direction:column-reverse;gap:4px}
+.hero-archive-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
 .hero-archive-stats dt{font-size:13px;line-height:1.5;color:var(--hero-muted)}
 .hero-archive-stats dd{margin:0;font-size:34px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;color:var(--hero-ink)}
 .hero-stats-unavailable{margin:18px 0 0;font-size:13px;color:var(--hero-muted)}
