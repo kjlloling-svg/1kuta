@@ -1,6 +1,6 @@
 import {currentResearchYear} from '@/lib/record-validation';
 import { NextRequest } from 'next/server';
-import { ensurePrograms, publicPaper, searchPapers } from '@/lib/archive';
+import { ensurePrograms, searchPapers } from '@/lib/archive';
 import { adminMutation, fail, json } from '@/lib/api';
 import { readPaperInput, savePaper } from '@/lib/paper-input';
 import { getCurrentUser } from '@/lib/auth';
@@ -12,7 +12,7 @@ export async function GET(request:NextRequest){
     const user=await getCurrentUser();
     const access=user?.role||'guest';
     const result=await searchPapers({verifiedOnly:s.get('collection')==='verified',q:s.get('q')||'',author:s.get('author')||'',program:s.get('program')||'',year:Number.isInteger(year)&&year>=2009&&year<=currentResearchYear()?year:undefined,keyword:s.get('keyword')||'',page:Number.isInteger(page)?page:1,sort:s.get('sort')||'',access});
-    return json({...result,papers:await Promise.all(result.papers.map(p=>publicPaper(p,access)))});
+    return json(result);
   }catch(e){return fail(e);}
 }
 export async function POST(request:NextRequest){

@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {getCurrentUser} from '@/lib/auth';
 import {archiveFilter} from '@/lib/archive-filter';
-import {publicPaper,searchPapers} from '@/lib/archive';
+import {searchPapers} from '@/lib/archive';
 import {archiveYears} from '@/lib/year-summary';
 import {ArchiveExplorer} from '@/components/archive-explorer';
 import {DataError} from '@/components/data-state';
@@ -17,8 +17,7 @@ export default async function Research({searchParams}:{searchParams:Promise<Reco
      searchPapers({...filter,year:Number(filter.year)||undefined,verifiedOnly:true}),
      archiveYears()
    ]);
-   const papers=await Promise.all(records.papers.map(paper=>publicPaper(paper,'guest')));
-   data={initial:{papers,total:records.total,pages:records.pages},years:years.filter(year=>year.count>0).map(year=>year.year)};
+   data={initial:{papers:records.papers,total:records.total,pages:records.pages},years:years.filter(year=>year.count>0).map(year=>year.year)};
  }catch{console.error('Archive results could not be loaded');}
  return <main id="main" className="page-main collection-page"><div className="wrap">
   <div className="page-intro"><h1>Research papers</h1><p>Search verified campus research by title, author, or keyword.</p></div>

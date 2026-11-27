@@ -2,6 +2,7 @@ import {SESSION_COOKIE,SESSION_SECONDS,sessionUser,deleteSession} from './school
 import {limited} from './rate-limit.mjs';
 import { createHmac } from 'node:crypto';
 import { cookies } from 'next/headers';
+import {cache} from 'react';
 
 export {SESSION_COOKIE,SESSION_SECONDS};
 
@@ -21,9 +22,9 @@ export function sameOrigin(request: Request) {
 }
 
 export function randomHex(length=32) { const bytes=new Uint8Array(length);crypto.getRandomValues(bytes);return hex(bytes); }
-export async function getCurrentUser() {
+export const getCurrentUser = cache(async function getCurrentUser() {
  return await sessionUser((await cookies()).get(SESSION_COOKIE)?.value) as {id:string;email:string;role:'admin'|'public';name:string;picture:string|null}|null;
-}
+});
 export async function requireAdmin(){const user=await getCurrentUser();return user?.role==='admin'?user:null;}
 
 export async function clearSession(){await deleteSession((await cookies()).get(SESSION_COOKIE)?.value);}

@@ -1,4 +1,5 @@
 import {KutaLogo} from '@/components/kuta-logo';
+import {ArrowDown, MapPin} from 'lucide-react';
 export const metadata = {alternates:{canonical:'/'}};
 import {ResearchLearning} from '@/components/research-learning';
 import './research-learning.css';
@@ -9,14 +10,40 @@ import { ArchiveStats } from '@/components/archive-stats';
 import { PaperCard } from '@/components/paper-card';
 import { DataError, EmptyPapers } from '@/components/data-state';
 export const dynamic='force-dynamic';
-export default async function Home() {
- let recent: Awaited<ReturnType<typeof recentPapers>>=[],failed=false;
- try { recent=await recentPapers(); } catch (e) { console.error('Archive home query failed',e); failed=true; }
- return <><main id="main" className="home-page"><section className="kuta-welcome reference-hero" aria-labelledby="kuta-title"><div className="wrap reference-hero-card"><div className="hero-fort-photo" aria-hidden="true"/><div className="reference-hero-copy"><h1 id="kuta-title">Knowledge &amp; <span>Universal Technology Archive</span></h1><HomeSearch/><ArchiveStats variant="hero"/></div><figure className="reference-hero-art"><KutaLogo className="hero-logo" priority/></figure></div></section>
+async function RecentRecords() {
+ let papers:Awaited<ReturnType<typeof recentPapers>>;
+ try {
+  papers=await recentPapers();
+ } catch (error) {
+  console.error('Archive home query failed',error);
+  return <DataError/>;
+ }
+ return papers.length
+  ? <div className="paper-grid">{papers.map(paper=><PaperCard key={paper.id} paper={paper}/>)}</div>
+  : <EmptyPapers/>;
+}
+
+export default function Home() {
+ return <main id="main" className="home-page">
+ <section className="kuta-welcome reference-hero" aria-labelledby="kuta-title">
+  <div className="wrap reference-hero-card">
+   <div className="hero-fort-photo" aria-hidden="true"/>
+   <div className="reference-hero-copy">
+    <h1 id="kuta-title">Knowledge &amp; Universal Technology Archive</h1>
+    <HomeSearch/>
+    <a className="hero-recent-link" href="#recent-research">Browse recent research <ArrowDown size={16} aria-hidden="true"/></a>
+    <ArchiveStats variant="hero"/>
+   </div>
+   <figure className="reference-hero-art">
+    <div className="hero-archive-frame"><KutaLogo className="hero-logo" priority/></div>
+    <figcaption><MapPin size={15} aria-hidden="true"/> Gumaca, Quezon</figcaption>
+   </figure>
+  </div>
+ </section>
  <ResearchLearning/>
  <section className="section how-it-works" aria-labelledby="how-title"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">A SIMPLE PATH TO DISCOVERY</p><h2 id="how-title">How it works</h2></div></div><ol className="how-steps"><li><span aria-hidden="true">01</span><h3>Search</h3><p>Find research by title, author, program, or keyword.</p></li><li><span aria-hidden="true">02</span><h3>Read the abstract</h3><p>Sign in to read available research abstracts.</p></li><li><span aria-hidden="true">03</span><h3>Cite</h3><p>Sign in to access the citation tools on a paper.</p></li></ol></div></section>
- <section className="section recent-section"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">LATEST IN THE COLLECTION</p><h2>Recently archived research</h2><p>Records are shown here after their metadata has been verified and added.</p></div></div>{failed?<DataError/>:recent.length?<div className="paper-grid">{recent.map(p=><PaperCard key={p.id} paper={p}/>)}</div>:<EmptyPapers/>}</div></section>
- <section className="purpose-band"><div className="wrap purpose-inner"><div><p className="eyebrow">ABOUT THE PROJECT</p><h2>A home for campus research, past and future.</h2></div><p>This digital archive is designed to make SLSU Gumaca research easier to organize, find, and reference. It is a student research project; publication of institutional records requires verification and authorization.</p><Link className="button button-light" href="/about">About the archive</Link></div></section></main></>;
+ <section className="section recent-section" aria-labelledby="recent-research"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">LATEST IN THE COLLECTION</p><h2 id="recent-research" tabIndex={-1}>Recently archived research</h2><p>Records are shown here after their metadata has been verified and added.</p></div></div><RecentRecords/></div></section>
+ <section className="purpose-band"><div className="wrap purpose-inner"><div><p className="eyebrow">ABOUT THE PROJECT</p><h2>A home for campus research, past and future.</h2></div><p>This digital archive is designed to make SLSU Gumaca research easier to organize, find, and reference. It is a student research project; publication of institutional records requires verification and authorization.</p><Link className="button button-light" href="/about">About the archive</Link></div></section></main>;
 }
 
 

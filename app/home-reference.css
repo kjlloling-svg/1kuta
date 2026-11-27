@@ -5,13 +5,13 @@ html[data-theme="dark"] .reference-hero{--hero-canvas:#0b1a12;--hero-ink:#f2faf5
 html body .reference-hero{--landing-logo-height:clamp(168px,14.7vw,238px);padding:28px 0 32px}
 html body .reference-hero-card,html body .reference-footer>.wrap{width:min(1190px,calc(100% - 40px))}
 /* The logo side settles into its original canvas so the blue tassel keeps its contrast. */
-html body .reference-hero-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:clamp(40px,4vw,80px);align-items:center;min-height:360px;padding:clamp(40px,4vw,72px);border-radius:12px;color:var(--hero-ink);overflow:hidden}
-.hero-fort-photo{position:absolute;inset:0 0 0 42%;z-index:0;pointer-events:none;background:url('/assets/kuta-locality.webp') right center/auto 220% no-repeat;mix-blend-mode:multiply;opacity:.08;mask-image:linear-gradient(to right,transparent,#000 65%)}
-html[data-theme="dark"] .hero-fort-photo{opacity:.65}
-@media(prefers-color-scheme:dark){html:not([data-theme]) .hero-fort-photo{opacity:.65}}
+html body .reference-hero-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:clamp(40px,4vw,80px);align-items:center;min-height:clamp(465px,36vw,520px);padding:clamp(40px,4vw,72px);border-radius:12px;color:var(--hero-ink);overflow:hidden}
+.hero-fort-photo{position:absolute;inset:0 0 0 42%;z-index:0;pointer-events:none;background:url('/assets/kuta-locality.webp') right center/auto 176% no-repeat;opacity:.16;mask-image:linear-gradient(to right,transparent,#000 75%)}
+html[data-theme="dark"] .hero-fort-photo{opacity:.13}
+@media(prefers-color-scheme:dark){html:not([data-theme]) .hero-fort-photo{opacity:.13}}
 .reference-hero-copy,.reference-hero-art{position:relative;z-index:1;min-width:0}
 html body .reference-hero h1{font-size:var(--type-display);max-width:20ch;font-weight:700;line-height:1.06;letter-spacing:-.04em;color:var(--hero-ink);margin:0 0 32px}
-.reference-hero h1>span{display:block;text-wrap:balance}
+.reference-hero h1{text-wrap:balance}
 html body .reference-hero .hero-search{display:flex;flex-wrap:nowrap;gap:12px;width:100%;max-width:720px;padding:10px 10px 10px 18px;background:var(--search-surface);color:var(--search-ink);border:0;border-radius:12px;box-shadow:none}
 .reference-hero .hero-search svg{flex:none;color:var(--search-muted)}
 html body .reference-hero .hero-search input{flex:1;min-width:0;width:auto;min-height:48px;padding:6px 0;background:transparent;border:0;border-radius:0;color:var(--search-ink);box-shadow:none;font-size:var(--type-body)}
@@ -25,7 +25,15 @@ html body .kuta-welcome.reference-hero .hero-search button:hover{background:var(
 .hero-stats-unavailable{margin:18px 0 0;font-size:var(--type-small);color:var(--hero-muted)}
 html body .reference-hero-art{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 html body .home-page .reference-hero .hero-logo{--kuta-logo-height:var(--landing-logo-height)}
-.reference-hero-art figcaption{font-size:var(--type-body);line-height:1.6;color:var(--hero-muted);max-width:32ch}
+.hero-archive-frame{position:relative;padding:12px 26px}
+.hero-archive-frame::before,.hero-archive-frame::after{content:"";position:absolute;width:28px;height:28px;border:solid var(--green);opacity:.6;pointer-events:none}
+.hero-archive-frame::before{top:0;left:0;border-width:1px 0 0 1px}
+.hero-archive-frame::after{right:0;bottom:0;border-width:0 1px 1px 0}
+.reference-hero-art figcaption{display:flex;align-items:center;gap:6px;font-size:var(--type-small);line-height:1.6;color:var(--hero-ink)}
+.hero-recent-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;color:var(--hero-ink);font-size:var(--type-small);font-weight:600}
+.hero-recent-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.hero-recent-link + .hero-archive-stats{margin-top:12px}
+#recent-research{scroll-margin-top:calc(var(--header-stack, 88px) + 20px)}
 html body .reference-footer{background:var(--surface)!important;color:var(--ink);padding:32px 0 16px;box-shadow:none;content-visibility:visible}
 html body .reference-footer .footer-grid{display:grid;grid-template-columns:2fr repeat(2,minmax(0,1fr));gap:48px}
 .footer-kuta-brand{display:inline-flex;align-items:center;gap:12px;min-height:44px}
@@ -46,7 +54,7 @@ html body .reference-footer .footer-bottom{display:flex;align-items:center;justi
 @media(max-width:639px){
   html body .reference-hero{--landing-logo-height:clamp(84px,25.2vw,118px);padding-top:16px}
   html body .reference-hero-card{width:calc(100% - 28px);grid-template-columns:1fr;min-height:0;gap:24px;padding:28px 20px}
-  .hero-fort-photo{inset:45% 0 0;background-size:auto 180%;mask-image:linear-gradient(to bottom,transparent,#000 70%)}
+  .hero-fort-photo{inset:0 0 auto 23%;height:175px;background-size:auto 195%;mask-image:radial-gradient(ellipse at top right,#000 20%,transparent 80%)}
   html body .reference-hero h1{font-size:var(--type-display);max-width:100%;margin-bottom:24px}
   html body .reference-hero .hero-search{flex-wrap:nowrap;padding:8px;gap:8px}
   html body .reference-hero .hero-search input{font-size:var(--type-body);width:auto}
@@ -54,6 +62,9 @@ html body .reference-footer .footer-bottom{display:flex;align-items:center;justi
   .hero-archive-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;padding-top:20px}
   .hero-archive-stats dd{font-size:var(--type-heading)}
   html body .reference-hero-art{gap:10px}
+  .hero-archive-frame{padding:3px 12px}
+  .hero-archive-frame::before,.hero-archive-frame::after{width:16px;height:16px}
+  .hero-archive-stats:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
   .reference-hero-art figcaption{font-size:var(--type-small)}
   html body .reference-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .footer-intro{grid-column:1/-1}

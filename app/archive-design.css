@@ -108,15 +108,15 @@ html body .auth-card .register-action{border:1px solid var(--line);padding:10px 
 
 :root{--search-surface:#f2faf5;--search-ink:#163526;--search-muted:#496354}
 html body .reference-hero-card{background:var(--bg)}
-html body .reference-hero h1{font:500 var(--type-display)/1.12 var(--font-display),Georgia,serif;letter-spacing:-1px;max-width:25ch;margin-bottom:24px}
+html body .home-page .reference-hero h1{font:500 clamp(40px,3.7vw,54px)/1.08 var(--font-display),Georgia,serif;letter-spacing:-1px;max-width:25ch;margin-bottom:24px}
 html body .reference-hero .hero-search{border:1px solid var(--line);border-radius:var(--radius)}
 html body .reference-hero .hero-search input{min-height:48px}
 html body .reference-hero+.research-learning{padding-top:32px}
 html body .footer nav a{display:flex;align-items:center}
 @media(max-width:767px){
  html body .reference-hero-card{display:grid;grid-template-columns:1fr;gap:16px;padding:24px 18px}
- html body .reference-hero-art{grid-row:1;align-items:flex-start}
- html body .reference-hero h1{margin:0 0 18px}
+ html body .reference-hero-art{grid-row:1;flex-direction:row;justify-content:space-between;align-items:center}
+ html body .home-page .reference-hero h1{margin:0 0 18px}
  html body .reference-hero .hero-search{padding:6px;gap:6px}
  .hero-archive-stats{gap:12px 18px;margin-top:18px;padding-top:16px}
  html body .header-inner .brand-text{display:flex;flex-direction:column}

@@ -7,8 +7,11 @@ export type PaperAuthor=AuthorDTO;
 export type SearchFilters = {verifiedOnly?:boolean;q?:string;author?:string;keyword?:string;program?:string;year?:number;page?:number;sort?:string;access?:PaperAccess};
 export const database = () => { if(!env.DB) throw new Error('Archive database is unavailable'); return env.DB as unknown as D1Database; };
 const from = 'FROM research_papers p JOIN programs g ON g.id=p.program_id';
-const baseFields = `p.id,p.slug,p.title,p.keywords,p.year,p.paper_type,p.created_at,p.status,g.slug AS program_slug,g.name AS program_name,g.major,
-  (SELECT group_concat(name, ', ') FROM (SELECT a.name FROM research_paper_authors pa JOIN authors a ON a.id=pa.author_id WHERE pa.paper_id=p.id ORDER BY pa.position)) AS authors`;
+const baseFields = 'p.id,p.slug,p.title,p.keywords,p.year,p.paper_type,p.created_at,p.status,g.slug AS program_slug,g.name AS program_name,g.major';
+const orderedAuthors = 'FROM research_paper_authors pa JOIN authors a ON a.id=pa.author_id WHERE pa.paper_id=p.id ORDER BY pa.position,a.id';
+const authorNames = `(SELECT group_concat(name, ', ') FROM (SELECT a.name ${orderedAuthors})) AS authors`;
+const authorDetails = `(SELECT json_group_array(json_object('name',name,'given_name',given_name,'family_name',family_name,'suffix',suffix))
+  FROM (SELECT a.name,a.given_name,a.family_name,a.suffix ${orderedAuthors})) AS author_details`;
 const fieldsFor=(access:PaperAccess)=>baseFields+((access==='public'||access==='admin')?',p.abstract':'')+(access==='admin'?',p.file_name':'');
 const paperStatuses=(access?:PaperAccess)=>access==='admin'?'1=1':"p.status IN ('verified','demo')";
 const paperQueryMatch=`p.title LIKE ? OR p.keywords LIKE ? OR EXISTS (SELECT 1 FROM research_paper_authors pa JOIN authors a ON a.id=pa.author_id WHERE pa.paper_id=p.id AND a.name LIKE ?)`;
@@ -17,10 +20,13 @@ const queryBinds=(query:string,count:number)=>Array<string>(count).fill(`%${quer
 export {normalizeKeywords as keywordsOf} from './keywords.mjs';
 import {normalizeKeywords as keywordsOf} from './keywords.mjs';
 export async function stats() {
-  const result=await database().prepare("SELECT COUNT(*) AS papers, COUNT(DISTINCT year) AS years,MIN(year) AS first_year,MAX(year) AS last_year FROM research_papers WHERE status='verified'").first<{papers:number;years:number;first_year:number|null;last_year:number|null}>();
-  const author=await database().prepare("SELECT COUNT(DISTINCT pa.author_id) AS authors FROM research_paper_authors pa JOIN research_papers p ON p.id=pa.paper_id WHERE p.status='verified'").first<{authors:number}>();
+  const result=await database().prepare(`SELECT COUNT(*) AS papers, COUNT(DISTINCT year) AS years,
+    MIN(year) AS first_year, MAX(year) AS last_year,
+    (SELECT COUNT(DISTINCT pa.author_id) FROM research_paper_authors pa
+     JOIN research_papers p ON p.id=pa.paper_id WHERE p.status='verified') AS authors
+    FROM research_papers WHERE status='verified'`).first<{papers:number;years:number;first_year:number|null;last_year:number|null;authors:number}>();
   const range=result?.first_year==null?null:result.first_year===result.last_year?String(result.first_year):result.first_year+'–'+result.last_year;
-  return {papers:result?.papers??0,years:result?.years??0,authors:author?.authors??0,range};
+  return {papers:result?.papers??0,years:result?.years??0,authors:result?.authors??0,range};
 }
 export async function searchPapers(filters:SearchFilters) {
   const clauses=[filters.verifiedOnly?"p.status='verified'":paperStatuses(filters.access)];
@@ -36,11 +42,22 @@ export async function searchPapers(filters:SearchFilters) {
   if(term(filters.author))add('EXISTS (SELECT 1 FROM research_paper_authors pa JOIN authors a ON a.id=pa.author_id WHERE pa.paper_id=p.id AND a.name LIKE ?)',`%${term(filters.author)}%`);
   if(term(filters.keyword))add('p.keywords LIKE ?',`%${term(filters.keyword)}%`);
   const where=` WHERE ${clauses.join(' AND ')}`;
-  const count=await database().prepare(`SELECT COUNT(*) AS total ${from}${where}`).bind(...binds).first<{total:number}>();
   const page=Math.max(1,Math.min(10000,filters.page||1));
   const order=filters.sort==='oldest'?'p.year ASC,p.title ASC':filters.sort==='recent'?'p.created_at DESC,p.id DESC':'p.year DESC,p.title ASC';
-  const rows=await database().prepare(`SELECT ${fieldsFor(filters.access||'guest')} ${from}${where} ORDER BY ${order} LIMIT 12 OFFSET ?`).bind(...binds,(page-1)*12).all<Paper>();
-  return {papers:rows.results.map(row=>toPaperDTO(row,filters.access)),total:count?.total??0,page,pages:Math.ceil((count?.total??0)/12)};
+  const access=filters.access??'guest';
+  const db=database();
+  const [count,rows]=await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS total ${from}${where}`).bind(...binds).first<{total:number}>(),
+    db.prepare(`SELECT ${fieldsFor(access)},${authorDetails} ${from}${where} ORDER BY ${order} LIMIT 12 OFFSET ?`)
+      .bind(...binds,(page-1)*12).all<Paper & {author_details:string}>()
+  ]);
+  const papers=rows.results.map(row=>{
+    const paper=toPaperDTO(row,access);
+    const authors:PaperAuthor[]=JSON.parse(row.author_details);
+    return toPublicPaperDTO(paper,authors.map(toAuthorDTO),paper.keywords,access);
+  });
+  const total=count?.total??0;
+  return {papers,total,page,pages:Math.ceil(total/12)};
 }
 export async function suggestPaperSearches(value:string,access:PaperAccess='guest'){
   const query=term(value);
@@ -64,12 +81,12 @@ export async function suggestPaperSearches(value:string,access:PaperAccess='gues
   return [...suggestions.values()];
 }
 export async function recentPapers(access:PaperAccess='guest'){
-  const rows=await database().prepare(`SELECT ${fieldsFor(access)} ${from} WHERE p.status='verified' ORDER BY p.created_at DESC,p.id DESC LIMIT 3`).all<Paper>();
+  const rows=await database().prepare(`SELECT ${fieldsFor(access)},${authorNames} ${from} WHERE p.status='verified' ORDER BY p.created_at DESC,p.id DESC LIMIT 3`).all<Paper>();
   return rows.results.map(row=>toPaperDTO(row,access));
 }
 export async function getPaper(id:string,access:PaperAccess='guest'){
   const constraint=access==='admin'?'':" AND p.status IN ('verified','demo')";
-  const row=await database().prepare(`SELECT ${fieldsFor(access)} ${from} WHERE (p.slug=? OR CAST(p.id AS TEXT)=?)${constraint} LIMIT 1`).bind(id,id).first<Paper>();
+  const row=await database().prepare(`SELECT ${fieldsFor(access)},${authorNames} ${from} WHERE (p.slug=? OR CAST(p.id AS TEXT)=?)${constraint} LIMIT 1`).bind(id,id).first<Paper>();
   return row?toPaperDTO(row,access):null;
 }
 export async function getPaperAuthors(paperId:number){
