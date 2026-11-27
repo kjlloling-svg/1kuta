@@ -1,0 +1,55 @@
+{
+  "source": "public/assets/kuta-logo-source.png",
+  "sourceSha256": "89e51c2def874a6a406fa9ae4d91416e12cbff960eb1596c1abd88d6a52dbe74",
+  "fullCrop": {
+    "left": 516,
+    "top": 399,
+    "width": 1968,
+    "height": 2225
+  },
+  "markCrop": {
+    "left": 516,
+    "top": 399,
+    "width": 1968,
+    "height": 1744
+  },
+  "capBandSourcePixels": 262,
+  "recoloredPixels": 2241814,
+  "greenReplacement": "#F2FAF5",
+  "webp": "lossless",
+  "captionFont": "Inter Regular",
+  "assets": {
+    "public/brand/kuta-full.webp": {
+      "width": 320,
+      "height": 362
+    },
+    "public/brand/kuta-full@2x.webp": {
+      "width": 640,
+      "height": 724
+    },
+    "public/brand/kuta-full-light.webp": {
+      "width": 320,
+      "height": 362
+    },
+    "public/brand/kuta-full-light@2x.webp": {
+      "width": 640,
+      "height": 724
+    },
+    "public/brand/kuta-mark.webp": {
+      "width": 88,
+      "height": 78
+    },
+    "public/brand/kuta-mark@2x.webp": {
+      "width": 176,
+      "height": 156
+    },
+    "public/brand/kuta-mark-light.webp": {
+      "width": 88,
+      "height": 78
+    },
+    "public/brand/kuta-mark-light@2x.webp": {
+      "width": 176,
+      "height": 156
+    }
+  }
+}

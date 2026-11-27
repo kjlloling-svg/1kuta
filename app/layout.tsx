@@ -7,13 +7,14 @@ import { Header, Footer } from '@/components/site-shell';
 import './globals.css';
 import './motion.css';
 import './liquid-glass.css';
+import './brand.css';
 import {DesignMotion} from '@/components/design-motion';
 import {ScrollProgress} from '@/components/scroll-progress';
 // Every page header reflects the current local session.
 export const dynamic='force-dynamic';
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
 const inter=localFont({src:[{path:'../public/assets/inter-2.woff2',weight:'400'},{path:'../public/assets/inter-4.woff2',weight:'600'},{path:'../public/assets/inter-5.woff2',weight:'700'}],variable:'--font-inter',display:'swap'});
-export const metadata: Metadata = { metadataBase:new URL(siteUrl), title: { default:'KUTA | SLSU Gumaca Research Repository', template:'%s | KUTA SLSU Gumaca' }, description:'Explore KUTA, the SLSU Gumaca Campus Research Repository. Discover research by title, author, program, keyword, and year.', robots:{index:isSearchIndexable,follow:isSearchIndexable} };
+export const metadata: Metadata = { metadataBase:new URL(siteUrl), title: { default:'KUTA | SLSU Gumaca Research Repository', template:'%s | KUTA SLSU Gumaca' }, description:'Explore KUTA, the SLSU Gumaca Campus Research Repository. Discover research by title, author, program, keyword, and year.', robots:{index:isSearchIndexable,follow:isSearchIndexable}, openGraph:{type:'website',siteName:'KUTA',title:'KUTA | SLSU Gumaca Research Archive',description:'Discover and preserve research from SLSU Gumaca Campus.',images:[{url:'/opengraph-image.png',width:1200,height:630,alt:'KUTA — SLSU Gumaca Research Archive'}]},twitter:{card:'summary_large_image',title:'KUTA | SLSU Gumaca Research Archive',description:'Discover and preserve research from SLSU Gumaca Campus.',images:['/opengraph-image.png']} };
 // Casual shortcut deterrent only; server-side permissions remain the security boundary.
 const browserShortcutScript = `
 function disableDevTools() {
