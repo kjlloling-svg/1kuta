@@ -19,3 +19,11 @@ Lint, the production build, and all three existing UI/layout/access test scripts
 The retained motion checks passed desktop direction/settling, offscreen cancellation, the controlled hidden-document event, touch entrance, and reduced motion. A hero-focused Chrome trace at 1366 × 600 recorded zero layout events and zero layout shifts, with 6.9ms median frame intervals. At a 1000px-tall viewport, the now-shorter hero exposes the existing animated research-learning SVG; its SVG layout events are separate from the logo effect and were not changed in this revision. The original entire-page zero-layout assertion therefore did not pass at that taller viewport; the hero-focused measurement and its viewport are reported explicitly.
 
 This revision is local to `feature/logo-placement`; no production push or deployment is included.
+
+## Larger landing hero
+
+At the owner's next request, the hero was enlarged into the homepage's opening screen. It now uses viewport-based minimum height on desktop, a 42–68px headline, 18px description, a search field up to 620px wide, larger statistics, and a 240–340px logo. The hero uses the already-generated 2× logo source for sharper rendering at its larger size. Phone sizing uses a 33px-or-larger headline and a 168px logo; tablet content stacks to avoid crowding.
+
+On a 1920 × 1000 viewport, the card measures 1600 × 848px. On a 1366 × 768 laptop, it measures approximately 1326 × 629px and the search field ends at y=515px, keeping search in the opening screen. No horizontal overflow was observed.
+
+Lint, production build, and existing UI/layout/access checks passed. Browser checks passed all 18 combinations of 1920px, 1366px, and 375px widths, light/dark themes, and the three color-vision settings. Screenshots and results for this update are in `outputs/landing-hero/`. This update changes only `app/home-reference.css`, `components/kuta-logo.tsx`, and this report.
