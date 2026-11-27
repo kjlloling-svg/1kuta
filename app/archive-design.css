@@ -39,8 +39,6 @@ html body :is(.page-intro,.filters,.detail-panel,.auth-card,.admin-panel,.metada
 :root[data-theme="dark"]{--green:color-mix(in srgb,var(--brand-green) 32%,white)}
 html body :is(button,.button){border-radius:var(--button-radius);min-height:44px}
 html body :is(.keyword-chip,.program-badge){border-radius:999px}
-.program-index ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.program-index li a{display:flex;align-items:center;gap:12px;padding:16px;min-height:56px;border:1px solid var(--card-border);border-radius:var(--radius);background:var(--surface);font-size:var(--type-body)}
 html body .reference-hero-card{border:1px solid var(--card-border)}
 @media(prefers-reduced-motion:no-preference){
  button:active,.button:active{transform:translateY(1px);transition:transform var(--feedback-time) ease-out}
@@ -106,8 +104,7 @@ html body .reference-hero-card{background:var(--bg)}
 html body .reference-hero h1{font:500 var(--type-display)/1.12 var(--font-display),Georgia,serif;letter-spacing:-1px;max-width:25ch;margin-bottom:24px}
 html body .reference-hero .hero-search{border:1px solid var(--line);border-radius:var(--radius)}
 html body .reference-hero .hero-search input{min-height:48px}
-html body .program-index{padding:32px 0}
-html body .program-index+.research-learning{padding-top:32px}
+html body .reference-hero+.research-learning{padding-top:32px}
 html body .footer nav a{display:flex;align-items:center}
 @media(max-width:767px){
  html body .reference-hero-card{display:grid;grid-template-columns:1fr;gap:16px;padding:24px 18px}
@@ -115,6 +112,5 @@ html body .footer nav a{display:flex;align-items:center}
  html body .reference-hero h1{margin:0 0 18px}
  html body .reference-hero .hero-search{padding:6px;gap:6px}
  .hero-archive-stats{gap:12px 18px;margin-top:18px;padding-top:16px}
- .program-index ul{grid-template-columns:1fr}
  html body .header-inner .brand-text{display:flex;flex-direction:column}
 }

@@ -1,0 +1,63 @@
+/* Solid defaults also serve browsers without backdrop filters. */
+:root {
+  --glass-panel: var(--surface);
+  --glass-header: var(--surface);
+  --glass-hero: var(--hero-canvas, var(--surface));
+  --glass-backdrop: none;
+  --glass-relief: var(--card-shadow);
+  --glass-landscape: var(--bg);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    :root {
+      --glass-sheen: linear-gradient(128deg, rgb(255 255 255 / .09), transparent 50%);
+      --glass-panel: var(--glass-sheen), color-mix(in srgb, var(--surface) 84%, transparent);
+      --glass-header: color-mix(in srgb, var(--surface) 86%, transparent);
+      --glass-backdrop: blur(16px) saturate(115%);
+      --glass-relief: inset 0 1px 0 rgb(255 255 255 / .23), 0 4px 16px rgb(4 26 15 / .10);
+      --glass-landscape: linear-gradient(122deg,
+        color-mix(in srgb, var(--bg) 78%, var(--muted)),
+        var(--bg) 42%,
+        color-mix(in srgb, var(--bg) 85%, var(--green)) 78%,
+        var(--bg));
+    }
+    .reference-hero {
+      --glass-hero: var(--glass-sheen), linear-gradient(95deg, transparent 35%, var(--hero-canvas) 83%),
+        color-mix(in srgb, var(--surface) 72%, transparent);
+    }
+  }
+}
+
+.space-background { background: var(--glass-landscape); }
+html body .site-header {
+  background: var(--glass-header);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+html body :is(.reference-hero-card, .research-learning .learning-surface, .desktop-filters,
+  .filter-sheet, .detail-panel, .auth-card, .contact-topic, .contact-copy,
+  .about-content, .admin-panel, .favorites-panel, .how-steps, .state-card) {
+  background: var(--glass-panel);
+  box-shadow: var(--glass-relief);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+html body .reference-hero .reference-hero-card { background: var(--glass-hero); }
+
+/* A translucent fill on repeated cards avoids a separate blur layer per result. */
+html body :is(.archive-paper, .collection-notice, .program-showcase-card, .year-tile,
+  .faq-list details, .research-learning .learning-block) {
+  background: var(--glass-panel);
+  box-shadow: var(--glass-relief);
+}
+@media (forced-colors: active) {
+  :root, .reference-hero {
+    --glass-panel: Canvas;
+    --glass-header: Canvas;
+    --glass-hero: Canvas;
+    --glass-backdrop: none;
+    --glass-relief: none;
+    --glass-landscape: Canvas;
+  }
+}

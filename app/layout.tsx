@@ -8,6 +8,7 @@ import './globals.css';
 import './brand.css';
 import './home-reference.css';
 import './archive-design.css';
+import './archive-glass.css';
 import {ScrollProgress} from '@/components/scroll-progress';
 // Every page header reflects the current local session.
 export const dynamic='force-dynamic';
