@@ -34,3 +34,22 @@ html body .reference-hero-card{border:1px solid var(--card-border)}
  @keyframes menu-open{from{transform:translateY(-3px)}to{transform:none}}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+html body :is(.results-grid,.home-page .paper-grid){align-items:start;grid-auto-rows:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+html body .archive-paper{
+ position:relative;min-width:0;height:auto;min-height:0;display:grid;align-content:start;gap:12px;padding:20px;
+ background:var(--surface);color:var(--ink);border:1px solid var(--card-border);border-inline-start:4px solid var(--dept-accent);
+ border-radius:var(--radius);box-shadow:var(--card-shadow)
+}
+.paper-heading-row{display:flex;gap:10px;align-items:center;min-height:44px}
+.paper-heading-row .favorite-control{position:relative;z-index:2;margin-inline-start:auto}
+.paper-heading-row .favorite-button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--card-border);background:var(--surface);color:var(--ink)}
+html body .archive-paper h3{margin:0;font-weight:450!important}
+.archive-paper h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.archive-paper:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+html body .archive-paper .card-authors{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;color:var(--muted)}
+.paper-match{margin:0;color:var(--muted);font-size:var(--type-small);overflow-wrap:anywhere}
+.paper-match strong{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brand-gold);text-underline-offset:3px}
+.paper-terms{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.paper-terms li{padding:4px 9px;max-width:100%;border-radius:999px;background:var(--soft);color:var(--ink);font-size:var(--type-small);overflow-wrap:anywhere}
+.paper-lock{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--card-border);color:var(--muted);font-size:var(--type-small)}
