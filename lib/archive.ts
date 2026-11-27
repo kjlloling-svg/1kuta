@@ -17,9 +17,10 @@ const queryBinds=(query:string,count:number)=>Array<string>(count).fill(`%${quer
 export {normalizeKeywords as keywordsOf} from './keywords.mjs';
 import {normalizeKeywords as keywordsOf} from './keywords.mjs';
 export async function stats() {
-  const result=await database().prepare("SELECT COUNT(*) AS papers, COUNT(DISTINCT year) AS years FROM research_papers WHERE status='verified'").first<{papers:number;years:number}>();
+  const result=await database().prepare("SELECT COUNT(*) AS papers, COUNT(DISTINCT year) AS years,MIN(year) AS first_year,MAX(year) AS last_year FROM research_papers WHERE status='verified'").first<{papers:number;years:number;first_year:number|null;last_year:number|null}>();
   const author=await database().prepare("SELECT COUNT(DISTINCT pa.author_id) AS authors FROM research_paper_authors pa JOIN research_papers p ON p.id=pa.paper_id WHERE p.status='verified'").first<{authors:number}>();
-  return {papers:result?.papers??0,years:result?.years??0,authors:author?.authors??0};
+  const range=result?.first_year==null?null:result.first_year===result.last_year?String(result.first_year):result.first_year+'–'+result.last_year;
+  return {papers:result?.papers??0,years:result?.years??0,authors:author?.authors??0,range};
 }
 export async function searchPapers(filters:SearchFilters) {
   const clauses=[filters.verifiedOnly?"p.status='verified'":paperStatuses(filters.access)];

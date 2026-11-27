@@ -1,7 +1,7 @@
 /* Panels share a grid cell so switching lessons never moves the surrounding page. */
 .research-learning .learning-surface{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);overflow:clip}
 .research-learning h3{font-size:var(--type-small);margin:0 0 8px}
-.research-learning h4{font-size:1rem;margin:0 0 12px}
+.research-learning h4{font-size:var(--type-body);margin:0 0 12px}
 .research-learning p{line-height:1.65}
 .learning-block,.learning-static{padding:32px;min-width:0}
 .learning-block-heading{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
@@ -24,7 +24,6 @@
 .learning-paper-part[data-current=true]{color:var(--accent);transform:translateX(4px)}
 .learning-paper-part[data-current=true] .learning-region{stroke:currentColor}
 .learning-scan{stroke:var(--accent);stroke-width:2;opacity:.35}
-.learning-pointer{position:absolute;left:0;top:0;width:200px;height:200px;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);transform:translate(calc(var(--learn-x,0px) - 100px),calc(var(--learn-y,0px) - 100px))}
 .learning-paper[data-pointer=true] .learning-pointer{opacity:1}
 .learning-panel-stack{display:grid;min-width:0}
 .learning-panel{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;pointer-events:none;overflow-wrap:anywhere}

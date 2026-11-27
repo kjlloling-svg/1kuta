@@ -2,6 +2,20 @@
  --type-small:13px; --type-body:15px; --type-heading:20px; --type-display:40px;
  --font-ui:var(--font-inter),system-ui,sans-serif;
 }
+
+:root[data-theme="light"]{--green:var(--brand-green)}
+html body .site-header .desktop-nav a{border:0;background:transparent;color:var(--ink);padding-inline:9px;border-radius:var(--button-radius)}
+html body .site-header .desktop-nav a:hover{background:var(--soft)}
+html body .site-header .account-link{border-radius:var(--button-radius)}
+html body .auth-card:has(.signin-paper-title) h1{font:500 var(--type-heading)/1.35 var(--font-ui)}
+html body .signin-paper-title{display:block;margin-block:6px;font:450 clamp(24px,3vw,32px)/1.35 var(--font-reading),Georgia,serif}
+@media(max-width:400px){
+ .header-inner:has(> .navbar-search){gap:4px}
+ html .header-inner .brand{gap:4px}
+ html .header-theme{gap:3px}
+ html body .header-theme .theme-toggle{--switch-width:44px;--switch-knob:24px}
+ html body .menu-trigger{padding-inline:8px}
+}
 html body{font-size:var(--type-body)}
 html body h1{letter-spacing:-1px}
 html body :is(.reference-hero h1,.section-heading h2,.page-intro h1,.programs-intro h1,.purpose-band h2){
@@ -86,3 +100,21 @@ html body .detail-byline{color:var(--muted)}
 .signin-paper-title,.learning-citation,.learning-static blockquote{font-family:var(--font-reading),Georgia,serif}
 .auth-card .auth-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 html body .auth-card .register-action{border:1px solid var(--line);padding:10px 16px;color:var(--ink);text-decoration:none;font-size:var(--type-body)}
+
+:root{--search-surface:#f2faf5;--search-ink:#163526;--search-muted:#496354}
+html body .reference-hero-card{background:var(--bg)}
+html body .reference-hero h1{font:500 var(--type-display)/1.12 var(--font-display),Georgia,serif;letter-spacing:-1px;max-width:25ch;margin-bottom:24px}
+html body .reference-hero .hero-search{border:1px solid var(--line);border-radius:var(--radius)}
+html body .reference-hero .hero-search input{min-height:48px}
+html body .program-index{padding:32px 0}
+html body .program-index+.research-learning{padding-top:32px}
+html body .footer nav a{display:flex;align-items:center}
+@media(max-width:767px){
+ html body .reference-hero-card{display:grid;grid-template-columns:1fr;gap:16px;padding:24px 18px}
+ html body .reference-hero-art{grid-row:1;align-items:flex-start}
+ html body .reference-hero h1{margin:0 0 18px}
+ html body .reference-hero .hero-search{padding:6px;gap:6px}
+ .hero-archive-stats{gap:12px 18px;margin-top:18px;padding-top:16px}
+ .program-index ul{grid-template-columns:1fr}
+ html body .header-inner .brand-text{display:flex;flex-direction:column}
+}

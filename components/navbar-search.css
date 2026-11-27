@@ -21,7 +21,7 @@ html body .navbar-search-icon {
 
 html body .navbar-search-icon:is(:hover,:active) { background: var(--soft); }
 html body .navbar-search-icon:focus-visible { outline-offset: -3px; }
-html body .navbar-search-launch { background: var(--liquid-fill); }
+html body .navbar-search-launch { background: var(--soft); }
 
 .navbar-search-form { margin: 0; }
 .navbar-search-bar { display: flex; align-items: center; gap: 8px; }
@@ -40,7 +40,7 @@ html body .navbar-search-launch { background: var(--liquid-fill); }
   z-index: -1;
   inset: 0;
   border-radius: 100px;
-  background: var(--liquid-fill);
+  background: var(--soft);
   transform-origin: left center;
 }
 
@@ -74,7 +74,7 @@ html body .navbar-search-field input {
 }
 
 html body .navbar-search-field[data-filled='true'] input { padding-inline-end: 44px; }
-html body .navbar-search-field input:focus-visible { outline: 0; }
+html body .navbar-search-field input:focus-visible { outline: 2px solid var(--focus); }
 .navbar-search-clear { position: absolute; inset-inline-end: 0; top: 0; pointer-events: auto; }
 
 .navbar-search-panel {
@@ -88,8 +88,8 @@ html body .navbar-search-field input:focus-visible { outline: 0; }
   overscroll-behavior: contain;
   background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--liquid-edge);
-  border-radius: var(--liquid-popover-radius);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
   box-shadow: none;
   opacity: 0;
   visibility: hidden;
@@ -98,7 +98,7 @@ html body .navbar-search-field input:focus-visible { outline: 0; }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .navbar-search-panel {
-    background: var(--liquid-highlight), var(--liquid-overlay);
+    background: var(--surface);
   }
 }
 
@@ -175,7 +175,7 @@ html body .navbar-search-heading button:focus-visible { outline-offset: -3px; }
     max-height: none;
     padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
     color: var(--ink);
-    background: var(--liquid-highlight), var(--surface);
+    background: var(--surface);
     border: 0;
     overscroll-behavior: contain;
     opacity: 0;
@@ -194,9 +194,6 @@ html body .navbar-search-heading button:focus-visible { outline-offset: -3px; }
   .header-inner:has(> .navbar-search) .brand-text small { display: none; }
 }
 
-@media (max-width: 379px) {
-  .header-inner:has(> .navbar-search) .brand-text { display: none; }
-}
 
 @media (forced-colors: active) {
   html body .navbar-search-field input:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }

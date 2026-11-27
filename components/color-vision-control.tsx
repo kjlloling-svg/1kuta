@@ -19,7 +19,7 @@ export function ColorVisionControl(){
  },[open]);
  const close=()=>{setOpen(false);trigger.current?.focus();};
  return <div ref={root} className="color-vision-control" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false);}} onKeyDown={event=>{if(event.key==='Escape'&&open){event.preventDefault();event.stopPropagation();close();}}}>
-  <button ref={trigger} id={id+'-trigger'} type="button" className="color-vision-trigger" aria-label="Color vision options" title="Color vision options" aria-haspopup="menu" aria-expanded={open} aria-controls={id} disabled={!ready} onClick={()=>setOpen(!open)} onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();setOpen(true);}}}>
+  <button ref={trigger} id={id+'-trigger'} type="button" className="color-vision-trigger" aria-label="Color vision" title="Color vision" aria-haspopup="menu" aria-expanded={open} aria-controls={id} disabled={!ready} onClick={()=>setOpen(!open)} onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();setOpen(true);}}}>
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
   </button>
   <div className="color-vision-popover" hidden={!open}>

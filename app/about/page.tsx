@@ -74,7 +74,7 @@ export default async function About() {
         {counts && counts.papers > 0 ? <>
           <dl className="about-facts">
             <div><dt>Verified papers</dt><dd>{counts.papers.toLocaleString('en-US')}</dd></div>
-            <div><dt>Research years represented</dt><dd>{counts.years.toLocaleString('en-US')}</dd></div>
+            <div><dt>Research years</dt><dd>{counts.range}</dd></div>
             <div><dt>Authors of verified papers</dt><dd>{counts.authors.toLocaleString('en-US')}</dd></div>
           </dl>
           <p className="about-note">Counts reflect verified records currently in the archive. Demo and pending records are excluded.</p>

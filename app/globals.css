@@ -16,7 +16,7 @@
  --line:#648371;--focus:#805900;--error:#A12635;--error-bg:#FFF0F1;
  --logo-canvas:#ffffff;--veil:rgba(245,251,247,.96);
  --shadow-light:rgba(255,255,255,.60);--shadow-dark:rgba(15,51,32,.10);--scrim:rgba(6,24,15,.68);
- --radius:18px;
+ --radius:12px;
  --shadow-raised:none;
  --shadow-pressed:none;
  --shadow-hover:none;--shadow:var(--shadow-raised);color-scheme:light;--progress-h:4px;--header-expanded:88px;--header-compact:64px;--header-h:var(--header-expanded);--header-offset:calc(var(--progress-h) + env(safe-area-inset-top,0px));--header-stack:calc(var(--header-offset) + var(--header-h));--surface-high:#FFFFFF;--surface-gradient:linear-gradient(145deg,var(--surface-high),var(--surface));
@@ -429,7 +429,7 @@ html :is(.account-dropdown,.mobile-user-account) :is(.account-menu-link,.account
 .mobile-user-account{min-width:0;display:grid;gap:8px}
 @media(min-width:1440px){.account-first-name{display:block}}
 @media(max-width:1279px){html .account-dropdown{display:none}}
-@media(max-width:360px){.header-inner .brand-text{display:none}}
+@media(max-width:400px){.header-inner .brand-text small{display:none}}
 .header-actions .account-link{font-size:var(--type-small);padding:8px 10px;white-space:nowrap}
 .mobile-navigation{display:none;margin-left:auto;position:static}
 .menu-trigger{min-height:44px;gap:12px;font-weight:700}
@@ -519,8 +519,6 @@ html[data-theme="dark"] .theme-icon{transform:rotate(-15deg) scale(1.08)}
 html[data-theme="dark"] .theme-rays{transform:scale(.3);opacity:0}
 html[data-theme="dark"] .theme-crescent{transform:translate(-9px,8px)}
 .directory-card,.paper-card,.detail-panel,.admin-records li{position:relative;overflow:hidden;border-top:1px solid var(--line);isolation:isolate}
-.directory-card::before,.paper-card::before,.detail-panel::before,.admin-records li::before{content:"";position:absolute;inset:0;border:2px solid var(--dept-accent);border-radius:inherit;background:none;box-shadow:none;opacity:.72;pointer-events:none}
-.directory-card:is(:hover,:focus-visible)::before,.paper-card:is(:hover,:focus-within)::before,.detail-panel:focus-within::before,.admin-records li:is(:hover,:focus-within)::before{opacity:1}
 html .tag,html :is(.paper-card,.detail-panel,.admin-records,.keyword-filter) .keyword-chip,html .filters select{box-shadow:none}
 .tag{border-left:4px solid var(--dept-accent)}
 .locked-research{width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);padding:16px;margin:16px 0;color:var(--ink)}
@@ -557,7 +555,7 @@ html[data-restoring] body{visibility:hidden}
 @media(max-width:767px){.year-bento{grid-template-columns:minmax(0,1fr)}.year-featured,.year-medium{grid-column:span 1;grid-row:span 1}.year-featured{min-height:220px}}
 
 /* Google sign-in stays inside the existing login card. */
-.google-sign-in{margin-top:1rem;min-width:0}.google-sign-in-divider{text-align:center;margin-bottom:1rem;opacity:.65}.google-sign-in-status{font-size:.875rem;margin:.75rem 0;line-height:1.5}
+.google-sign-in{margin-top:1rem;min-width:0}.google-sign-in-divider{text-align:center;margin-bottom:1rem;opacity:.65}.google-sign-in-status{font-size:var(--type-small);margin:.75rem 0;line-height:1.5}
 
 .header-theme{display:flex;flex-shrink:0}
 @media(max-width:1279px){.header-theme{margin-left:auto}.header-theme+.mobile-navigation{margin-left:0}}
