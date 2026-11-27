@@ -77,7 +77,7 @@ export function AccountForm({mode,returnTo='/'}:{mode:Mode;returnTo?:string}) {
       </fieldset>
     </form>}
     <p ref={completion} tabIndex={step==='done'?-1:undefined} role="status" aria-live="polite">{notice}</p>
-    {mode==='login'?<p className="auth-foot"><a href={'/forgot-password'+links}>Forgot password?</a> · <a href={'/register'+links}>Create an account</a></p>:
+    {mode==='login'?<p className="auth-foot"><a href={'/forgot-password'+links}>Forgot password?</a><a className="button button-outline register-action" href={'/register'+links}>Create an account</a></p>:
       <p className="auth-foot"><a href={'/login'+links}>Sign in</a></p>}
   </>;
 }

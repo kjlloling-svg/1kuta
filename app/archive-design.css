@@ -77,3 +77,12 @@ html body .desktop-filters{position:sticky;top:calc(var(--header-stack) + 12px);
  .collection-notice{gap:8px;padding:10px}.collection-notice .button{padding-inline:10px}
 }
 @media(prefers-reduced-motion:no-preference){.filter-sheet[open]{animation:sheet-open .16s ease-out}@keyframes sheet-open{from{transform:translateY(12px)}to{transform:none}}}
+
+html body .detail-panel{border-top:4px solid var(--dept-accent);padding:clamp(20px,4vw,48px)}
+html body .detail-panel h1{max-width:38ch;overflow-wrap:anywhere;line-height:1.35;margin:20px 0 8px}
+html body .detail-byline{color:var(--muted)}
+.locked-research .button{display:inline-flex;align-items:center;gap:8px}
+.auth-card h1{overflow-wrap:anywhere;letter-spacing:-1px}
+.signin-paper-title,.learning-citation,.learning-static blockquote{font-family:var(--font-reading),Georgia,serif}
+.auth-card .auth-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+html body .auth-card .register-action{border:1px solid var(--line);padding:10px 16px;color:var(--ink);text-decoration:none;font-size:var(--type-body)}
