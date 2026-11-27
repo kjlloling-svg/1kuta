@@ -1,6 +1,7 @@
 import {KutaLogo} from '@/components/kuta-logo';
 import {ArrowDown, MapPin} from 'lucide-react';
-export const metadata = {alternates:{canonical:'/'}};
+import {programs} from '@/lib/programs';
+export const metadata = {title:'Knowledge & Universal Technology Archive',alternates:{canonical:'/'}};
 import {ResearchLearning} from '@/components/research-learning';
 import './research-learning.css';
 import Link from '@/components/native-link';
@@ -29,8 +30,17 @@ export default function Home() {
   <div className="wrap reference-hero-card">
    <div className="hero-fort-photo" aria-hidden="true"/>
    <div className="reference-hero-copy">
-    <h1 id="kuta-title">Knowledge &amp; Universal Technology Archive</h1>
+    <p className="hero-eyebrow">SLSU GUMACA · RESEARCH ARCHIVE</p>
+    <h1 id="kuta-title"><span className="sr-only">Knowledge &amp; Universal Technology Archive. </span>Every SLSU Gumaca study, <em>one search away.</em></h1>
+    <p className="hero-description">Find campus research by title, author, program, or keyword.</p>
     <HomeSearch/>
+    <nav className="hero-programs" aria-label="Research by program">
+     {programs.map(program=>(
+      <Link key={program.slug} href={'/research-papers?program='+program.slug} title={program.label}>
+       <span><i aria-hidden="true" style={{backgroundColor:program.heroDot}}/>{'heroCode' in program?program.heroCode:program.code}</span>
+      </Link>
+     ))}
+    </nav>
     <a className="hero-recent-link" href="#recent-research">Browse recent research <ArrowDown size={16} aria-hidden="true"/></a>
     <ArchiveStats variant="hero"/>
    </div>

@@ -5,7 +5,7 @@ export function StatsStrip({counts,variant='default'}:{counts:Counts|null;varian
  if(variant==='hero'){
   if(!counts)return <p className="hero-stats-unavailable" role="status">Archive statistics are currently unavailable.</p>;
   const rows=[[counts.papers,'verified paper','verified papers'],[programs.length,'program','programs'],[counts.authors,'student author','student authors']] as const;
-  return <dl className="hero-archive-stats" aria-label="Live archive statistics">{rows.map(([count,singular,plural])=><div key={plural}><dt>{count===1?singular:plural}</dt><dd>{count.toLocaleString('en-US')}</dd></div>)}{counts.range&&<div><dt>Research years</dt><dd>{counts.range}</dd></div>}</dl>;
+  return <dl className="hero-archive-stats" aria-label="Live archive statistics">{rows.filter(([count])=>count>0).map(([count,singular,plural])=><div key={plural}><dt>{count===1?singular:plural}</dt><dd>{count.toLocaleString('en-US')}</dd></div>)}{counts.range&&<div><dt>Research years</dt><dd>{counts.range}</dd></div>}</dl>;
  }
  const rows:['papers'|'years'|'authors',string,string][]=[['papers','Verified paper','Verified papers'],['years','Research year','Research years'],['authors','Researcher indexed','Researchers indexed']];
  if(!counts||counts.papers<=0)return null;

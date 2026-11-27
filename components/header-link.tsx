@@ -6,7 +6,6 @@ import Link from './native-link';
 
 export function HeaderLink({href, ...props}: ComponentProps<typeof Link>) {
   const path = usePathname();
-  const current = path === href ? 'page'
-    : href !== '/' && path?.startsWith(href + '/') ? 'location' : undefined;
-  return <Link {...props} href={href} aria-current={current}/>;
+  const current = path === href || (href !== '/' && path?.startsWith(href + '/'));
+  return <Link {...props} href={href} aria-current={current ? 'page' : undefined}/>;
 }
