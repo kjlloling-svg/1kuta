@@ -11,7 +11,7 @@ export async function GET(request:NextRequest){
     const year=Number(s.get('year')),page=Number(s.get('page'));
     const user=await getCurrentUser();
     const access=user?.role||'guest';
-    const result=await searchPapers({q:s.get('q')||'',author:s.get('author')||'',program:s.get('program')||'',year:Number.isInteger(year)&&year>=2009&&year<=currentResearchYear()?year:undefined,keyword:s.get('keyword')||'',page:Number.isInteger(page)?page:1,sort:s.get('sort')||'',access});
+    const result=await searchPapers({verifiedOnly:s.get('collection')==='verified',q:s.get('q')||'',author:s.get('author')||'',program:s.get('program')||'',year:Number.isInteger(year)&&year>=2009&&year<=currentResearchYear()?year:undefined,keyword:s.get('keyword')||'',page:Number.isInteger(page)?page:1,sort:s.get('sort')||'',access});
     return json({...result,papers:await Promise.all(result.papers.map(p=>publicPaper(p,access)))});
   }catch(e){return fail(e);}
 }

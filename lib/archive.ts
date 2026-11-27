@@ -4,7 +4,7 @@ import { programs as catalog, canonicalProgram } from './programs';
 
 export type Paper=PaperDTO;
 export type PaperAuthor=AuthorDTO;
-export type SearchFilters = {q?:string;author?:string;keyword?:string;program?:string;year?:number;page?:number;sort?:string;access?:PaperAccess};
+export type SearchFilters = {verifiedOnly?:boolean;q?:string;author?:string;keyword?:string;program?:string;year?:number;page?:number;sort?:string;access?:PaperAccess};
 export const database = () => { if(!env.DB) throw new Error('Archive database is unavailable'); return env.DB as unknown as D1Database; };
 const from = 'FROM research_papers p JOIN programs g ON g.id=p.program_id';
 const baseFields = `p.id,p.slug,p.title,p.keywords,p.year,p.paper_type,p.created_at,p.status,g.slug AS program_slug,g.name AS program_name,g.major,
@@ -22,7 +22,7 @@ export async function stats() {
   return {papers:result?.papers??0,years:result?.years??0,authors:author?.authors??0};
 }
 export async function searchPapers(filters:SearchFilters) {
-  const clauses=[paperStatuses(filters.access)];
+  const clauses=[filters.verifiedOnly?"p.status='verified'":paperStatuses(filters.access)];
   const binds:(string|number)[]=[];
   const add=(sql:string,value:string|number)=>{clauses.push(sql);binds.push(value);};
   if(filters.program)add('g.slug=?',canonicalProgram(filters.program));
