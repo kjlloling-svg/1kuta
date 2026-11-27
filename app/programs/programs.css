@@ -21,47 +21,36 @@
 .program-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .program-count,.program-learn{color:var(--muted)}.program-explore{font-weight:600}
 
-.illustration-control {
-  display:none;
-  align-items:center;
-  gap:8px;
-  min-height:44px;
-  margin:0 0 12px auto;
-  padding:0 14px;
-  background:var(--surface);
-  color:var(--ink);
-  border:1px solid var(--card-border);
-  border-radius:8px;
-  font-size:var(--type-small, 13px);
-  cursor:pointer;
-}
-.illustration-control:focus-visible {outline:2px solid currentColor; outline-offset:3px}
-
 @media screen and (prefers-reduced-motion:no-preference) {
-  .illustration-gallery[data-visible] .illustration-control {display:flex}
+  .program-art .art-front {animation:program-lift 2.6s ease-in-out infinite alternate}
+  .program-showcase-card:nth-child(even) .art-front {animation-delay:-1.3s}
   .program-art .chart-bars {
     transform-origin:70px 145px;
-    animation:program-bars 3.6s ease-in-out infinite alternate;
+    animation:program-bars 1.7s ease-in-out infinite alternate;
   }
   .program-art .check-tick {animation:program-checklist 4s ease-in-out infinite}
   .program-art .check-1 {animation-delay:.45s}
   .program-art .check-2 {animation-delay:.9s}
-  .program-art .ecg-line {animation:program-heart-trace 2.8s linear infinite}
+  .program-art .ecg-line {animation:program-heart-trace 2.4s linear infinite}
+  .program-art .heart-beat {animation:program-heartbeat 1.2s ease-out infinite}
   .program-art .code-lines > :where(path:first-child) {animation:program-terminal 4s ease-in-out infinite}
   .program-art .compass-needle, .program-art .meter-needle {
-    animation:program-needle 4s ease-in-out infinite alternate;
+    animation:program-needle 1.8s ease-in-out infinite alternate;
   }
+  .program-art .globe-turn ellipse {animation:program-meridian 2.6s ease-in-out infinite alternate}
+  .program-art .wifi-arcs {transform-origin:247px 71px; animation:program-signal 1.8s ease-out infinite}
   .program-art .pcb-node {animation:program-checklist 3s ease-in-out infinite; fill:currentColor}
   .program-art .sine-wave {animation:program-wave 4s linear infinite}
-  .program-art .gear-large {animation:program-gear 16s linear infinite}
-  .program-art .gear-small {animation:program-gear 10s linear infinite reverse}
+  .program-art .gear-large {animation:program-gear 9.6s linear infinite}
+  .program-art .gear-small {animation:program-gear 6s linear infinite reverse}
   .program-art .piston {animation:program-piston 2s ease-in-out infinite alternate}
 
-  .illustration-gallery:not([data-visible="true"]) .program-art *,
-  .illustration-gallery[data-paused="true"] .program-art *,
-  .program-art-stage:not([data-in-view="true"]) .program-art * {animation-play-state:paused}
 }
 
+@keyframes program-lift {from {transform:translateY(3px)} to {transform:translateY(-4px)}}
+@keyframes program-heartbeat {0%, 55%, 100% {transform:scale(1)} 25% {transform:scale(1.3)}}
+@keyframes program-meridian {from {transform:scaleX(.45)} to {transform:scaleX(1.08)}}
+@keyframes program-signal {from {transform:scale(.55); opacity:.4} to {transform:scale(1.12); opacity:1}}
 @keyframes program-bars {from {transform:scaleY(.55)} to {transform:scaleY(1.15)}}
 @keyframes program-checklist {0%, 100% {opacity:.2} 35%, 75% {opacity:1}}
 @keyframes program-heart-trace {to {transform:translateX(-128px)}}

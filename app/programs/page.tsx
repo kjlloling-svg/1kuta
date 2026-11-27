@@ -2,7 +2,6 @@ import type {Metadata} from 'next';
 import {programs} from '@/lib/programs';
 import {database} from '@/lib/archive';
 import {ProgramCard,type ProgramCardData} from '@/components/program-card';
-import {IllustrationGallery} from './illustration-gallery';
 import './programs.css';
 export const metadata:Metadata={title:'Academic Programs'};
 async function catalog():Promise<ProgramCardData[]>{
@@ -24,9 +23,9 @@ export default async function Programs() {
           <h1>Programs in the archive</h1>
           <p>Research is organized by program and, where applicable, its major. Select a program to explore its records.</p>
         </div>
-        <IllustrationGallery>
+        <div className="programs-showcase-grid">
           {records.map(program => <ProgramCard key={program.slug} program={program}/>)}
-        </IllustrationGallery>
+        </div>
       </div>
     </main>
   );
