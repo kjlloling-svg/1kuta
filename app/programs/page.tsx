@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {programs} from '@/lib/programs';
 import {database} from '@/lib/archive';
 import {ProgramCard,type ProgramCardData} from '@/components/program-card';
+import {IllustrationGallery} from './illustration-gallery';
 import './programs.css';
 export const metadata:Metadata={title:'Academic Programs'};
 async function catalog():Promise<ProgramCardData[]>{
@@ -13,4 +14,20 @@ async function catalog():Promise<ProgramCardData[]>{
   return rows.results.map(p=>({slug:String(p.slug),name:String(p.name),major:p.major==null?null:String(p.major),count:Number(p.count)})).sort((a,b)=>(order.get(a.slug)??programs.length)-(order.get(b.slug)??programs.length));
  }catch{return programs.map(p=>({slug:p.slug,name:p.name,major:p.major,count:null}));}
 }
-export default async function Programs(){const records=await catalog();return <main id="main" className="page-main programs-showcase"><div className="wrap"><div className="programs-intro"><p className="eyebrow">ACADEMIC PATHWAYS</p><h1>Programs in the archive</h1><p>Research is organized by program and, where applicable, its major. Select a program to explore its records.</p></div><div className="programs-showcase-grid">{records.map((p)=><ProgramCard key={p.slug} program={p}/>)}</div></div></main>;}
+export default async function Programs() {
+  const records = await catalog();
+  return (
+    <main id="main" className="page-main programs-showcase">
+      <div className="wrap">
+        <div className="programs-intro">
+          <p className="eyebrow">ACADEMIC PATHWAYS</p>
+          <h1>Programs in the archive</h1>
+          <p>Research is organized by program and, where applicable, its major. Select a program to explore its records.</p>
+        </div>
+        <IllustrationGallery>
+          {records.map(program => <ProgramCard key={program.slug} program={program}/>)}
+        </IllustrationGallery>
+      </div>
+    </main>
+  );
+}

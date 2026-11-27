@@ -1,9 +1,75 @@
-.programs-intro{max-width:68ch;margin-bottom:32px}
+.programs-intro{max-width:68ch;margin-bottom:16px}
 .programs-showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
 .program-showcase-card{display:block;background:var(--surface);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden}
-.program-art-stage{color:var(--program-text);background:var(--soft);padding:12px;text-align:center}
-.program-art-stage svg{height:108px;max-width:100%;margin:auto;fill:none;stroke:currentColor}
+.program-art-stage {
+  color:var(--program-text);
+  background:linear-gradient(150deg, var(--program-tint), transparent), var(--soft);
+  padding:8px;
+  border-bottom:1px solid var(--card-border);
+}
+.program-art-stage > svg {display:block; width:100%; height:156px; margin:auto}
 .program-art-stage .art-surface{fill:var(--surface)}
+.program-art .art-screen {fill:var(--soft)}
+.program-art .art-chip {fill:var(--program-tint)}
+.program-art .art-wash {fill:currentColor; stroke:none; opacity:.065}
+.program-art .art-grid {opacity:.14; stroke-width:1}
+.program-art .art-spark {opacity:.42}
+.program-art .art-type {fill:currentColor; stroke:none; font:600 9px monospace}
+.program-art .art-window {overflow:hidden}
+.program-art .bpm-active {display:none}
 .program-card-copy{padding:20px}.program-card-copy h2{font-size:var(--type-heading)}
 .program-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .program-count,.program-learn{color:var(--muted)}.program-explore{font-weight:600}
+
+.illustration-control {
+  display:none;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  margin:0 0 12px auto;
+  padding:0 14px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--card-border);
+  border-radius:8px;
+  font-size:var(--type-small, 13px);
+  cursor:pointer;
+}
+.illustration-control:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .illustration-gallery[data-visible] .illustration-control {display:flex}
+  .program-art .chart-bars {
+    transform-origin:70px 145px;
+    animation:program-bars 3.6s ease-in-out infinite alternate;
+  }
+  .program-art .check-tick {animation:program-checklist 4s ease-in-out infinite}
+  .program-art .check-1 {animation-delay:.45s}
+  .program-art .check-2 {animation-delay:.9s}
+  .program-art .ecg-line {animation:program-heart-trace 2.8s linear infinite}
+  .program-art .code-lines > :where(path:first-child) {animation:program-terminal 4s ease-in-out infinite}
+  .program-art .compass-needle, .program-art .meter-needle {
+    animation:program-needle 4s ease-in-out infinite alternate;
+  }
+  .program-art .pcb-node {animation:program-checklist 3s ease-in-out infinite; fill:currentColor}
+  .program-art .sine-wave {animation:program-wave 4s linear infinite}
+  .program-art .gear-large {animation:program-gear 16s linear infinite}
+  .program-art .gear-small {animation:program-gear 10s linear infinite reverse}
+  .program-art .piston {animation:program-piston 2s ease-in-out infinite alternate}
+
+  .illustration-gallery:not([data-visible="true"]) .program-art *,
+  .illustration-gallery[data-paused="true"] .program-art *,
+  .program-art-stage:not([data-in-view="true"]) .program-art * {animation-play-state:paused}
+}
+
+@keyframes program-bars {from {transform:scaleY(.55)} to {transform:scaleY(1.15)}}
+@keyframes program-checklist {0%, 100% {opacity:.2} 35%, 75% {opacity:1}}
+@keyframes program-heart-trace {to {transform:translateX(-128px)}}
+@keyframes program-terminal {
+  0%, 100% {clip-path:inset(-2px -2px 84% -2px) fill-box}
+  70%, 88% {clip-path:inset(-2px) fill-box}
+}
+@keyframes program-needle {from {transform:rotate(-28deg)} to {transform:rotate(32deg)}}
+@keyframes program-wave {to {transform:translateX(-80px)}}
+@keyframes program-gear {to {transform:rotate(360deg)}}
+@keyframes program-piston {from {transform:translateY(-5px)} to {transform:translateY(6px)}}
