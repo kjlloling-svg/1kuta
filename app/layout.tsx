@@ -8,6 +8,7 @@ import './globals.css';
 import './motion.css';
 import './liquid-glass.css';
 import './brand.css';
+import './home-reference.css';
 import {DesignMotion} from '@/components/design-motion';
 import {ScrollProgress} from '@/components/scroll-progress';
 // Every page header reflects the current local session.
@@ -36,5 +37,5 @@ function disableDevTools() {
 }
 disableDevTools();
 `;
-export default async function RootLayout({children}: Readonly<{children:React.ReactNode}>) {return <html lang="en" className={inter.variable} suppressHydrationWarning><head><noscript><style>{".learning-interactive{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{__html:browserShortcutScript}}/><meta name="color-scheme" content="light dark"/><script dangerouslySetInnerHTML={{__html:themeBootstrapScript}}/><script dangerouslySetInnerHTML={{__html:colorVisionBootstrapScript}}/></head><body><DesignMotion/><ScrollProgress/><a className="skip-link" href="#main" tabIndex={0}>Skip to content</a><Header/>{children}<Footer /></body></html>; }
+export default async function RootLayout({children}: Readonly<{children:React.ReactNode}>) {return <html lang="en" className={inter.variable} suppressHydrationWarning><head><noscript><style>{".learning-interactive{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{__html:browserShortcutScript}}/><meta name="color-scheme" content="light dark"/><script dangerouslySetInnerHTML={{__html:themeBootstrapScript}}/><script dangerouslySetInnerHTML={{__html:colorVisionBootstrapScript}}/></head><body id="top"><DesignMotion/><ScrollProgress/><a className="skip-link" href="#main" tabIndex={0}>Skip to content</a><Header/>{children}<Footer /></body></html>; }
 
