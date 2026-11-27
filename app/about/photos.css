@@ -1,5 +1,5 @@
 /* Scoped to About; the existing header, footer, and other pages retain their styles. */
-html:has(.about-page) { scroll-behavior: smooth; }
+html:has(.about-page) { scroll-behavior: auto; }
 .about-page { color: var(--ink); padding: 24px 0 64px; }
 .about-content { width: min(100% - 48px, 1000px); margin-inline: auto; }
 .about-nav { position: sticky; top: var(--header-stack); z-index: 20; display: flex; gap: 28px; padding: 12px 0; overflow-x: auto; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -17,7 +17,7 @@ html:has(.about-page) { scroll-behavior: smooth; }
 .about-page .about-note { font-size: var(--type-small); line-height: 1.65; }
 .about-people { list-style: none; padding: 0; display: grid; gap: 24px; margin: 24px 0 0; }
 .about-researchers, .about-faculty { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; --portrait-size: 104px; }
-.about-person { min-width: 0; padding: 24px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-raised); }
+.about-person { min-width: 0; padding: 24px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: none; }
 .about-portrait { margin: 0 auto 16px; }
 .about-person-copy { min-width: 0; }
 .about-person :is(h3, h4) { color: var(--ink); font: 600 var(--type-body)/1.5 var(--font-inter), system-ui, sans-serif; margin: 0; overflow-wrap: anywhere; }

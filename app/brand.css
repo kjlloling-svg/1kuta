@@ -2,10 +2,10 @@
 :root{--kuta-logo-canvas:#fff}
 :root[data-theme="dark"]{--kuta-logo-canvas:#0b1a12}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--kuta-logo-canvas:#0b1a12}}
-html body .kuta-logo,html body .kuta-logo img,html body .brand-mark,html body .brand-mark img,html body .university-seal{filter:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;mix-blend-mode:normal;opacity:1}
+html body .kuta-logo,html body .kuta-logo img,html body .brand-mark,html body .brand-mark img,html body .university-seal{filter:none;box-shadow:none;transform:none;mix-blend-mode:normal;opacity:1}
 html body .site-header .brand{transform:none!important;filter:none;box-shadow:none}
 .kuta-logo{display:block;width:max-content;max-width:100%;padding:calc(var(--kuta-logo-height)*.12);line-height:0}
-html body .kuta-logo img{height:var(--kuta-logo-height);width:auto;max-width:100%;object-fit:contain;animation:none;transition:none}
+html body .kuta-logo img{height:var(--kuta-logo-height);width:auto;max-width:100%;object-fit:contain}
 html body .kuta-logo .kuta-logo-light{display:none}
 html[data-theme="dark"] body .kuta-logo .kuta-logo-original{display:none}
 html[data-theme="dark"] body .kuta-logo .kuta-logo-light{display:block}
@@ -17,24 +17,12 @@ html[data-theme="dark"] body .brand-mark{background:#fff}
 html[data-theme="dark"] body .brand-text strong{color:#F2FAF5}
 @media(prefers-color-scheme:dark){html:not([data-theme]) body .brand-mark{background:#fff}html:not([data-theme]) body .brand-text strong{color:#F2FAF5}}
 /* Only the existing surfaces behind logo placements become solid; other cards are untouched. */
-html body .site-header{background:var(--surface)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body .home-page .welcome-content,html body .auth-card:has(.signin-logo){background:var(--kuta-logo-canvas)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body .kuta-welcome,html body .auth-card:has(.signin-logo){animation:none!important;transform:none!important}
-html body .home-page .hero-logo{--kuta-logo-height:160px;margin:0 auto;animation:none}
-.hero-logo-tilt{--logo-tilt-max:6deg;--kuta-logo-height:160px;position:relative;width:max-content;max-width:100%;margin:0 auto 20px;perspective:700px;isolation:isolate}
-.hero-logo-tilt-plane{transform:rotateX(0deg) rotateY(0deg);transform-origin:center;transition:transform 120ms ease-out}
-.hero-logo-ground{position:absolute;pointer-events:none;bottom:-10px;left:calc(50% - var(--kuta-logo-height)*320/362*.35);width:calc(var(--kuta-logo-height)*320/362*.7);height:14px;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(6px);transition:transform 120ms ease-out}
-html[data-theme="dark"] .hero-logo-ground{background:rgba(0,0,0,.5)}
-@media(prefers-color-scheme:dark){html:not([data-theme]) .hero-logo-ground{background:rgba(0,0,0,.5)}}
-@media(prefers-reduced-motion:no-preference){
-  .hero-logo-tilt[data-intro="true"] .hero-logo-tilt-plane{animation:kuta-logo-tilt-in 900ms ease-out both}
-  .hero-logo-tilt[data-intro="true"] .hero-logo-ground{animation:kuta-logo-shadow-in 900ms ease-out both}
-}
-@keyframes kuta-logo-tilt-in{from{transform:rotateX(calc(var(--logo-tilt-max)*.5)) rotateY(calc(var(--logo-tilt-max)*-1))}to{transform:rotateX(0deg) rotateY(0deg)}}
-@keyframes kuta-logo-shadow-in{from{transform:translateX(calc(var(--logo-tilt-max)/1deg*2px)) scaleX(.88)}to{transform:translateX(0) scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.hero-logo-tilt-plane,.hero-logo-ground{animation:none!important;transition:none!important;transform:none!important;will-change:auto!important}}
+html body .site-header{background:var(--surface)!important;box-shadow:none!important}
+html body .home-page .welcome-content,html body .auth-card:has(.signin-logo){background:var(--kuta-logo-canvas)!important;box-shadow:none!important}
+html body .kuta-welcome,html body .auth-card:has(.signin-logo){transform:none!important}
+html body .home-page .hero-logo{--kuta-logo-height:160px;margin:0 auto}
 html body .auth-card .signin-logo{--kuta-logo-height:56px;margin:0 auto 20px}
 html body .university-identity{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:var(--type-body);line-height:1.6}
 html body .university-seal{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;padding:2px;background:#fff;border-radius:50%;overflow:hidden}
 html body .university-seal img{display:block;width:36px;height:36px;object-fit:contain}
-@media(max-width:639px){html body .home-page .hero-logo,.hero-logo-tilt{--kuta-logo-height:120px}}
+@media(max-width:639px){html body .home-page .hero-logo{--kuta-logo-height:120px}}

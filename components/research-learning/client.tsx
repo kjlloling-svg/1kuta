@@ -1,10 +1,9 @@
 'use client';
-import {useEffect,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
+import {useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
 import Link from '@/components/native-link';
 import {copyCitation} from '@/lib/clipboard.mjs';
 import {paperParts,searchLessons,type SampleCitation} from './content';
 import {PaperArt} from './paper-art';
-import {mountLearningMotion} from './motion';
 
 function Tabs({id,label,items,selected,onSelect}:{id:string;label:string;items:readonly {id:string;label:string}[];selected:number;onSelect:(index:number)=>void}){
  const key=(event:KeyboardEvent<HTMLButtonElement>,index:number)=>{let next=index;if(event.key==='Home')next=0;else if(event.key==='End')next=items.length-1;else if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%items.length;else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index+items.length-1)%items.length;else return;event.preventDefault();onSelect(next);event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();};
@@ -13,7 +12,6 @@ function Tabs({id,label,items,selected,onSelect}:{id:string;label:string;items:r
 function Panel({group,id,active,children}:{group:string;id:string;active:boolean;children:ReactNode}){return <div className="learning-panel" role="tabpanel" id={`${group}-panel-${id}`} aria-labelledby={`${group}-tab-${id}`} aria-hidden={!active} inert={!active} tabIndex={active?0:-1} data-active={active}>{children}</div>;}
 export function LearningClient({citations}:{citations:SampleCitation[]}){
  const root=useRef<HTMLDivElement>(null),[part,setPart]=useState(0),[lesson,setLesson]=useState(0),[format,setFormat]=useState(0),[notice,setNotice]=useState(''),[copying,setCopying]=useState(false);
- useEffect(()=>{if(root.current)return mountLearningMotion(root.current);},[]);
  const copy=async()=>{if(copying)return;setCopying(true);try{const ok=await copyCitation(citations[format].text,undefined,root.current);setNotice(ok?'Sample citation copied.':'Copy is unavailable. Select the sample citation text and copy it manually.');}catch{setNotice('Copy is unavailable. Select the sample citation text and copy it manually.');}finally{setCopying(false);}};
  return <div ref={root} className="learning-interactive">
  <div className="learning-block learning-anatomy"><div className="learning-block-heading"><span className="learning-step" aria-hidden="true">01</span><div><h3>Anatomy of a research paper</h3><p>Select a part to learn what to look for.</p></div></div>

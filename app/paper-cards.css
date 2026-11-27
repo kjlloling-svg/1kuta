@@ -29,22 +29,20 @@ html .paper-card>.favorite-control>.favorite-button{position:absolute;top:20px;r
 html .paper-card>.favorite-control>.favorite-tooltip{top:66px;right:20px}
 html .paper-card>.favorite-control>.favorite-error{font-size:var(--type-small);line-height:20px;margin:0;max-height:44px;overflow:auto;overflow-wrap:anywhere}
 html .paper-card .paper-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-top:auto;padding-top:12px;min-width:0;min-height:53px}
-html .paper-action{display:inline-flex;align-items:center;justify-content:center;flex:none;height:40px;min-height:40px;min-width:40px;padding:0 10px;gap:6px;border:1px solid var(--line);border-radius:10px;font-size:var(--type-small);line-height:1;font-weight:700;color:var(--ink);background:var(--surface);box-shadow:none;white-space:nowrap;transition:transform var(--motion-base) var(--motion-out),opacity var(--motion-fast) var(--motion-out)}
+html .paper-action{display:inline-flex;align-items:center;justify-content:center;flex:none;height:40px;min-height:40px;min-width:40px;padding:0 10px;gap:6px;border:1px solid var(--line);border-radius:10px;font-size:var(--type-small);line-height:1;font-weight:700;color:var(--ink);background:var(--surface);box-shadow:none;white-space:nowrap}
 html .paper-card .paper-action-primary{flex:1 1 auto;min-width:0;background:var(--green);color:var(--on-accent);border-color:var(--green);text-decoration:none}
 html .paper-action svg{flex:none;width:18px;height:18px}
 html .paper-action-icon{padding:0;width:40px}
 html .paper-card-actions>.citation-entry,html .paper-card-actions>.detail-actions-compact{margin:0;flex:none;padding:0;border:0}
 html .paper-action:hover{background:var(--soft)}
-@media (hover:hover) and (pointer:fine){
-html .paper-action:hover{transform:none}}
 html .paper-card .paper-action-primary:hover{background:var(--green-deep);border-color:var(--green-deep)}
-html .paper-action:active{box-shadow:var(--shadow-pressed)}
+html .paper-action:active{box-shadow:none}
 html .paper-action:focus-visible,html .favorite-button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 html .paper-action:disabled{cursor:wait;opacity:.6;transform:none;box-shadow:none}
 html .detail-actions-compact details{position:relative}
 html .detail-actions-compact summary{list-style:none}
 html .detail-actions-compact summary::-webkit-details-marker{display:none}
-html .paper-overflow-actions{position:absolute;z-index:5;bottom:calc(100% + 8px);right:0;width:210px;padding:10px;display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-raised)}
+html .paper-overflow-actions{position:absolute;z-index:5;bottom:calc(100% + 8px);right:0;width:210px;padding:10px;display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:none}
 html .paper-overflow-actions :is(button,a){display:flex;align-items:center;gap:8px;min-height:44px;padding:8px;font-size:var(--type-small);white-space:normal;transform:none}
 html .paper-overflow-actions p{font-size:var(--type-small);margin:0;color:var(--error);overflow-wrap:anywhere}
 html .paper-skeleton{height:440px;min-height:440px;padding:20px;display:flex;flex-direction:column;gap:14px;border-radius:var(--radius)}
@@ -60,11 +58,10 @@ html .favorites-list h3 a{height:2.8em;display:-webkit-box;-webkit-line-clamp:2;
 html .favorites-list p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:var(--type-small);margin:6px 0}
 html .favorites-list .favorite-error{position:absolute;right:20px;left:20px;bottom:0;white-space:normal;font-size:var(--type-small);background:var(--surface)}
 @media(max-width:620px),(pointer:coarse){html .paper-action{height:44px;min-height:44px;min-width:44px}html .paper-action-icon{width:44px}html .paper-card .card-keywords-slot{min-height:56px}html .paper-card .keyword-chip{min-height:44px;padding-block:12px}html .paper-card .paper-sign-in{min-height:44px}html .paper-card .card-preview{height:76px}html .paper-card,html .paper-skeleton{min-height:456px}html .paper-skeleton{height:456px}}
-@media(prefers-reduced-motion:reduce){html .paper-action{transition:none}}
 
 /* Research listing only; other shared-card placements retain their layout and palette. */
 html .archive-layout{--research-maroon:#7B1E3A}
-html .archive-layout .maroon{--dept-accent:var(--research-maroon);--dept-edge:var(--research-maroon);--dept-text:var(--research-maroon);--dept-tint:color-mix(in srgb,var(--research-maroon) 8%,var(--surface));--dept-glow:color-mix(in srgb,var(--research-maroon) var(--glow-strength),transparent)}
+html .archive-layout .maroon{--dept-accent:var(--research-maroon);--dept-edge:var(--research-maroon);--dept-text:var(--research-maroon);--dept-tint:color-mix(in srgb,var(--research-maroon) 8%,var(--surface))}
 html[data-theme="dark"] .archive-layout .maroon{--dept-text:color-mix(in srgb,var(--research-maroon) 35%,white);--dept-tint:color-mix(in srgb,var(--research-maroon) 30%,var(--surface))}
 html .archive-layout .paper-card.maroon{border-color:var(--dept-edge)}
 html .archive-layout .paper-card.maroon .keyword-chip:hover{background:var(--dept-tint)}

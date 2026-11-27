@@ -34,5 +34,4 @@ html body :is(.contact-page a,.contact-page button):focus-visible{outline:3px so
 .contact-safety{display:flex;align-items:flex-start;gap:12px;font-size:var(--type-body);color:var(--muted);margin:30px 0 0}
 .contact-safety svg{color:var(--green);flex-shrink:0;margin-top:1px}
 /* Contact content is present on first paint, including with JavaScript disabled. */
-html body .contact-page,html body .contact-page *{animation:none!important;transition:none!important}
 @media(max-width:639px){.contact-topics,.contact-maintainers ul{grid-template-columns:minmax(0,1fr)}.contact-topic{padding:22px}.contact-copy{padding:20px}.contact-copy .contact-action{width:100%}.contact-copy-status{width:100%}.contact-intro{margin-bottom:26px}}

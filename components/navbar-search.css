@@ -19,7 +19,7 @@ html body .navbar-search-icon {
   transform: none;
 }
 
-html body .navbar-search-icon:is(:hover,:active) { background: var(--soft); transform: none; }
+html body .navbar-search-icon:is(:hover,:active) { background: var(--soft); }
 html body .navbar-search-icon:focus-visible { outline-offset: -3px; }
 html body .navbar-search-launch { background: var(--liquid-fill); }
 
@@ -42,12 +42,11 @@ html body .navbar-search-launch { background: var(--liquid-fill); }
   border-radius: 100px;
   background: var(--liquid-fill);
   transform-origin: left center;
-  transition: transform var(--search-ease);
 }
 
 .navbar-search-field:hover::before { background: var(--soft); }
 .navbar-search-field:focus-within::before {
-  box-shadow: 0 0 0 2px var(--green), 0 0 14px color-mix(in srgb, var(--green) 30%, transparent);
+  box-shadow: none;
 }
 
 .navbar-search-glass {
@@ -55,7 +54,6 @@ html body .navbar-search-launch { background: var(--liquid-fill); }
   inset-inline-start: 12px;
   top: 12px;
   color: var(--muted);
-  transition: transform var(--search-ease), opacity var(--search-ease);
 }
 
 [data-open='true'] .navbar-search-glass { opacity: .8; transform: translateX(-2px); }
@@ -92,18 +90,15 @@ html body .navbar-search-field input:focus-visible { outline: 0; }
   color: var(--ink);
   border: 1px solid var(--liquid-edge);
   border-radius: var(--liquid-popover-radius);
-  box-shadow: var(--liquid-overlay-shadow);
+  box-shadow: none;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-5px);
-  transition: opacity var(--search-ease), transform var(--search-ease), visibility 0s 240ms;
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .navbar-search-panel {
     background: var(--liquid-highlight), var(--liquid-overlay);
-    -webkit-backdrop-filter: blur(var(--liquid-blur)) saturate(140%);
-    backdrop-filter: blur(var(--liquid-blur)) saturate(140%);
   }
 }
 
@@ -111,7 +106,6 @@ html body .navbar-search-field input:focus-visible { outline: 0; }
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition-delay: 0s;
 }
 
 .navbar-search-heading {
@@ -134,7 +128,7 @@ html body .navbar-search-heading button {
   transform: none;
   white-space: nowrap;
 }
-html body .navbar-search-heading button:is(:hover,:active) { background: var(--soft); transform: none; }
+html body .navbar-search-heading button:is(:hover,:active) { background: var(--soft); }
 html body .navbar-search-heading button:focus-visible { outline-offset: -3px; }
 
 .navbar-search-option {
@@ -186,7 +180,6 @@ html body .navbar-search-heading button:focus-visible { outline-offset: -3px; }
     overscroll-behavior: contain;
     opacity: 0;
     transform: translateY(-6px);
-    transition: opacity var(--search-ease), transform var(--search-ease), display var(--search-ease) allow-discrete, overlay var(--search-ease) allow-discrete;
   }
   .navbar-search-dialog[open] { opacity: 1; transform: none; }
   .navbar-search-dialog:not([open]), .navbar-search-dialog:not([open])::backdrop { pointer-events: none; }
@@ -203,10 +196,6 @@ html body .navbar-search-heading button:focus-visible { outline-offset: -3px; }
 
 @media (max-width: 379px) {
   .header-inner:has(> .navbar-search) .brand-text { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navbar-search-field::before, .navbar-search-glass, .navbar-search-panel, .navbar-search-dialog { transition: none; }
 }
 
 @media (forced-colors: active) {

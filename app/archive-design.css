@@ -14,3 +14,23 @@ html body :is(.paper-card h3,.favorites-list h3,.admin-records li>div>strong){fo
 html body :is(.paper-card h3 a,.favorites-list h3 a){font:inherit;white-space:normal;overflow-wrap:anywhere;display:block;overflow:visible;-webkit-line-clamp:unset}
 html body .detail-panel h1{font-size:clamp(32px,4vw,40px)}
 html body :is(.card-authors,.detail-byline,.review-authors,.favorites-list h3+p){font:400 var(--type-small)/1.5 var(--font-ui);text-transform:none}
+
+.space-background{position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
+html body .site-header{background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border)}
+html body .site-header::before,html body .site-header::after{content:none}
+html body :is(.page-intro,.filters,.detail-panel,.auth-card,.admin-panel,.metadata,.state-card,.research-learning .learning-surface,.learning-block,.favorites-panel,.program-showcase-card,.contact-card,.how-steps,.faq-list details,.account-dropdown,.mobile-panel,.color-vision-popover,.citation-dialog,.archive-modal,.reference-hero-card){
+ background:var(--surface);color:var(--ink);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--card-shadow)
+}
+:root{--green:var(--brand-green);--feedback-time:140ms}
+:root[data-theme="dark"]{--green:color-mix(in srgb,var(--brand-green) 32%,white)}
+html body :is(button,.button){border-radius:var(--button-radius);min-height:44px}
+html body :is(.keyword-chip,.program-badge){border-radius:999px}
+.program-index ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.program-index li a{display:flex;align-items:center;gap:12px;padding:16px;min-height:56px;border:1px solid var(--card-border);border-radius:var(--radius);background:var(--surface);font-size:var(--type-body)}
+html body .reference-hero-card{border:1px solid var(--card-border)}
+@media(prefers-reduced-motion:no-preference){
+ button:active,.button:active{transform:translateY(1px);transition:transform var(--feedback-time) ease-out}
+ .mobile-panel:not([hidden]),.account-dropdown,.color-vision-popover:not([hidden]){animation:menu-open var(--feedback-time) ease-out}
+ @keyframes menu-open{from{transform:translateY(-3px)}to{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

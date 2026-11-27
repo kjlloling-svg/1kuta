@@ -1,13 +1,8 @@
 /* Presentation-only tokens and surfaces. Existing semantic names stay compatible. */
-:root {
- --primary-50:#F0FDF4;--primary-100:#DCFCE7;--primary-200:#BBF7D0;--primary-300:#86EFAC;--primary-400:#4ADE80;
- --primary-500:#22C55E;--primary-600:#16A34A;--primary-700:#15803D;--primary-800:#166534;--primary-900:#14532D;
- --mesh-green:#86C99C;--mesh-pink:#F472B6;--mesh-purple:#8B5CF6;--mesh-warm:#E2725B;
-}
 /* A solid reading plane means text contrast never depends on moving decoration. */
-html .welcome-content {background:var(--surface);padding:24px;border-radius:22px}
+html .welcome-content {background:var(--surface);padding:24px;border-radius:var(--radius)}
 html .filters{background:var(--surface);box-shadow:none}
-html .page-intro,html .how-steps,html .favorites-panel {background:var(--surface);padding:24px;border-radius:18px}
+html .page-intro,html .how-steps,html .favorites-panel {background:var(--surface);padding:24px;border-radius:var(--radius)}
 html .button-outline {background:var(--surface)}
 html .citation-dialog,html .archive-modal {background:var(--surface)}
 html .locked-placeholder,html .google-sign-in-divider {opacity:1;color:var(--muted)}
@@ -34,7 +29,6 @@ html:root[data-cvd="red-green"]:not([data-theme="dark"]) {
  --gold:#155FA0;
  --teal:#155FA0;
  --surface-high:#FFFFFF;
- --bokeh-color:#7BAED7;
  --veil:rgba(245,251,247,.96);
  --shadow-light:rgba(255,255,255,.60);
  --shadow-dark:rgba(15,51,32,.10);
@@ -77,7 +71,6 @@ html:root[data-cvd="red-green"][data-theme="dark"] {
  --gold:#8CC8FF;
  --teal:#8CC8FF;
  --surface-high:#193525;
- --bokeh-color:#6698C5;
  --veil:rgba(11,26,18,.96);
  --shadow-light:rgba(242,250,245,.04);
  --shadow-dark:rgba(0,0,0,.30);
@@ -120,7 +113,6 @@ html:root[data-cvd="blue-yellow"]:not([data-theme="dark"]) {
  --gold:#006B60;
  --teal:#006B60;
  --surface-high:#FFFFFF;
- --bokeh-color:#7CC8BA;
  --veil:rgba(245,251,247,.96);
  --shadow-light:rgba(255,255,255,.60);
  --shadow-dark:rgba(15,51,32,.10);
@@ -163,7 +155,6 @@ html:root[data-cvd="blue-yellow"][data-theme="dark"] {
  --gold:#83DCCB;
  --teal:#83DCCB;
  --surface-high:#193525;
- --bokeh-color:#66B9AA;
  --veil:rgba(11,26,18,.96);
  --shadow-light:rgba(242,250,245,.04);
  --shadow-dark:rgba(0,0,0,.30);
@@ -189,30 +180,21 @@ html:root[data-cvd="blue-yellow"][data-theme="dark"] {
  --dept-green-edge:#799B86;
  --dept-green-accent:#83DCCB;
 }
-
-html:root[data-cvd="red-green"] {--mesh-green:#7BAED7;--mesh-pink:#B29BDD;--mesh-purple:#8077CE;--mesh-warm:#E6C65A}
-html:root[data-cvd="blue-yellow"] {--mesh-green:#7CC8BA;--mesh-pink:#E69AB9;--mesh-purple:#BA5F87;--mesh-warm:#C982A2}
 html .header-theme {gap:8px;align-items:center}
 html .color-vision-control {position:relative;flex:none}
 html .color-vision-trigger {display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:none}
 html .color-vision-trigger[aria-expanded=true] {outline:2px solid var(--focus);outline-offset:2px}
-html .color-vision-popover {position:absolute;right:0;top:calc(100% + 12px);width:min(300px,calc(100vw - 28px));padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-popover);z-index:120}
+html .color-vision-popover {position:absolute;right:0;top:calc(100% + 12px);width:min(300px,calc(100vw - 28px));padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);box-shadow:none;z-index:120}
 html .color-vision-popover[hidden] {display:none}
 html .color-vision-popover [role=menuitemradio] {display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:48px;padding:10px 8px;border:2px solid transparent;border-radius:9px;color:var(--ink);background:var(--surface);box-shadow:none;font-size:var(--type-body);line-height:1.4}
 html .color-vision-popover [aria-checked=true] {border-color:var(--line);background:var(--soft);font-weight:700}
 html .color-vision-popover [role=menuitemradio]:focus-visible {outline-offset:-3px}
 html .color-vision-check {display:inline-block;flex:0 0 20px;text-align:center;color:var(--green);font-size:var(--type-heading)}
 html .color-vision-popover p {font-size:var(--type-small);line-height:1.5;color:var(--muted);margin:10px 8px 4px}
-
-html.theme-ready:not(.cvd-initializing) :is(.color-vision-trigger,.color-vision-popover,.color-vision-popover button,.page-intro,.favorites-panel) {transition:transform var(--motion-base) var(--motion-out),opacity var(--motion-fast) var(--motion-out)}
-html.cvd-initializing *,html.cvd-initializing *::before,html.cvd-initializing *::after {transition:none!important}
 @media(max-width:620px){html .header-inner{gap:8px}html .header-inner .brand{flex:1;flex-shrink:1;gap:6px}html .header-inner .brand-text small{max-width:85px;font-size:var(--type-small)}html .menu-trigger{padding-inline:10px}html .header-theme{margin-left:0;gap:6px}html .color-vision-popover{position:fixed;top:calc(var(--header-stack) + 10px);right:14px}}
-@media(prefers-reduced-motion:reduce){html.theme-ready :is(.color-vision-trigger,.color-vision-popover,.color-vision-popover button,.page-intro,.favorites-panel){transition:none!important}}
 /* A static page plane matches the hero fade without another animation loop. */
 html body {isolation:isolate;background:transparent}
 html body::before {content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
-html .about-content {background:var(--surface);border-radius:18px;padding-inline:24px}
+html .about-content {background:var(--surface);border-radius:var(--radius);padding-inline:24px}
 html .page-main {background:transparent}
 html .how-it-works,html .recent-section {background:transparent}
-html.theme-ready:not(.cvd-initializing) :is(.paper-card,.directory-card,.tag,.keyword-chip,.admin-panel,input,select,textarea,.button,.text-link) {transition:transform var(--motion-base) var(--motion-out),opacity var(--motion-fast) var(--motion-out)}
-@media(prefers-reduced-motion:reduce){html.theme-ready *{transition:none!important}}
