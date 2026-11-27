@@ -51,6 +51,21 @@ html body :is(.archive-paper, .collection-notice, .program-showcase-card, .year-
   background: var(--glass-panel);
   box-shadow: var(--glass-relief);
 }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+  .archive-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(170px circle at var(--paper-light-x, 50%) var(--paper-light-y, 50%),
+      color-mix(in srgb, var(--dept-accent) 22%, transparent), transparent 100%);
+    opacity: 0;
+    transition: opacity 140ms ease-out;
+  }
+  .archive-paper[data-lit]:hover::before { opacity: 1; }
+}
 @media (forced-colors: active) {
   :root, .reference-hero {
     --glass-panel: Canvas;

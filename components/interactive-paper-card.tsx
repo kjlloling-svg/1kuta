@@ -3,6 +3,7 @@ import {authorNames,paperTitle} from '@/lib/display-text';
 import {departmentAccentFor} from '@/lib/departments';
 import {ProgramBadge} from './program-badge';
 import {FavoriteButton} from './favorite-button';
+import {PaperCardSurface} from './paper-card-surface';
 import Link from './native-link';
 
 export type PublicPaper={id:number;slug:string;title:string;authors:{name?:string;given:string;family:string;suffix?:string|null}[];year:number;program_id:string;program:string;abstract?:string|null;keywords:string[];status:'pending'|'verified'|'demo';category?:string;created_at?:string;has_file?:boolean;views?:number};
@@ -15,7 +16,7 @@ export function InteractivePaperCard({paper,admin=false,authenticated=false,quer
  const matched=paper.keywords.find(word=>keyword&&word.toLowerCase()===keyword.toLowerCase())
    || (term&&paper.keywords.find(word=>word.toLowerCase().includes(term)))
    || (term&&title.toLowerCase().includes(term)?title.slice(title.toLowerCase().indexOf(term),title.toLowerCase().indexOf(term)+term.length):'');
- return <article className={'paper-card archive-paper '+departmentAccentFor(paper.program_id).className}>
+ return <PaperCardSurface className={'paper-card archive-paper '+departmentAccentFor(paper.program_id).className}>
   <div className="paper-heading-row">
    <ProgramBadge slug={paper.program_id} label={paper.program}/><span className="paper-year">{paper.year}</span>
    {!admin&&paper.status==='verified'&&<FavoriteButton slug={paper.slug}/>}
@@ -28,5 +29,5 @@ export function InteractivePaperCard({paper,admin=false,authenticated=false,quer
     {paper.keywords.length>3&&<li>+{paper.keywords.length-3} more</li>}
   </ul>}
   {!authenticated&&<footer className="paper-lock"><LockKeyhole size={15} aria-hidden="true"/> Abstract</footer>}
- </article>;
+ </PaperCardSurface>;
 }
