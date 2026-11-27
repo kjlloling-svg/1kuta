@@ -2,4 +2,4 @@
 .person-portrait picture, .person-portrait img, .person-portrait-fallback { width: 100%; height: 100%; min-width: 0; min-height: 0; border-radius: 11px; }
 .person-portrait picture, .person-portrait img { display: block; }
 .person-portrait img { object-fit: cover; object-position: var(--portrait-position, center); }
-.person-portrait-fallback { display: grid; place-items: center; background: var(--soft); color: var(--green); font: 600 calc(var(--portrait-size, 104px) * .3)/1 var(--font-inter), system-ui, sans-serif; }
+.person-portrait-fallback { display: grid; place-items: center; background: var(--soft); color: var(--green); font: 600 calc(var(--portrait-size, var(--type-display)) * .3)/1 var(--font-inter), system-ui, sans-serif; }

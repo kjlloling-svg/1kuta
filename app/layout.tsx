@@ -9,11 +9,14 @@ import './motion.css';
 import './liquid-glass.css';
 import './brand.css';
 import './home-reference.css';
+import './archive-design.css';
 import {DesignMotion} from '@/components/design-motion';
 import {ScrollProgress} from '@/components/scroll-progress';
 // Every page header reflects the current local session.
 export const dynamic='force-dynamic';
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
+const reading=localFont({src:'../public/assets/fonts/source-serif-4/source-serif-4-latin-wght-normal.woff2',variable:'--font-reading',weight:'200 900',display:'swap'});
+const display=localFont({src:'../public/assets/fonts/fraunces/fraunces-latin-wght-normal.woff2',variable:'--font-display',weight:'100 900',display:'swap'});
 const inter=localFont({src:[{path:'../public/assets/inter-2.woff2',weight:'400'},{path:'../public/assets/inter-4.woff2',weight:'600'},{path:'../public/assets/inter-5.woff2',weight:'700'}],variable:'--font-inter',display:'swap'});
 export const metadata: Metadata = { metadataBase:new URL(siteUrl), title: { default:'KUTA | SLSU Gumaca Research Repository', template:'%s | KUTA SLSU Gumaca' }, description:'Explore KUTA, the SLSU Gumaca Campus Research Repository. Discover research by title, author, program, keyword, and year.', robots:{index:isSearchIndexable,follow:isSearchIndexable}, openGraph:{type:'website',siteName:'KUTA',title:'KUTA | SLSU Gumaca Research Archive',description:'Discover and preserve research from SLSU Gumaca Campus.',images:[{url:'/opengraph-image.png',width:1200,height:630,alt:'KUTA — SLSU Gumaca Research Archive'}]},twitter:{card:'summary_large_image',title:'KUTA | SLSU Gumaca Research Archive',description:'Discover and preserve research from SLSU Gumaca Campus.',images:['/opengraph-image.png']} };
 // Casual shortcut deterrent only; server-side permissions remain the security boundary.
@@ -37,5 +40,5 @@ function disableDevTools() {
 }
 disableDevTools();
 `;
-export default async function RootLayout({children}: Readonly<{children:React.ReactNode}>) {return <html lang="en" className={inter.variable} suppressHydrationWarning><head><noscript><style>{".learning-interactive{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{__html:browserShortcutScript}}/><meta name="color-scheme" content="light dark"/><script dangerouslySetInnerHTML={{__html:themeBootstrapScript}}/><script dangerouslySetInnerHTML={{__html:colorVisionBootstrapScript}}/></head><body id="top"><DesignMotion/><ScrollProgress/><a className="skip-link" href="#main" tabIndex={0}>Skip to content</a><Header/>{children}<Footer /></body></html>; }
+export default async function RootLayout({children}: Readonly<{children:React.ReactNode}>) {return <html lang="en" className={[inter.variable,reading.variable,display.variable].join(" ")} suppressHydrationWarning><head><noscript><style>{".learning-interactive{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{__html:browserShortcutScript}}/><meta name="color-scheme" content="light dark"/><script dangerouslySetInnerHTML={{__html:themeBootstrapScript}}/><script dangerouslySetInnerHTML={{__html:colorVisionBootstrapScript}}/></head><body id="top"><DesignMotion/><ScrollProgress/><a className="skip-link" href="#main" tabIndex={0}>Skip to content</a><Header/>{children}<Footer /></body></html>; }
 

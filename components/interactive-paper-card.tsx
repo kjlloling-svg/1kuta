@@ -1,4 +1,5 @@
 'use client';
+import {paperTitle,authorNames} from '@/lib/display-text';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,FileText} from 'lucide-react';
 import {FavoriteButton} from './favorite-button';
@@ -36,8 +37,8 @@ export function InteractivePaperCard({paper,onKeyword,admin=false,authenticated=
  },[expandableAbstract,allowed,expanded,abstractExpanded,abstract,busy,notice]);
  return <article className={`paper-card interactive-card ${departmentAccentFor(paper.program_id).className}`}>
   <div className="card-top"><span className="tag" title={program?.label||paper.program}>{program?.label||paper.program}</span><span className="paper-year">{paper.year}</span></div>
-  <h3><Link href={href} title={paper.title}>{paper.title}</Link></h3>
-  <p className="card-authors" title={authors}>{authors}</p>
+  <h3><Link href={href} title={paper.title}>{paperTitle(paper.title)}</Link></h3>
+  <p className="card-authors" title={authorNames(authors)}>{authorNames(authors)}</p>
   <div className="card-metadata"><span>{paper.status==='demo'?'Demo · Sample content only':paper.status==='pending'?'Pending review':'Verified record'}</span>{paper.category&&<span title={paper.category}>{paper.category}</span>}{typeof paper.views==='number'&&Number.isFinite(paper.views)&&paper.views>=0&&<span>{Math.floor(paper.views).toLocaleString()} views</span>}</div>
   <div className="card-keywords-slot"><KeywordChips keywords={paper.keywords} limit={2} onKeyword={onKeyword}/></div>
   <div className="card-preview" id={`abstract-${paper.id}`} aria-busy={busy}>

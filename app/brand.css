@@ -34,7 +34,7 @@ html[data-theme="dark"] .hero-logo-ground{background:rgba(0,0,0,.5)}
 @keyframes kuta-logo-shadow-in{from{transform:translateX(calc(var(--logo-tilt-max)/1deg*2px)) scaleX(.88)}to{transform:translateX(0) scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.hero-logo-tilt-plane,.hero-logo-ground{animation:none!important;transition:none!important;transform:none!important;will-change:auto!important}}
 html body .auth-card .signin-logo{--kuta-logo-height:56px;margin:0 auto 20px}
-html body .university-identity{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:15px;line-height:1.6}
+html body .university-identity{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:var(--type-body);line-height:1.6}
 html body .university-seal{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;padding:2px;background:#fff;border-radius:50%;overflow:hidden}
 html body .university-seal img{display:block;width:36px;height:36px;object-fit:contain}
 @media(max-width:639px){html body .home-page .hero-logo,.hero-logo-tilt{--kuta-logo-height:120px}}
