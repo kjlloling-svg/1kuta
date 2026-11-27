@@ -614,3 +614,77 @@ html .about-page #contact .about-label{font-size:13px}
 html body .about-page #contact{animation:none!important}
 
 html body .record-report-webmail{margin-top:4px}
+
+/* University seal samples and accessible reading palette. */
+:root {
+ --brand-green:#0e5412; --brand-gold:#dcb72b; --card-border:#c8d6cd; --radius:12px; --button-radius:8px; --card-shadow:0 1px 2px rgba(0,0,0,.18);
+ --program-hrdm:#654600; --program-hrdm-surface:#e6e1d6;
+ --program-nurs:#862347; --program-nurs-surface:#ecdce2;
+ --program-bsit:#154d78; --program-bsit-surface:#dae3e9;
+ --program-social:#60386e; --program-social-surface:#e6dfe8;
+ --program-math:#205537; --program-math-surface:#dbe4df;
+ --program-cpt:#753911; --program-cpt-surface:#e9dfd9;
+ --program-mech:#394767; --program-mech-surface:#dfe2e7;
+ --program-hrdm-tint:color-mix(in srgb,var(--program-hrdm) 16%,transparent);
+ --program-nurs-tint:color-mix(in srgb,var(--program-nurs) 16%,transparent);
+ --program-bsit-tint:color-mix(in srgb,var(--program-bsit) 16%,transparent);
+ --program-social-tint:color-mix(in srgb,var(--program-social) 16%,transparent);
+ --program-math-tint:color-mix(in srgb,var(--program-math) 16%,transparent);
+ --program-cpt-tint:color-mix(in srgb,var(--program-cpt) 16%,transparent);
+ --program-mech-tint:color-mix(in srgb,var(--program-mech) 16%,transparent);
+}
+:root[data-theme="dark"] {
+ --card-border:#2c4436; --card-shadow:0 1px 2px rgba(0,0,0,.3);
+ --program-hrdm:#f2d178; --program-hrdm-surface:#36442c;
+ --program-nurs:#ffb7cf; --program-nurs-surface:#384039;
+ --program-bsit:#a7d3ff; --program-bsit-surface:#2a4441;
+ --program-social:#e2b8fc; --program-social-surface:#334041;
+ --program-math:#abe0bc; --program-math-surface:#2a4636;
+ --program-cpt:#ffc18f; --program-cpt-surface:#38412f;
+ --program-mech:#c1caf2; --program-mech-surface:#2e433f;
+}
+:root[data-cvd="red-green"]{
+ --program-hrdm:#534309; --program-hrdm-surface:#e3e1d8;
+ --program-nurs:#653b64; --program-nurs-surface:#e6e0e6;
+ --program-bsit:#194c74; --program-bsit-surface:#dae2e9;
+ --program-social:#514571; --program-social-surface:#e3e1e8;
+ --program-math:#264e57; --program-math-surface:#dce3e4;
+ --program-cpt:#79401d; --program-cpt-surface:#eae0db;
+ --program-mech:#434f60; --program-mech-surface:#e1e3e6;
+}
+:root[data-cvd="red-green"][data-theme="dark"]{
+ --program-hrdm:#efd47b; --program-hrdm-surface:#35442c;
+ --program-nurs:#f6c4e8; --program-nurs-surface:#36423d;
+ --program-bsit:#b1dafb; --program-bsit-surface:#2b4541;
+ --program-social:#d9c5fa; --program-social-surface:#324240;
+ --program-math:#a9e1e0; --program-math-surface:#2a463c;
+ --program-cpt:#f8c39a; --program-cpt-surface:#374231;
+ --program-mech:#c5d7eb; --program-mech-surface:#2f453e;
+}
+:root[data-cvd="blue-yellow"]{
+ --program-hrdm:#704108; --program-hrdm-surface:#e8e1d7;
+ --program-nurs:#87314d; --program-nurs-surface:#ecdee3;
+ --program-bsit:#235953; --program-bsit-surface:#dce4e3;
+ --program-social:#6c3850; --program-social-surface:#e7dfe3;
+ --program-math:#34502e; --program-math-surface:#dfe3de;
+ --program-cpt:#72402c; --program-cpt-surface:#e8e0dd;
+ --program-mech:#3a4b59; --program-mech-surface:#dfe2e4;
+}
+:root[data-cvd="blue-yellow"][data-theme="dark"]{
+ --program-hrdm:#f5cfa9; --program-hrdm-surface:#364433;
+ --program-nurs:#f8b8cd; --program-nurs-surface:#374039;
+ --program-bsit:#a6e2d5; --program-bsit-surface:#2a473a;
+ --program-social:#f2c1dc; --program-social-surface:#36413c;
+ --program-math:#bedcaa; --program-math-surface:#2e4634;
+ --program-cpt:#ffd0b7; --program-cpt-surface:#384436;
+ --program-mech:#c1d4de; --program-mech-surface:#2e443c;
+}
+.program-hrdm{--dept-text:var(--program-hrdm);--dept-accent:var(--program-hrdm);--dept-edge:var(--program-hrdm);--dept-tint:var(--program-hrdm-tint)}
+.program-nurs{--dept-text:var(--program-nurs);--dept-accent:var(--program-nurs);--dept-edge:var(--program-nurs);--dept-tint:var(--program-nurs-tint)}
+.program-bsit{--dept-text:var(--program-bsit);--dept-accent:var(--program-bsit);--dept-edge:var(--program-bsit);--dept-tint:var(--program-bsit-tint)}
+.program-social{--dept-text:var(--program-social);--dept-accent:var(--program-social);--dept-edge:var(--program-social);--dept-tint:var(--program-social-tint)}
+.program-math{--dept-text:var(--program-math);--dept-accent:var(--program-math);--dept-edge:var(--program-math);--dept-tint:var(--program-math-tint)}
+.program-cpt{--dept-text:var(--program-cpt);--dept-accent:var(--program-cpt);--dept-edge:var(--program-cpt);--dept-tint:var(--program-cpt-tint)}
+.program-mech{--dept-text:var(--program-mech);--dept-accent:var(--program-mech);--dept-edge:var(--program-mech);--dept-tint:var(--program-mech-tint)}
+
+.program-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--dept-tint);color:var(--dept-text);font:600 13px/1.4 var(--font-inter),sans-serif}
