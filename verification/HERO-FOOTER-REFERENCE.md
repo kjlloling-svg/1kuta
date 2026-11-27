@@ -33,3 +33,13 @@ Lint, production build, and existing UI/layout/access checks passed. Browser che
 The subsequent glassmorphism request adds a translucent panel, a 20px backdrop blur (12px on phones), a fine highlighted border, and a soft shadow. The logo side blends back into its original canvas to retain the blue tassel's contrast. The artwork itself stays unfiltered. Reduced-transparency/forced-color settings and browsers without backdrop-filter support receive a solid surface.
 
 Lint/build and existing UI/layout/access checks passed. Twelve desktop/mobile theme combinations passed glass-style, overflow, and browser-error checks. Text colors were compared against samples of the actual rendered background with foreground content temporarily hidden without affecting layout; the lowest sampled ratio was 5.55:1. Reduced-transparency fallback was verified in dark and light themes at both widths. Screenshots/results are in `outputs/glass-hero/`. Only `app/home-reference.css` and this report change in this update.
+
+## Brand heading and responsive cleanup
+
+The next revision replaces the hero eyebrow, previous headline, and description with one large H1: "Knowledge & Universal Technology Archive". The hero's course chips and all-programs shortcut are removed, along with their unused data imports and CSS. Existing archive statistics remain. Program browsing remains available in the main navigation and footer; the footer link has an explicit "Browse programs" accessible label.
+
+The heading uses balanced line wrapping and up to 78px desktop type. Phones use a compact single-row search with 16px input text, a shorter placeholder, three equal statistics columns, reduced spacing, and a smaller proportional logo. The glass panel, fort photograph, native search submission, and existing tilt are retained.
+
+Lint, production build, and the existing UI/layout/access checks passed. The responsive review covers 320, 360, 375, 390, 430, 768, 900, 1024, 1366, and 1920px widths in dark/light themes, with additional color-vision checks at phone and desktop sizes (28 cases total). Checks verify the exact single heading, removal of hero course links and the old copy, no horizontal overflow/clipping, minimum control sizes, 16px input text, inline phone search, and successful native search submission. Screenshots and results are in `outputs/responsive-brand-hero/`.
+
+Files changed in this revision: `app/page.tsx`, `app/home-reference.css`, `components/home-search.tsx`, `components/site-shell.tsx` (footer accessible label), and this report. No existing test scripts were edited. This remains a local feature-branch revision, not a production deployment.
