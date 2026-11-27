@@ -1,3 +1,4 @@
+import {team, officials} from '@/lib/project-people';
 import type { Metadata } from 'next';
 import Link from '@/components/native-link';
 import { PersonPortrait } from '@/components/person-portrait';
@@ -26,60 +27,6 @@ const leadership=[
     "tier": "director"
   }
 ] as const;
-const officials=[
-  {
-    "name": "Harlene L. Dimailig",
-    "role": "Program Chairperson, BSBA Human Resource Management",
-    "image": "/images/about/faculty/MAAM Harlene L. Dimailig.jpg"
-  },
-  {
-    "name": "Krish Bernadette P. Palay",
-    "role": "Program Chairperson, BSEd Social Studies",
-    "image": "/images/about/faculty/MAAM Krish Bernadette P. Palay.jpg"
-  },
-  {
-    "name": "Ian Titus Ramones",
-    "role": "Program Chairperson, BSIT – Computer Technology",
-    "image": "/images/about/faculty/SIR Ian Titus Ramones.jpg"
-  },
-  {
-    "name": "Kevo Riel U. Tarray",
-    "role": "Program Chairperson, BSEd Mathematics",
-    "image": "/images/about/faculty/SIR Kevo Riel U. Tarray.jpg"
-  },
-  {
-    "name": "Felisicimo E. Santiago",
-    "role": "Research and Extension Coordinator",
-    "image": "/images/about/faculty/SIR Felicisimo E. Santiago.jpg"
-  },
-  {
-    "name": "Jhon Kenneth Aguado",
-    "role": "SLSU Gumaca University Librarian",
-    "image": "/images/about/faculty/jhon-kenneth-aguado.jpg",
-    "webp": "/images/about/faculty/jhon-kenneth-aguado.webp",
-    "imageWidth": 208,
-    "imageHeight": 208,
-    "alt": "Jhon Kenneth Aguado, SLSU Gumaca University Librarian"
-  }
-];
-const team=[
-  {
-    "name": "Alfred James Reth Lutching Dionco",
-    "role": "Researchers & developers",
-    "image": "/images/about/researchers/RETH.jpg"
-  },
-  {
-    "name": "Prince Laurel",
-    "role": "Researchers & developers",
-    "image": "/images/about/researchers/PRINCE.png"
-  },
-  {
-    "name": "Kurt John Lenoel Loling",
-    "role": "Researchers & developers",
-    "image": "/images/about/researchers/KURT FORMAL.jpg"
-  }
-];
-
 type Person = { name: string; role: string; image?: string; webp?: string; alt?: string; imageWidth?: number; imageHeight?: number; tier?: 'president' | 'director' };
 function PersonCard({ person, researcher = false }: { person: Person; researcher?: boolean }) {
   const Heading = researcher ? 'h3' : 'h4';
@@ -138,11 +85,17 @@ export default async function About() {
         <h2 id="values-title">What guides this project.</h2>
         <ol className="about-values">{values.map(([title,description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
       </section>
-      <section id="contact" className="about-section about-contact" aria-labelledby="contact-title" data-about-section="contact">
+      <section id="explore" className="about-section about-contact" aria-labelledby="explore-title" data-about-section="explore">
         <p className="about-label">05 / EXPLORE</p>
-        <h2 id="contact-title">Explore the research.</h2>
+        <h2 id="explore-title">Explore the research.</h2>
         <p>Find papers by title, author, program, keyword, or year.</p>
         <div className="about-actions"><Link className="about-primary" href="/research-papers">Browse the archive <span aria-hidden="true">↗</span></Link><Link className="about-secondary" href="/faq">Read the FAQ</Link></div>
+      </section>
+      <section id="contact" className="about-section" aria-labelledby="contact-title" data-about-section="contact">
+        <p className="about-label">06 / CONTACT</p>
+        <h2 id="contact-title">Contact KUTA</h2>
+        <p>Ask about the archive, request a record correction, or get help with your account.</p>
+        <Link className="about-secondary about-contact-link" href="/contact">Contact KUTA</Link>
       </section>
       <a className="about-back" href="#about-top">Back to top ↑</a>
     </div>

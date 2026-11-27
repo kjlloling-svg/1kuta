@@ -602,3 +602,15 @@ html .theme-toggle[aria-checked=true]{box-shadow:var(--shadow-raised)}
 html .theme-toggle:disabled{opacity:.6}
 
 @media(prefers-color-scheme:dark){html:not([data-theme]) .theme-knob{transform:translateX(calc(var(--switch-width) - var(--switch-knob) - 12px))}html:not([data-theme]) .theme-rays{transform:scale(.3);opacity:0}html:not([data-theme]) .theme-crescent{transform:translate(-9px,8px)}}
+
+/* Contact entry points; scoped to this revision. */
+html body .record-report-link,html body .contact-help a,html body .about-contact-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.record-report-link{margin-top:20px;line-height:1.6}
+html body .contact-help{font-size:14px;margin:18px 0 0}
+html body .record-report-link:focus-visible,html body .contact-help a:focus-visible,html body .about-contact-link:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+/* Keep the added navigation item readable within the existing header. */
+html .desktop-nav a{font-size:13px;padding-inline:7px}
+html .about-page #contact .about-label{font-size:13px}
+html body .about-page #contact{animation:none!important}
+
+html body .record-report-webmail{margin-top:4px}
