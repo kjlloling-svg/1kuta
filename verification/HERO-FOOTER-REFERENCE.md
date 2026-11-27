@@ -27,3 +27,9 @@ At the owner's next request, the hero was enlarged into the homepage's opening s
 On a 1920 × 1000 viewport, the card measures 1600 × 848px. On a 1366 × 768 laptop, it measures approximately 1326 × 629px and the search field ends at y=515px, keeping search in the opening screen. No horizontal overflow was observed.
 
 Lint, production build, and existing UI/layout/access checks passed. Browser checks passed all 18 combinations of 1920px, 1366px, and 375px widths, light/dark themes, and the three color-vision settings. Screenshots and results for this update are in `outputs/landing-hero/`. This update changes only `app/home-reference.css`, `components/kuta-logo.tsx`, and this report.
+
+## Frosted-glass hero
+
+The subsequent glassmorphism request adds a translucent panel, a 20px backdrop blur (12px on phones), a fine highlighted border, and a soft shadow. The logo side blends back into its original canvas to retain the blue tassel's contrast. The artwork itself stays unfiltered. Reduced-transparency/forced-color settings and browsers without backdrop-filter support receive a solid surface.
+
+Lint/build and existing UI/layout/access checks passed. Twelve desktop/mobile theme combinations passed glass-style, overflow, and browser-error checks. Text colors were compared against samples of the actual rendered background with foreground content temporarily hidden without affecting layout; the lowest sampled ratio was 5.55:1. Reduced-transparency fallback was verified in dark and light themes at both widths. Screenshots/results are in `outputs/glass-hero/`. Only `app/home-reference.css` and this report change in this update.
