@@ -648,3 +648,17 @@ html body .record-report-webmail{margin-top:4px}
 .program-mech{--dept-text:var(--program-mech);--dept-accent:var(--program-mech);--dept-edge:var(--program-mech);--dept-tint:var(--program-mech-tint)}
 
 .program-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--dept-tint);color:var(--dept-text);font:600 var(--type-small)/1.4 var(--font-inter),sans-serif}
+
+/* DotField: isolate its negative layer above the page background, below content. */
+body{isolation:isolate}
+body .space-background{z-index:-20}
+html body::before{z-index:-30}
+.margin-dots-mask{
+ --content:1190px;
+ --fade:48px;
+ --margin-mask:linear-gradient(to right,#000 0,#000 calc(50% - var(--content)/2 - var(--fade)),transparent calc(50% - var(--content)/2),transparent calc(50% + var(--content)/2),#000 calc(50% + var(--content)/2 + var(--fade)),#000 100%);
+ -webkit-mask-image:var(--margin-mask);
+ mask-image:var(--margin-mask);
+}
+@media(max-width:1279px),(forced-colors:active),(prefers-contrast:more){.margin-dots-mask{display:none}}
+html[data-cvd]:not([data-cvd="default"]) .margin-dots-mask{display:none}

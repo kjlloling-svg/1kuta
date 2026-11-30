@@ -9,6 +9,7 @@ import './brand.css';
 import './home-reference.css';
 import './archive-design.css';
 import './archive-glass.css';
+import {MarginDots} from '@/components/backgrounds/MarginDots';
 import {ScrollProgress} from '@/components/scroll-progress';
 // Every page header reflects the current local session.
 export const dynamic='force-dynamic';
@@ -38,5 +39,5 @@ function disableDevTools() {
 }
 disableDevTools();
 `;
-export default async function RootLayout({children}: Readonly<{children:React.ReactNode}>) {return <html lang="en" className={[inter.variable,reading.variable,display.variable].join(" ")} suppressHydrationWarning><head><noscript><style>{".learning-interactive{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{__html:browserShortcutScript}}/><meta name="color-scheme" content="light dark"/><script dangerouslySetInnerHTML={{__html:themeBootstrapScript}}/><script dangerouslySetInnerHTML={{__html:colorVisionBootstrapScript}}/></head><body id="top"><ScrollProgress/><a className="skip-link" href="#main" tabIndex={0}>Skip to content</a><Header/>{children}<Footer /></body></html>; }
+export default async function RootLayout({children}: Readonly<{children:React.ReactNode}>) {return <html lang="en" className={[inter.variable,reading.variable,display.variable].join(" ")} suppressHydrationWarning><head><noscript><style>{".learning-interactive{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{__html:browserShortcutScript}}/><meta name="color-scheme" content="light dark"/><script dangerouslySetInnerHTML={{__html:themeBootstrapScript}}/><script dangerouslySetInnerHTML={{__html:colorVisionBootstrapScript}}/></head><body id="top">{process.env.KUTA_MARGIN_DOTS !== 'off' && <MarginDots/>}<ScrollProgress/><a className="skip-link" href="#main" tabIndex={0}>Skip to content</a><Header/>{children}<Footer /></body></html>; }
 
