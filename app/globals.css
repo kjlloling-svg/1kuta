@@ -290,10 +290,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .admin-panel h2{font-size:var(--type-heading);margin:0 0 8px}
 .admin-panel>p{color:var(--muted)}
 .admin-records{list-style:none;padding:0;margin:20px 0}
-.admin-records li{padding:16px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.admin-records strong{display:block;overflow-wrap:anywhere}
 .admin-records small{display:block;color:var(--muted);margin-top:5px}
-.admin-record-actions{display:flex;gap:7px;flex-wrap:wrap}
 .admin-record-actions button{font-size:var(--type-small)}
 .admin-form{display:grid;gap:14px;margin-top:20px}
 .admin-form label{display:grid;gap:5px;font-weight:600}
@@ -330,7 +327,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:620px){.wrap{width:min(100% - 28px,1190px)}
 .hero-search input{width:calc(100% - 45px)}
 .admin-form-row{grid-template-columns:1fr}
-.admin-records li{align-items:flex-start;flex-direction:column}
 .card-actions button{flex:1 1 calc(50% - 8px)}
 .citation-dialog{padding:20px}
 }
@@ -518,7 +514,7 @@ html[data-theme="dark"] .theme-knob{transform:translateX(calc(var(--switch-width
 html[data-theme="dark"] .theme-icon{transform:rotate(-15deg) scale(1.08)}
 html[data-theme="dark"] .theme-rays{transform:scale(.3);opacity:0}
 html[data-theme="dark"] .theme-crescent{transform:translate(-9px,8px)}
-.directory-card,.paper-card,.detail-panel,.admin-records li{position:relative;overflow:hidden;border-top:1px solid var(--line);isolation:isolate}
+.directory-card,.paper-card,.detail-panel{position:relative;overflow:hidden;border-top:1px solid var(--line);isolation:isolate}
 html .tag,html :is(.paper-card,.detail-panel,.admin-records,.keyword-filter) .keyword-chip,html .filters select{box-shadow:none}
 .tag{border-left:4px solid var(--dept-accent)}
 .locked-research{width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);padding:16px;margin:16px 0;color:var(--ink)}
@@ -529,7 +525,6 @@ html .tag,html :is(.paper-card,.detail-panel,.admin-records,.keyword-filter) .ke
 /* Do not restore authenticated content from a stale back/forward snapshot. */
 html[data-restoring] body{visibility:hidden}
 
-.admin-records li{padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-gradient);margin-bottom:12px;box-shadow:none;min-width:0}
 .admin-records li>div{min-width:0}
 /* Count-based spans preserve chronological order; mobile uses a single column. */
 .year-section{background:var(--surface)}

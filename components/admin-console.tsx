@@ -7,6 +7,10 @@ import {departmentAccentFor} from '@/lib/departments';
 import {normalizeKeywords} from '@/lib/keywords.mjs';
 import {KeywordChips} from './keyword-chips';
 import {uploadPaper} from '@/lib/upload-paper';
+import {BadgeCheck,Clock,Pencil,Trash2} from 'lucide-react';
+import {cn} from '@/lib/utils';
+import {SegmentedControl,type SegmentedOption} from './ui/segmented-control';
+import {StatusBadge} from './admin-status-badge';
 
 import { useCallback,useEffect,useRef,useState,type FormEvent } from 'react';
 type Program={id:number;slug:string;name:string;major:string|null};
@@ -23,6 +27,7 @@ export function AdminConsole({initialReview,initialResult,initialPrograms=[]}:{i
   const [editing,setEditing]=useState<number|null>(null),[busy,setBusy]=useState(false),[loading,setLoading]=useState(!initialResult),[notice,setNotice]=useState(''),[file,setFile]=useState<File|null>(null);
   const [review,setReview]=useState<Review>(initialReview||{q:'',status:'pending',program:'',page:1}),[ready,setReady]=useState(false);
   const [counts,setCounts]=useState<Counts|null>(initialResult||null),[listError,setListError]=useState('');
+  const [statusError,setStatusError]=useState('');
   const sequence=useRef(0);
   useEffect(()=>{const sync=()=>{setReview(readReview());setReady(true);};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
   const refresh=useCallback(async(signal?:AbortSignal)=>{
@@ -42,7 +47,7 @@ export function AdminConsole({initialReview,initialResult,initialPrograms=[]}:{i
   },[review]);
   useEffect(()=>{if(!ready)return;const controller=new AbortController();const timer=setTimeout(()=>void refresh(controller.signal),300);return()=>{clearTimeout(timer);controller.abort();};},[refresh,ready]);
   const filter=(part:Partial<Review>)=>setReview(current=>({...current,...part,page:part.page??1}));
-  function set<K extends keyof Form>(key:K,value:Form[K]){setForm(f=>({...f,[key]:value}));}
+  function set<K extends keyof Form>(key:K,value:Form[K]){setForm(f=>({...f,[key]:value}));if(key==='status')setStatusError('');}
   async function edit(row:Row){
     setBusy(true);setNotice('');
     try{
@@ -56,6 +61,8 @@ export function AdminConsole({initialReview,initialResult,initialPrograms=[]}:{i
   }
   async function save(event:FormEvent<HTMLFormElement>){
     event.preventDefault();if(saveLock.current||busy||importBusy)return;setNotice('');setSuccess('');
+    if(!['pending','verified'].includes(form.status)){setStatusError('Choose a status.');return;}
+    setStatusError('');
     let body;
     try{body=paperInput.parse({...form,authors:parseAuthors(form.authors),program_id:Number(form.program_id),year:Number(form.year),keywords:normalizeKeywords(form.keywords)});}catch(error){setNotice(issueMessage(error));return;}
     if(file && (file.type!=='application/pdf'||file.size>10*1024*1024)){setNotice('Choose a PDF of 10 MB or less.');return;}
@@ -75,13 +82,23 @@ export function AdminConsole({initialReview,initialResult,initialPrograms=[]}:{i
     try{const res=await fetch(`/api/papers/${row.id}`,{method:'DELETE'});if(!res.ok)throw new Error(((await res.json()) as {error?:string}).error||'Unable to delete.');setNotice('Record deleted.');await refresh();}
     catch(e){setNotice((e as Error).message);}finally{setBusy(false);}
   }
+  const statusOptions:SegmentedOption<Form['status']|'demo'>[]=[
+    {value:'pending',label:'Pending review',Icon:Clock,activeClass:'segment-pending',disabled:busy||importBusy||legacyDemo},
+    {value:'verified',label:'Verified',Icon:BadgeCheck,activeClass:'segment-verified',disabled:busy||importBusy||legacyDemo},
+    ...(legacyDemo?[{value:'demo' as const,label:'Demo',activeClass:'segment-demo',disabled:true}]:[]),
+  ];
   return <div className="admin-layout">
     <section className="admin-panel" aria-labelledby="admin-list-title"><h2 id="admin-list-title">Records</h2>
       <div className="review-controls"><label htmlFor="review-search">Search records</label><div className="review-search"><input id="review-search" type="search" maxLength={200} value={review.q} onChange={e=>filter({q:e.target.value})} placeholder="Title, author, keyword, program, or year"/>{review.q&&<button type="button" aria-label="Clear record search" onClick={()=>filter({q:''})}>×</button>}</div>
-      <div className="review-selects"><label><span id="review-status-label">Status</span><select aria-labelledby="review-status-label" value={review.status} onChange={e=>filter({status:e.target.value})}>{(['pending','verified','all'] as const).map(status=><option key={status} value={status}>{status[0].toUpperCase()+status.slice(1)}{counts?` (${counts.statuses[status]})`:''}</option>)}</select></label>
+      <div className="review-selects"><SegmentedControl legend="Status" value={review.status} onChange={status=>filter({status})} options={(['pending','verified','all'] as const).map(status=>({value:status,label:(status[0].toUpperCase()+status.slice(1))+(counts?' · '+counts.statuses[status]:''),Icon:status==='pending'?Clock:status==='verified'?BadgeCheck:undefined,activeClass:'segment-'+status}))}/>
       <label><span id="review-program-label">Program</span><select aria-labelledby="review-program-label" value={review.program} onChange={e=>filter({program:e.target.value})}><option value="">All programs{counts?` (${counts.programs.reduce((n,p)=>n+p.count,0)})`:''}</option>{counts?.programs.map(p=><option key={p.slug} value={p.slug}>{p.label} ({p.count})</option>)}</select></label></div></div>
       <p role="status" className="review-summary">{loading?'Searching records…':listError?'Records unavailable':`${counts?.total??0} matching ${counts?.total===1?"record":"records"}`}</p>
-      {listError?<div role="alert"><p>{listError}</p><button type="button" onClick={()=>void refresh()}>Retry records</button></div>:<div aria-busy={loading}>{rows.length?<ul className="admin-records">{rows.map(row=><li key={row.id} className={departmentAccentFor(row.program_id).className}><div><strong>{paperTitle(row.title)}</strong><ProgramBadge slug={row.program_id} label="Uncategorized"/><p className="review-authors">{authorNames(row.authors||'')||'Authors not recorded'}</p><KeywordChips keywords={row.keywords}/><small>{row.year} · {row.status}{row.has_file?' · PDF attached':''}</small></div><div className="admin-record-actions"><button type="button" disabled={busy||importBusy||loading} onClick={()=>edit(row)}>Edit</button><button type="button" disabled={busy||importBusy||loading} onClick={()=>remove(row)}>Delete</button></div></li>)}</ul>:!loading&&<p>No records match. Try another search, status, or program.</p>}</div>}
+      {listError?<div role="alert"><p>{listError}</p><button type="button" onClick={()=>void refresh()}>Retry records</button></div>:<div aria-busy={loading}>{rows.length?<ul className="admin-records">{rows.map(row=><li key={row.id} className={cn('admin-record',departmentAccentFor(row.program_id).className)}>
+        <div className="admin-record-head"><strong className="admin-record-title" title={paperTitle(row.title)}>{paperTitle(row.title)}</strong><ProgramBadge slug={row.program_id} label="Uncategorized"/></div>
+        <p className="review-authors">{authorNames(row.authors||'')||'Authors not recorded'}</p><KeywordChips keywords={row.keywords} max={3}/>
+        <div className="admin-record-foot"><div className="admin-record-meta"><span>{row.year}</span><StatusBadge status={row.status}/>{row.has_file?<span>PDF attached</span>:<span className="warn">No PDF</span>}</div>
+        <div className="admin-record-actions"><button type="button" disabled={busy||importBusy||loading} onClick={()=>edit(row)}><Pencil aria-hidden="true" size={16}/>Edit</button><button type="button" className="danger" disabled={busy||importBusy||loading} onClick={()=>remove(row)} aria-label={`Delete ${paperTitle(row.title)}`}><Trash2 aria-hidden="true" size={16}/>Delete</button></div></div>
+      </li>)}</ul>:!loading&&<p>No records match. Try another search, status, or program.</p>}</div>}
       {counts&&counts.pages>1&&<nav className="pagination" aria-label="Review queue pages"><button disabled={loading||counts.page<=1} type="button" onClick={()=>filter({page:counts.page-1})}>Previous</button><span>Page {counts.page} of {counts.pages}</span><button disabled={loading||counts.page>=counts.pages} type="button" onClick={()=>filter({page:counts.page+1})}>Next</button></nav>}
       <button className="button button-outline" type="button" disabled={loading||busy} onClick={()=>void refresh()}>Refresh records</button></section>
     <section className="admin-panel" id="record-form" aria-labelledby="admin-form-title"><h2 id="admin-form-title">{editing?'Edit research record':'Add research record'}</h2><p>Pending records are hidden from public search. Verified records are public.</p><div className="admin-form-actions"><button type="button" className="button button-outline" aria-pressed={!batch} disabled={busy||importBusy} onClick={()=>setBatch(false)}>Add record</button><button type="button" className="button button-outline" aria-pressed={batch} disabled={busy||importBusy} onClick={()=>setBatch(true)}>Upload multiple records</button></div>{batch?<BatchImporter programs={programs} onImported={refresh} onBusy={setImportBusy}/>:<form onSubmit={save} className="admin-form" aria-busy={busy}>
@@ -91,7 +108,8 @@ export function AdminConsole({initialReview,initialResult,initialPrograms=[]}:{i
       <label>Category<input value="Research Paper" readOnly/></label>
       <label>Keywords <small>Separate with commas</small><input value={form.keywords} onChange={e=>set('keywords',e.target.value)}/></label><KeywordChips keywords={form.keywords}/>
       <label><span id="record-abstract-label">Abstract</span><textarea aria-labelledby="record-abstract-label" rows={5} value={form.abstract} onChange={e=>set('abstract',e.target.value)}/></label>
-      {legacyDemo?<p role="note">The status of this existing demo record will be preserved.</p>:<label><span id="record-status-label">Status</span><select aria-labelledby="record-status-label" value={form.status} onChange={e=>set('status',e.target.value as Form['status'])}><option value="pending">Pending review</option><option value="verified">Verified</option></select></label>}
+      <SegmentedControl legend="Status" required value={legacyDemo?'demo':form.status} onChange={status=>{if(status!=='demo')set('status',status);}} options={statusOptions} error={statusError}/>
+      {legacyDemo&&<p className="admin-demo-note">Demo record, sample content only</p>}
       <label>PDF <small>Optional, up to 10 MB; available only to administrators</small><input ref={fileInput} type="file" accept="application/pdf,.pdf" onChange={e=>setFile(e.target.files?.[0]||null)}/></label>
       <div className="admin-form-actions"><button className="button button-primary" disabled={busy||importBusy} type="submit">{busy?'Saving…':editing?'Save changes':'Add record'}</button>{editing&&<button className="button button-outline" type="button" disabled={busy} onClick={()=>{setEditing(null);setForm(empty());setLegacyDemo(false);setFile(null);if(fileInput.current)fileInput.current.value='';}}>Cancel edit</button>}</div>
     </form>}<div className="admin-save-feedback"><p role="status">{success}</p>{success&&<button type="button" className="button button-outline" onClick={()=>setSuccess('')}>Dismiss</button>}</div><p role="alert" className="admin-notice">{notice}</p></section>
