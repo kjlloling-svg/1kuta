@@ -9,7 +9,7 @@ const serverSnapshot=()=>null;
 export function ThemeToggle(){
  const mask=useId();
  const theme=useSyncExternalStore(subscribe,snapshot,serverSnapshot);
- return <button type="button" role="switch" className="theme-toggle" data-theme-control aria-label="Dark mode" aria-checked={theme==='dark'} title="Dark mode" disabled={theme===null} onClick={()=>changeTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}>
+ return <button type="button" role="switch" className="theme-toggle" data-theme-control aria-label="Dark mode" aria-checked={theme==='dark'} title="Dark mode" disabled={theme===null} onClick={event=>changeTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',event.currentTarget)}>
   <span className="theme-knob" aria-hidden="true">
    <svg className="theme-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <defs><mask id={mask}><rect width="24" height="24" fill="white"/><circle className="theme-crescent" cx="24" cy="0" r="7" fill="black"/></mask></defs>

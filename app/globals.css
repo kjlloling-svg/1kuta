@@ -662,3 +662,15 @@ html body::before{z-index:-30}
 }
 @media(max-width:1279px),(forced-colors:active),(prefers-contrast:more){.margin-dots-mask{display:none}}
 html[data-cvd]:not([data-cvd="default"]) .margin-dots-mask{display:none}
+
+/* Theme switch animation: the new theme spreads out in a circle from the switch (see lib/theme.mjs). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+::view-transition-old(root){z-index:1}
+/* The knob slides and the sun turns into a crescent moon once the first paint is done. */
+html.theme-ready .theme-knob{transition:transform .55s cubic-bezier(.7,0,.2,1),background-color .4s ease}
+html.theme-ready .theme-icon{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+html.theme-ready .theme-rays{transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s ease}
+html.theme-ready .theme-crescent{transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.theme-ready[data-theme="dark"] .theme-icon{transform:rotate(-375deg) scale(1.08)}
+@media (prefers-reduced-motion:reduce){html.theme-ready :is(.theme-knob,.theme-icon,.theme-rays,.theme-crescent){transition:none}}
