@@ -3,7 +3,7 @@ import {FilePenLine, BookPlus, KeyRound, MessageCircle, ArrowUpRight, ShieldChec
 import Link from '@/components/native-link';
 import {CopyContactAddress} from '@/components/copy-contact-address';
 import {contactEmail, contactMailto, contactGmail, contactTopics} from '@/lib/contact';
-import {team, officials} from '@/lib/project-people';
+import {team} from '@/lib/project-people';
 import './contact.css';
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: 'Contact KUTA, the SLSU Gumaca research archive, for record corrections, adding verified research, SLSU account help, questions, and feedback.',
 };
 const icons = [FilePenLine, BookPlus, KeyRound, MessageCircle];
-const maintainers = [...team, ...officials.filter(person => person.role === 'SLSU Gumaca University Librarian' || person.role === 'Research and Extension Coordinator')];
+const maintainers = team;
 
 export default function Contact() {
   const email = contactEmail();

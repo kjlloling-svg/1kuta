@@ -20,7 +20,7 @@ async function checkAsset(path){
 }
 for(const path of assets)await checkAsset(path);
 for(const [path,status] of [['/api/admin/export.csv',401],['/api/private.png',401],['/admin',307],['/admin/report.png',307],['/api/papers/1/citation',403],['/api/research-papers/theme-fixture/abstract',403]])assert.equal((await request(path)).status,status,path);
-const image='/images/about/faculty/frederick-t-villa.webp';
+const image='/images/about/researchers/RETH.jpg.webp';
 for(let i=0;i<160;i++)await checkAsset(image);
 assert.equal((await request('/api/stats')).status,200,'asset requests must not consume the anonymous page budget');
 let limited=false;for(let i=0;i<125;i++){const response=await request('/api/stats');await response.arrayBuffer();if(response.status===429)limited=true;else assert.equal(response.status,200);}

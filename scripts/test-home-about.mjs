@@ -5,7 +5,7 @@ import {themeTestServer} from './theme-test-server.mjs';
 
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.KUTA_PLAYWRIGHT_PATH || 'C:/Users/KurtJohn/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const out='verification/home-officials';
+const out='verification/home-about';
 fs.mkdirSync(out,{recursive:true});
 const server=await themeTestServer();
 const {sqlite}=await import('./local-database.mjs');
@@ -64,7 +64,6 @@ try {
     for(const wrap of wrappers){closeTo(wrap.x,wrappers[0].x,'section left edges align');closeTo(wrap.width,wrappers[0].width,'section widths align');}
     const surfaces=await page.locator('.recent-section .paper-card').evaluateAll(es=>es.map(e=>({depth:getComputedStyle(e).boxShadow,glass:getComputedStyle(e).backdropFilter})));
     for(const surface of surfaces){assert.notEqual(surface.depth,'none','cards retain soft depth');assert.equal(surface.glass,'none','cards do not stack glass and soft depth');}
-    const oldName=await page.locator('main').innerText();assert.equal(oldName.includes('Imelda A. Tangalin, DPM, PhD'),false);
     await noOverflow(page,'home');
     const header=await headerGeometry(page);
     closeTo(header[0].height,width<1280?72:80,'header height preserved');
@@ -95,70 +94,17 @@ try {
     await noOverflow(page,'reduced-motion home');
 
     await page.goto(server.base+'/about',{waitUntil:'load'});
-    const president=page.locator('.about-person-president');
-    const director=page.locator('.about-person-director');
-    const faculty=page.locator('.about-faculty>.about-person');
-    const librarian=faculty.filter({hasText:'Jhon Kenneth Aguado'});
-    assert.equal(await president.locator('h4').innerText(),'Frederick T. Villa, DTech');
-    assert.equal(await president.locator('p').innerText(),'SLSU University President');
-    assert.equal(await director.locator('h4').innerText(),'Imelda A. Tangalin');
-    assert.equal(await director.locator('img').getAttribute('alt'),'Imelda A. Tangalin, Campus Director');
-    assert.equal(new URL(await director.locator('img').getAttribute('src'),server.base).pathname,'/images/about/faculty/imelda-a-tangalin.jpg');
-    assert.equal(new URL(await president.locator('img').getAttribute('src'),server.base).pathname,'/images/about/faculty/frederick-t-villa.jpg');
-    assert.equal(await faculty.count(),6,'six equally sized Tier 3 cards');
-    assert.equal(await librarian.locator('p').innerText(),'SLSU Gumaca University Librarian');
-    assert.equal(await librarian.locator('img').getAttribute('alt'),'Jhon Kenneth Aguado, SLSU Gumaca University Librarian');
-    assert.equal(new URL(await librarian.locator('img').getAttribute('src'),server.base).pathname,'/images/about/faculty/jhon-kenneth-aguado.jpg');
     assert.equal(await page.locator('.about-researchers>.about-person').count(),3,'researchers retained');
-    assert.equal((await page.locator('main').innerText()).includes('DPM'),false,'old name removed');
-    const tier3=await uniformGrid(faculty,'faculty grid');
-    assert.ok(tier3.columns<=3,'clear faculty hierarchy');
-    if(width<=375)assert.ok(tier3.columns<=2,'mobile faculty 1–2 columns');
-    const [presidentRect]=await rectangles(president),[directorRect]=await rectangles(director),[leadershipRect]=await rectangles(page.locator('.about-leadership'));
-    closeTo(presidentRect.width,leadershipRect.width,'president full width');
-    assert.ok(presidentRect.height>directorRect.height,'president is largest feature');
-    if(width<=768)closeTo(directorRect.width,leadershipRect.width,'mobile director full width');
-    const presidentPortrait=await president.locator('.about-portrait').evaluate(e=>e.getBoundingClientRect().width);
-    const directorPortrait=await director.locator('.about-portrait').evaluate(e=>e.getBoundingClientRect().width);
-    const facultyPortrait=await faculty.first().locator('.about-portrait').evaluate(e=>e.getBoundingClientRect().width);
-    assert.ok(presidentPortrait/facultyPortrait>=1.5&&presidentPortrait/facultyPortrait<=1.8,'president portrait is 1.5–1.8x faculty');
-    assert.ok(presidentPortrait>directorPortrait&&directorPortrait>facultyPortrait,'portrait size hierarchy');
-    const images=await page.locator('.about-portrait img').evaluateAll(es=>es.map(e=>({src:e.getAttribute('src'),alt:e.alt,loading:e.loading,width:Number(e.getAttribute('width')),height:Number(e.getAttribute('height')),objectFit:getComputedStyle(e).objectFit})));
-    for(const image of images){assert.ok(image.alt.length>8,'descriptive portrait alt');assert.equal(image.loading,'lazy');assert.ok(image.width>0&&image.height>0,'explicit portrait dimensions');assert.equal(image.objectFit,'cover');}
-    for(const portrait of await rectangles(page.locator('.about-leadership .about-portrait')))closeTo(portrait.width*1.25,portrait.height,'leadership portrait aspect ratio 4:5');
-    for(const portrait of await rectangles(page.locator('.about-faculty .about-portrait,.about-researchers .about-portrait')))closeTo(portrait.width,portrait.height,'other portrait aspect ratio stays square');
-    await president.scrollIntoViewIfNeeded();await president.locator('img').evaluate(e=>e.decode());
-    await director.scrollIntoViewIfNeeded();await director.locator('img').evaluate(e=>e.decode());
-    await librarian.scrollIntoViewIfNeeded();await librarian.locator('img').evaluate(e=>e.decode());
-    for(const [label,card] of [['president',president],['director',director],['librarian',librarian]]) {
-      assert.ok(await card.locator('img').evaluate(e=>e.currentSrc.endsWith('.webp')),'optimized portrait is selected');
-      if(width===375||width===1440)await card.locator('.about-portrait').screenshot({path:`${out}/${label}-${width}-${theme}.png`});
-    }
-    await faculty.last().scrollIntoViewIfNeeded();
+    assert.equal(await page.locator('.about-faculty,.about-leadership,#officials-title').count(),0,'faculty and campus officials removed');
+    assert.equal(await page.locator('img[src*="/images/about/faculty/"]').count(),0,'no official portraits');
+    const researchers=await uniformGrid(page.locator('.about-researchers>.about-person'),'researcher grid');
     await noOverflow(page,'about');
-    await page.locator('#team').screenshot({path:`${out}/officials-${width}-${theme}.png`});
-    if(width===375||width===1440)await axeCheck(page,['#team'],`officials-${width}-${theme}`);
-    matrix.push({width,theme,paperColumns:papers.columns,facultyColumns:tier3.columns,presidentPortrait,directorPortrait,facultyPortrait,passed:true});
-    await context.close();console.log('PASS home and officials',width,theme);
-  }
-  // A delayed failed image must leave the portrait and card boxes unchanged.
-  for(const [file,name,initials] of [['frederick-t-villa','Frederick T. Villa, DTech','FV'],['jhon-kenneth-aguado','Jhon Kenneth Aguado','JA']]) {
-    const context=await browser.newContext({viewport:{width:375,height:1000},reducedMotion:'reduce'});
-    let failPortrait;
-    const failure=new Promise(resolve=>failPortrait=resolve);
-    await context.route(`**/images/about/faculty/${file}.*`,async route=>{await failure;await route.fulfill({status:404,body:''});});
-    const page=await context.newPage();await page.goto(server.base+'/about',{waitUntil:'domcontentloaded'});
-    const card=page.locator('.about-person').filter({hasText:name});await card.scrollIntoViewIfNeeded();
-    const before=await rectangles(card.locator('.about-portrait'));
-    const cardBefore=await rectangles(card);
-    failPortrait();await card.locator('.person-portrait-fallback').waitFor();
-    assert.equal(await card.locator('.person-portrait-fallback').innerText(),initials,'failed image initials');
-    assert.deepEqual(await rectangles(card.locator('.about-portrait')),before,'failed photo has no layout shift');
-    assert.deepEqual(await rectangles(card),cardBefore,'failed photo keeps card geometry');
-    assert.ok(await card.getByRole('img').getAttribute('aria-label'),'fallback keeps accessible identity');
-    await context.close();
+    await page.locator('#team').screenshot({path:`${out}/team-${width}-${theme}.png`});
+    if(width===375||width===1440)await axeCheck(page,['#team'],`team-${width}-${theme}`);
+    matrix.push({width,theme,paperColumns:papers.columns,researcherColumns:researchers.columns,passed:true});
+    await context.close();console.log('PASS home and about team',width,theme);
   }
   assert.deepEqual(errors,[],'no browser errors');
   fs.writeFileSync(out+'/matrix.json',JSON.stringify(matrix,null,2));
-  console.log('PASS 12 viewport/theme combinations, varied paper data, header state, marquee, exact identities, tier geometry, contrast, lazy portraits and failed-image stability');
+  console.log('PASS 12 viewport/theme combinations: home layout, header state, marquee, contrast, and the About researcher grid with no faculty or campus officials.');
 } finally {await browser?.close();await server.close();}

@@ -25,8 +25,6 @@ Tested the production build of the local QA changes. The public KUTA site was ch
 | Low | Home, FAQ, About, shared footer, Favorites, account forms, and admin | Outdated Google sign-in instructions, an FAQ claiming the archive was empty, a footer saying archive records were still pending, a contact heading with no contact information, and inconsistent labels and singular/plural copy. | Use the current SLSU account flow and archive status, polish labels and copy, and keep the original About anchor working as “Explore.” FAQ years use the archive's year range. |
 | Low | Forgot password | The page fell back to the general site title and indexing instructions. | Give it a password-reset title and the private-page indexing setting. |
 
-The spelling of Felisicimo E. Santiago matches the university’s published listing, even though the underlying filename uses a different spelling. [SLSU Gumaca campus directory](https://www.slsu.edu.ph/slsu-gumaca/)
-
 ## Checklist
 
 | Area | Reviewed |

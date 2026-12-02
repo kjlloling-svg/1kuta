@@ -1,4 +1,4 @@
-import {team, officials} from '@/lib/project-people';
+import {team} from '@/lib/project-people';
 import type { Metadata } from 'next';
 import Link from '@/components/native-link';
 import { PersonPortrait } from '@/components/person-portrait';
@@ -8,30 +8,11 @@ import './photos.css';
 
 export const metadata: Metadata = { title: 'About the Archive' };
 export const dynamic = 'force-dynamic';
-const leadership=[
-  {
-    "name": "Frederick T. Villa, DTech",
-    "role": "SLSU University President",
-    "image": "/images/about/faculty/frederick-t-villa.jpg",
-    "webp": "/images/about/faculty/frederick-t-villa.webp",
-    "imageWidth": 352,
-    "imageHeight": 440,
-    "tier": "president"
-  },
-  {
-    "name": "Imelda A. Tangalin",
-    "role": "SLSU Gumaca Campus Director",
-    "image": "/images/about/faculty/imelda-a-tangalin.jpg",
-    "webp": "/images/about/faculty/imelda-a-tangalin.jpg.webp",
-    "alt": "Imelda A. Tangalin, Campus Director",
-    "tier": "director"
-  }
-] as const;
-type Person = { name: string; role: string; image?: string; webp?: string; alt?: string; imageWidth?: number; imageHeight?: number; tier?: 'president' | 'director' };
+type Person = { name: string; role: string; image?: string; webp?: string; alt?: string; imageWidth?: number; imageHeight?: number };
 function PersonCard({ person, researcher = false }: { person: Person; researcher?: boolean }) {
   const Heading = researcher ? 'h3' : 'h4';
-  const webp = person.webp ?? (person.image && !person.tier ? `${person.image}.webp` : undefined);
-  return <li className={`about-person${person.tier ? ` about-person-${person.tier}` : ''}`}>
+  const webp = person.webp ?? (person.image ? `${person.image}.webp` : undefined);
+  return <li className="about-person">
     <PersonPortrait {...person} webp={webp} alt={person.alt ?? `${person.name}, ${researcher ? 'Researcher' : person.role}`} className="about-portrait" />
     <div className="about-person-copy"><Heading>{person.name}</Heading><p>{person.role}</p></div>
   </li>;
@@ -63,10 +44,6 @@ export default async function About() {
         <p className="about-label">02 / THE PEOPLE</p>
         <h2 id="team-title">Project Researchers</h2>
         <ul className="about-people about-researchers">{team.map(person => <PersonCard key={person.name} person={person} researcher />)}</ul>
-        <h3 className="about-group-title" id="officials-title">Faculty and Campus Officials</h3>
-        <p className="about-note">The roles shown were supplied for this project.</p>
-        <ul className="about-people about-leadership" aria-labelledby="officials-title">{leadership.map(person => <PersonCard key={person.name} person={person} />)}</ul>
-        <ul className="about-people about-faculty">{officials.map(person => <PersonCard key={person.name} person={person} />)}</ul>
       </section>
       <section id="archive-facts" className="about-section" aria-labelledby="facts-title" data-about-section="facts">
         <p className="about-label">03 / ARCHIVE FACTS</p>
