@@ -1,6 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {sessionUser,SESSION_COOKIE} from './lib/school-session.mjs';
-import {limited} from './lib/rate-limit.mjs';
+import {limited,limitedLocally} from './lib/rate-limit.mjs';
 import {clientIp} from './lib/client-ip.mjs';
 const authPaths=new Set(['/api/auth/account','/api/auth/logout','/api/auth/me']);
 export async function proxy(request:NextRequest){
@@ -12,8 +12,12 @@ export async function proxy(request:NextRequest){
  try{
   const user=await sessionUser(request.cookies.get(SESSION_COOKIE)?.value);
   if(!user&&path!=='/login'&&path!=='/register'){
-   // Counters live in Turso/SQLite, so parallel serverless instances share the limit.
-   if(await limited('public-browse:'+clientIp(request),120,60)){
+   // Page views are counted in this server's memory, so a visit needs no database round trip.
+   // API and other requests also use the shared Turso/SQLite counter across serverless instances.
+   const browseKey='public-browse:'+clientIp(request);
+   const page=(request.method==='GET'||request.method==='HEAD')&&!path.startsWith('/api/');
+   const overLocal=limitedLocally(browseKey,120,60);
+   if(page?overLocal:await limited(browseKey,120,60)){
     console.info(JSON.stringify({event:'public_access_denied',timestamp:new Date().toISOString(),ip:clientIp(request),endpoint:path,reason:'rate_limited'}));
     return NextResponse.json({error:'Too many requests. Please wait a minute.',type:'rate_limited'},{status:429,headers:{'Cache-Control':'no-store','Retry-After':'60'}});
    }
@@ -29,4 +33,6 @@ export async function proxy(request:NextRequest){
   const response=NextResponse.next();response.headers.set('Cache-Control','private, no-store');return response;
  }catch{return NextResponse.json({error:'Unable to load the archive. Please try again.'},{status:503,headers:{'Cache-Control':'no-store'}});}
 }
-export const config={matcher:['/:path*']};
+// Hashed build files and public photos, fonts and icons are served straight from the CDN without
+// starting the proxy. Everything else, including dotted page and API paths, still passes through it.
+export const config={matcher:['/((?!_next/static/|_next/image|assets/|images/|fonts/|brand/|favicon\.ico$|icon\.png$|apple-icon\.png$).*)']};

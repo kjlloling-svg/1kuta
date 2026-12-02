@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { env } from '@/lib/local-env';
 import { database, getPaper, publicPaper } from '@/lib/archive';
+import { clearArchiveCache } from '@/lib/archive-cache';
 import { adminMutation, fail, json } from '@/lib/api';
 import { readPaperInput, savePaper } from '@/lib/paper-input';
 import { getCurrentUser } from '@/lib/auth';
@@ -33,6 +34,7 @@ export async function DELETE(request:NextRequest,{params}:C){
     const db=database();
     const file=await db.prepare('SELECT file_key FROM research_papers WHERE id=?').bind(paper.id).first<{file_key:string|null}>();
     await db.batch([db.prepare('DELETE FROM bookmarks WHERE paper_id=?').bind(paper.id),db.prepare('DELETE FROM research_paper_authors WHERE paper_id=?').bind(paper.id),db.prepare('DELETE FROM research_papers WHERE id=?').bind(paper.id)]);
+    clearArchiveCache();
     if(file?.file_key && env.BUCKET)await env.BUCKET.delete(file.file_key);
     return json({deleted:true});
   }catch(e){return fail(e);}

@@ -1,6 +1,7 @@
 import {toAuthorDTO,toPaperDTO,toPublicPaperDTO,type PaperDTO,type AuthorDTO,type PaperAccess} from './archive-dto';
 import { env } from '@/lib/local-env';
 import { programs as catalog, canonicalProgram } from './programs';
+import { cachedRead } from './archive-cache';
 
 export type Paper=PaperDTO;
 export type PaperAuthor=AuthorDTO;
@@ -19,7 +20,8 @@ const term=(s?:string)=>s?.trim().slice(0,100);
 const queryBinds=(query:string,count:number)=>Array<string>(count).fill(`%${query}%`);
 export {normalizeKeywords as keywordsOf} from './keywords.mjs';
 import {normalizeKeywords as keywordsOf} from './keywords.mjs';
-export async function stats() {
+export function stats() { return cachedRead('stats',loadStats); }
+async function loadStats() {
   const result=await database().prepare(`SELECT COUNT(*) AS papers, COUNT(DISTINCT year) AS years,
     MIN(year) AS first_year, MAX(year) AS last_year,
     (SELECT COUNT(DISTINCT pa.author_id) FROM research_paper_authors pa
@@ -80,7 +82,8 @@ export async function suggestPaperSearches(value:string,access:PaperAccess='gues
   }
   return [...suggestions.values()];
 }
-export async function recentPapers(access:PaperAccess='guest'){
+export function recentPapers(access:PaperAccess='guest'){ return cachedRead('recent:'+access,()=>loadRecentPapers(access)); }
+async function loadRecentPapers(access:PaperAccess){
   const rows=await database().prepare(`SELECT ${fieldsFor(access)},${authorNames} ${from} WHERE p.status='verified' ORDER BY p.created_at DESC,p.id DESC LIMIT 3`).all<Paper>();
   return rows.results.map(row=>toPaperDTO(row,access));
 }

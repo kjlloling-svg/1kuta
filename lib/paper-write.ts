@@ -1,4 +1,5 @@
 import {paperInput,type PaperInput} from './record-validation.ts';
+import {clearArchiveCache} from './archive-cache.ts';
 export class DuplicatePaperError extends Error {constructor(){super('A record with this title, year, and program already exists.');}}
 export function slugify(title:string,year:number){return `${title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)}-${year}-${crypto.randomUUID()}`;}
 export async function findDuplicate(db:D1Database,input:PaperInput,exclude=0){
@@ -27,6 +28,7 @@ export async function writePaper(db:D1Database,raw:PaperInput,existingId?:number
   ops.push(db.prepare(`INSERT INTO research_paper_authors (paper_id,author_id,position) SELECT p.id,(SELECT id FROM authors WHERE ${nameMatch} ORDER BY id LIMIT 1),? FROM research_papers p WHERE p.${match}`).bind(...nameValues,index,key));
  });
  const results=await db.batch(ops);
+ clearArchiveCache();
  if(!results[0].meta.changes){if(slug)throw new DuplicatePaperError();throw new Error('Record not found');}
  return existingId||(await db.prepare('SELECT id FROM research_papers WHERE slug=?').bind(slug).first<{id:number}>())!.id;
 }
