@@ -1,7 +1,8 @@
 import {normalizeKeywords} from './keywords.mjs';
-import { ARCHIVE_NAME,ARCHIVE_PUBLISHER } from './site-info.mjs';
+import { ARCHIVE_NAME,ARCHIVE_PUBLISHER,APA_DOCUMENT_TYPE,APA_INSTITUTION,APA_REPOSITORY } from './site-info.mjs';
+import { sentenceCase } from './display-text.ts';
 export type CitationAuthor={name:string;given_name:string|null;family_name:string|null;suffix:string|null};
-export type CitationRecord={title:string;year:number|null;program?:string|null;keywords?:string[];authors:CitationAuthor[]};
+export type CitationRecord={title:string;year:number|null;program?:string|null;keywords?:string[];authors:CitationAuthor[];url?:string|null};
 export type CitationStyle='apa'|'mla'|'chicago'|'harvard'|'ieee'|'vancouver'|'bibtex'|'ris';
 export const citationStyles:[CitationStyle,string][]=[['apa','APA 7th edition'],['mla','MLA 9th edition'],['chicago','Chicago'],['harvard','Harvard'],['ieee','IEEE'],['vancouver','Vancouver'],['bibtex','BibTeX'],['ris','RIS']];
 export type CitationPart={text:string;italic?:boolean};
@@ -40,11 +41,17 @@ export function citationParts(record:CitationRecord,style:CitationStyle,referenc
  if(style==='harvard')return [{text:people?`${people} (${year}) `:''},{text:title,italic:true},{text:`. ${end(descriptor)} ${ARCHIVE_PUBLISHER}${people?'.':`, ${year}.`}`}];
  if(style==='ieee')return [{text:`[${referenceNumber}] `},{text:people?`${people}, `:''},{text:`“${title.replace(/[.\s]+$/,'')},” ${descriptor}, `},{text:ARCHIVE_NAME,italic:true},{text:`, ${year}.`}];
  if(style==='vancouver')return [{text:`${referenceNumber}. ${people?`${end(people)} `:''}${end(title)} ${end(descriptor)} ${ARCHIVE_PUBLISHER}; ${year}.`}];
- return [{text:people?`${end(people)} (${year}). `:''},{text:title.replace(/[.\s]+$/,''),italic:true},{text:` [${descriptor}].${people?'':` (${year}).`} ${ARCHIVE_PUBLISHER}.`}];
+ // APA 7 thesis in an institutional repository:
+ // Author, A. A., & Author, B. B. (Year). Title in sentence case [Undergraduate thesis, Institution]. Repository. URL
+ const apaTitle=sentenceCase(title).replace(/[.\s]+$/,''),apaSource=` [${APA_DOCUMENT_TYPE}, ${APA_INSTITUTION}].`,apaEnd=` ${APA_REPOSITORY}.${record.url?` ${record.url}`:''}`;
+ return people?[{text:`${end(people)} (${year}). `},{text:apaTitle,italic:true},{text:apaSource+apaEnd}]:[{text:apaTitle,italic:true},{text:`${apaSource} (${year}).${apaEnd}`}];
 }
 export function citation(record:CitationRecord,style:CitationStyle,referenceNumber=1){return citationParts(record,style,referenceNumber).map(p=>p.text).join('');}
 export function citationHasUncertainNames(authors:CitationAuthor[]){return authors.some(a=>authorParts(a).uncertain);}
-export function inTextAPA(record:CitationRecord){const families=record.authors.map(a=>authorParts(a).family);return `(${families.length>2?`${families[0]} et al.`:families.join(' & ')||record.title}, ${record.year||'n.d.'})`;}
+// APA 7 in-text citations: one author, two authors joined by & (parenthetical) or "and" (narrative), three or more use et al.
+function apaInTextNames(record:CitationRecord,conjunction:'&'|'and'){const families=record.authors.map(a=>authorParts(a).family);return families.length>2?`${families[0]} et al.`:families.join(` ${conjunction} `)||sentenceCase(clean(record.title));}
+export function inTextAPA(record:CitationRecord){return `(${apaInTextNames(record,'&')}, ${record.year||'n.d.'})`;}
+export function narrativeAPA(record:CitationRecord){return `${apaInTextNames(record,'and')} (${record.year||'n.d.'})`;}
 
 
 

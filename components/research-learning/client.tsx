@@ -1,7 +1,7 @@
 'use client';
 import {useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
 import Link from '@/components/native-link';
-import {copyCitation} from '@/lib/clipboard.mjs';
+import {citationHtml,copyCitation} from '@/lib/clipboard.mjs';
 import {paperParts,searchLessons,type SampleCitation} from './content';
 import {PaperArt} from './paper-art';
 
@@ -12,7 +12,7 @@ function Tabs({id,label,items,selected,onSelect}:{id:string;label:string;items:r
 function Panel({group,id,active,children}:{group:string;id:string;active:boolean;children:ReactNode}){return <div className="learning-panel" role="tabpanel" id={`${group}-panel-${id}`} aria-labelledby={`${group}-tab-${id}`} aria-hidden={!active} inert={!active} tabIndex={active?0:-1} data-active={active}>{children}</div>;}
 export function LearningClient({citations}:{citations:SampleCitation[]}){
  const root=useRef<HTMLDivElement>(null),[part,setPart]=useState(0),[lesson,setLesson]=useState(0),[format,setFormat]=useState(0),[notice,setNotice]=useState(''),[copying,setCopying]=useState(false);
- const copy=async()=>{if(copying)return;setCopying(true);try{const ok=await copyCitation(citations[format].text,undefined,root.current);setNotice(ok?'Sample citation copied.':'Copy is unavailable. Select the sample citation text and copy it manually.');}catch{setNotice('Copy is unavailable. Select the sample citation text and copy it manually.');}finally{setCopying(false);}};
+ const copy=async()=>{if(copying)return;setCopying(true);try{const ok=await copyCitation(citations[format].text,citations[format].id==='bibtex'||citations[format].id==='ris'?undefined:citationHtml(citations[format].segments),root.current);setNotice(ok?'Sample citation copied.':'Copy is unavailable. Select the sample citation text and copy it manually.');}catch{setNotice('Copy is unavailable. Select the sample citation text and copy it manually.');}finally{setCopying(false);}};
  return <div ref={root} className="learning-interactive">
  <div className="learning-block learning-anatomy"><div className="learning-block-heading"><span className="learning-step" aria-hidden="true">01</span><div><h3>Anatomy of a Research Paper</h3><p>Select a part to learn what to look for.</p></div></div>
  <Tabs id="paper-part" label="Parts of a research paper" items={paperParts} selected={part} onSelect={setPart}/>
