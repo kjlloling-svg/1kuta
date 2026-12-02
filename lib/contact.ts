@@ -7,10 +7,10 @@ export function contactEmail() {
 }
 
 export const contactTopics = [
-  {id: 'correction', heading: 'Fix a record', sentence: 'Wrong title, author, year, program, or keyword.', button: 'Email a correction', subject: 'KUTA record correction', body: 'Paper title:\nPaper link:\nWhat is wrong:\nCorrect information:\nYour name and role (author, adviser, student):'},
-  {id: 'add', heading: 'Add research', sentence: 'Authors and advisers can ask to add a verified paper.', button: 'Email about adding research', subject: 'KUTA add research', body: 'Paper title:\nAuthors:\nProgram and year:\nAdviser:\nYour name and role:'},
-  {id: 'account', heading: 'Account and sign-in', sentence: 'Problems signing in with your SLSU email address.', button: 'Email about my account', subject: 'KUTA account help', body: 'Your SLSU email address:\nWhat happened:\nDevice and browser:\n\nDo not include your password or verification code.'},
-  {id: 'feedback', heading: 'Questions and feedback', sentence: 'Anything else about the archive.', button: 'Send feedback', subject: 'KUTA feedback', body: 'Your message:'},
+  {id: 'correction', heading: 'Fix a Record', sentence: 'Wrong title, author, year, program, or keyword.', button: 'Email a correction', subject: 'KUTA record correction', body: 'Paper title:\nPaper link:\nWhat is wrong:\nCorrect information:\nYour name and role (author, adviser, student):'},
+  {id: 'add', heading: 'Add Research', sentence: 'Authors and advisers can ask to add a verified paper.', button: 'Email about adding research', subject: 'KUTA add research', body: 'Paper title:\nAuthors:\nProgram and year:\nAdviser:\nYour name and role:'},
+  {id: 'account', heading: 'Account and Sign-In', sentence: 'Problems signing in with your SLSU email address.', button: 'Email about my account', subject: 'KUTA account help', body: 'Your SLSU email address:\nWhat happened:\nDevice and browser:\n\nDo not include your password or verification code.'},
+  {id: 'feedback', heading: 'Questions and Feedback', sentence: 'Anything else about the archive.', button: 'Send feedback', subject: 'KUTA feedback', body: 'Your message:'},
 ] as const;
 
 export function contactMailto(subject: string, body: string) {

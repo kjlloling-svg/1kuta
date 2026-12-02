@@ -57,7 +57,7 @@ export function ArchiveExplorer({initialFilter,initial,years,authenticated,admin
   <button type="button" className="button button-outline" onClick={clear}>Clear filters</button>
  </form>;
  return <div className="archive-layout">
-  <aside className="filters desktop-filters" aria-label="Archive filters"><h2>Refine results</h2>{fields}</aside>
+  <aside className="filters desktop-filters" aria-label="Archive filters"><h2>Refine Results</h2>{fields}</aside>
   <section className="results" aria-label="Search results">
    <div className="collection-toolbar"><strong role="status">{busy?'Searching…':failed?'Results unavailable':results.total+' '+(results.total===1?'result':'results')}</strong>
     <button type="button" className="button button-outline filter-trigger" onClick={()=>dialog.current?.showModal()} aria-haspopup="dialog"><SlidersHorizontal size={16}/> Filters ({active})</button></div>

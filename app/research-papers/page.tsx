@@ -20,7 +20,7 @@ export default async function Research({searchParams}:{searchParams:Promise<Reco
    data={initial:{papers:records.papers,total:records.total,pages:records.pages},years:years.filter(year=>year.count>0).map(year=>year.year)};
  }catch{console.error('Archive results could not be loaded');}
  return <main id="main" className="page-main collection-page"><div className="wrap">
-  <div className="page-intro"><h1>Research papers</h1><p>Search verified campus research by title, author, or keyword.</p></div>
+  <div className="page-intro"><h1>Research Papers</h1><p>Search verified campus research by title, author, or keyword.</p></div>
   {data?<ArchiveExplorer {...data} initialFilter={filter} authenticated={!!user} admin={user?.role==='admin'}/>:<DataError/>}
  </div></main>;
 }

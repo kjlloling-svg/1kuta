@@ -72,10 +72,10 @@ try{
  sqlite.prepare("UPDATE users SET email=? WHERE id=?").run(email,id);
  assert.equal((await request('/api/auth/me',cookie)).status,200);
  for(const route of ['/','/about','/programs','/research-papers'])assert.equal((await request(route,cookie)).status,200,route);
- assert.match(await(await request('/admin',cookie)).text(),/Administrator access required/);
+ assert.match(await(await request('/admin',cookie)).text(),/Administrator Access Required/);
  assert.equal((await request('/api/papers/1/download',cookie)).status,403);
  for(const route of ['/api/auth/google','/api/auth/login','/api/auth/register','/api/auth/password-reset','/api/admin/setup'])assert.equal((await request(route,cookie,{method:'POST',headers:{cookie,origin:base}})).status,404,route);
- sqlite.prepare("UPDATE users SET role='admin' WHERE id=?").run(id);assert.match(await(await request('/admin',cookie)).text(),/Research dashboard/);
+ sqlite.prepare("UPDATE users SET role='admin' WHERE id=?").run(id);assert.match(await(await request('/admin',cookie)).text(),/Research Dashboard/);
  assert.match(await (await request(detail,cookie)).text(),/Download full paper PDF/);
  assert.equal((await request('/api/admin/records',cookie)).status,200);
  const logout=await request('/api/auth/logout',cookie,{method:'POST',headers:{cookie,origin:base}});assert.equal(logout.status,303);assert.equal((await request('/api/auth/me',cookie)).status,401);

@@ -45,7 +45,7 @@ export function BatchImporter({programs,onImported,onBusy}:{programs:ProgramOpti
  const valid=results.filter(r=>r.outcome==='valid').length,added=results.filter(r=>r.outcome==='added').length,skipped=results.filter(r=>r.outcome==='skipped').length,failed=results.filter(r=>r.outcome==='failed').length;
  function template(){download('kuta-research-template.csv',[IMPORT_COLUMNS.join(','),csvDocument([['Example research title','Ana | Reyes; Ben | Cruz',programs[0]?.slug||'bsba-hrdm',currentResearchYear(),'Replace this example with your abstract.','education, community','pending']]).replace(/^\uFEFF/,'')].join('\r\n'));}
  return <div className="batch-import">
-  <h3>Upload multiple records</h3><p id="batch-help">CSV or XLSX, one worksheet, up to 500 rows and 5 MiB. This imports record details, not PDF attachments. Replace the example row in the template before uploading.</p>
+  <h3>Upload Multiple Records</h3><p id="batch-help">CSV or XLSX, one worksheet, up to 500 rows and 5 MiB. This imports record details, not PDF attachments. Replace the example row in the template before uploading.</p>
   <button type="button" className="button button-outline" onClick={template}>Download CSV template</button>
   <details><summary>Column instructions and valid programs</summary><p>Required: title, authors, program, year. Authors: Given name | Family name | Optional suffix. Separate authors with semicolons. Optional: abstract and comma-separated keywords. Status: pending or verified; blank defaults to pending. Category is always Research Paper. Formulas are rejected.</p><ul>{programs.map(p=><li key={p.id}><code>{p.slug}</code> — {p.name}{p.major?` — ${p.major}`:''}</li>)}</ul></details>
   <label className="batch-file">Choose records file<input type="file" accept=".csv,.xlsx" disabled={busy} aria-describedby="batch-help batch-error" onChange={e=>void choose(e.target.files?.[0])}/></label>
@@ -61,7 +61,7 @@ export function BatchImporter({programs,onImported,onBusy}:{programs:ProgramOpti
    </div>
   </>}
   <dialog className="citation-dialog" ref={dialog} aria-labelledby="import-confirm-title" aria-describedby="import-confirm-description" onClose={()=>confirmButton.current?.focus()}>
-   <h2 id="import-confirm-title">Confirm import</h2><p id="import-confirm-description">Add {valid} research {valid===1?"record":"records"}? {skipped} invalid or duplicate {skipped===1?"row":"rows"} will be skipped. Verified records become visible in the public archive. PDFs are not uploaded.</p><div className="admin-form-actions"><button type="button" className="button button-outline" autoFocus onClick={()=>dialog.current?.close()}>Cancel</button><button type="button" className="button button-primary" onClick={()=>void runImport()}>Confirm import</button></div>
+   <h2 id="import-confirm-title">Confirm Import</h2><p id="import-confirm-description">Add {valid} research {valid===1?"record":"records"}? {skipped} invalid or duplicate {skipped===1?"row":"rows"} will be skipped. Verified records become visible in the public archive. PDFs are not uploaded.</p><div className="admin-form-actions"><button type="button" className="button button-outline" autoFocus onClick={()=>dialog.current?.close()}>Cancel</button><button type="button" className="button button-primary" onClick={()=>void runImport()}>Confirm import</button></div>
   </dialog>
  </div>;
 }

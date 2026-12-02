@@ -50,27 +50,27 @@ export default async function About() {
       <AboutNavigation />
       <section className="about-intro" aria-labelledby="about-title" data-about-section="intro">
         <p className="about-label">ABOUT KUTA</p>
-        <h1 id="about-title">KUTA helps people find and preserve research from SLSU Gumaca.</h1>
+        <h1 id="about-title">KUTA Helps People Find and Preserve Research from SLSU Gumaca.</h1>
         <p>A student-developed archive that brings campus research together in one searchable place.</p>
       </section>
       <section id="story" className="about-section" aria-labelledby="story-title" data-about-section="story">
         <p className="about-label">01 / OUR STORY</p>
-        <h2 id="story-title">Research worth keeping. Easier to find.</h2>
+        <h2 id="story-title">Research Worth Keeping. Easier to Find.</h2>
         <p>Campus research is easier to use when people can find it. KUTA was created to organize research records by year, academic program, author, and keyword.</p>
         <p>Our aim is to help students and faculty discover earlier work and build on it. This is a student research project, rather than an officially launched university service.</p>
       </section>
       <section id="team" className="about-section" aria-labelledby="team-title" data-about-section="team">
         <p className="about-label">02 / THE PEOPLE</p>
-        <h2 id="team-title">Project researchers</h2>
+        <h2 id="team-title">Project Researchers</h2>
         <ul className="about-people about-researchers">{team.map(person => <PersonCard key={person.name} person={person} researcher />)}</ul>
-        <h3 className="about-group-title" id="officials-title">Faculty and campus officials</h3>
+        <h3 className="about-group-title" id="officials-title">Faculty and Campus Officials</h3>
         <p className="about-note">The roles shown were supplied for this project.</p>
         <ul className="about-people about-leadership" aria-labelledby="officials-title">{leadership.map(person => <PersonCard key={person.name} person={person} />)}</ul>
         <ul className="about-people about-faculty">{officials.map(person => <PersonCard key={person.name} person={person} />)}</ul>
       </section>
       <section id="archive-facts" className="about-section" aria-labelledby="facts-title" data-about-section="facts">
         <p className="about-label">03 / ARCHIVE FACTS</p>
-        <h2 id="facts-title">The collection at a glance.</h2>
+        <h2 id="facts-title">The Collection at a Glance.</h2>
         {counts && counts.papers > 0 ? <>
           <dl className="about-facts">
             <div><dt>Verified papers</dt><dd>{counts.papers.toLocaleString('en-US')}</dd></div>
@@ -82,12 +82,12 @@ export default async function About() {
       </section>
       <section id="values" className="about-section" aria-labelledby="values-title" data-about-section="values">
         <p className="about-label">04 / OUR VALUES</p>
-        <h2 id="values-title">What guides this project.</h2>
+        <h2 id="values-title">What Guides This Project.</h2>
         <ol className="about-values">{values.map(([title,description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
       </section>
       <section id="explore" className="about-section about-contact" aria-labelledby="explore-title" data-about-section="explore">
         <p className="about-label">05 / EXPLORE</p>
-        <h2 id="explore-title">Explore the research.</h2>
+        <h2 id="explore-title">Explore the Research.</h2>
         <p>Find papers by title, author, program, keyword, or year.</p>
         <div className="about-actions"><Link className="about-primary" href="/research-papers">Browse the archive <span aria-hidden="true">↗</span></Link><Link className="about-secondary" href="/faq">Read the FAQ</Link></div>
       </section>

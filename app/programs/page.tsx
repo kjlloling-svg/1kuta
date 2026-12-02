@@ -20,7 +20,7 @@ export default async function Programs() {
       <div className="wrap">
         <div className="programs-intro">
           <p className="eyebrow">ACADEMIC PATHWAYS</p>
-          <h1>Programs in the archive</h1>
+          <h1>Programs in the Archive</h1>
           <p>Research is organized by program and, where applicable, its major. Select a program to explore its records.</p>
         </div>
         <div className="programs-showcase-grid">

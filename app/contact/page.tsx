@@ -29,7 +29,7 @@ export default function Contact() {
     <CopyContactAddress email={email}/>
     <p className="contact-webmail-note">The email buttons open your mail app. Choose “Write in Gmail” to compose in your browser instead; Gmail sign-in may be required. Review your message and press Send there. You can also copy the address into any email service.</p>
     <p className="contact-before">Most sign-in questions are answered in the <Link href="/faq">FAQ</Link>.</p>
-    <section className="contact-maintainers" aria-labelledby="maintainers-title"><h2 id="maintainers-title">Who maintains KUTA</h2><ul>{maintainers.map(person => <li key={person.name}><h3>{person.name}</h3><p>{person.role}</p></li>)}</ul></section>
+    <section className="contact-maintainers" aria-labelledby="maintainers-title"><h2 id="maintainers-title">Who Maintains KUTA</h2><ul>{maintainers.map(person => <li key={person.name}><h3>{person.name}</h3><p>{person.role}</p></li>)}</ul></section>
     <p className="contact-safety"><ShieldCheck size={22} aria-hidden="true"/><span>KUTA will never ask for your password or verification code by email.</span></p>
   </div></main>;
 }

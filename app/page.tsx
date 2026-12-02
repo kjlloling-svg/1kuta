@@ -31,7 +31,7 @@ export default function Home() {
    <div className="hero-fort-photo" aria-hidden="true"/>
    <div className="reference-hero-copy">
     <p className="hero-eyebrow">SLSU GUMACA · RESEARCH ARCHIVE</p>
-    <h1 id="kuta-title"><span className="sr-only">Knowledge &amp; Universal Technology Archive. </span>Every SLSU Gumaca study, <em>one search away.</em></h1>
+    <h1 id="kuta-title"><span className="sr-only">Knowledge &amp; Universal Technology Archive. </span>Every SLSU Gumaca Study, <em>One Search Away.</em></h1>
     <HomeSearch/>
     <nav className="hero-programs" aria-label="Research by program">
      {programs.map(program=>(
@@ -50,9 +50,9 @@ export default function Home() {
   </div>
  </section>
  <ResearchLearning/>
- <section className="section how-it-works" aria-labelledby="how-title"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">A SIMPLE PATH TO DISCOVERY</p><h2 id="how-title">How it works</h2></div></div><ol className="how-steps"><li><span aria-hidden="true">01</span><h3>Search</h3><p>Find research by title, author, program, or keyword.</p></li><li><span aria-hidden="true">02</span><h3>Read the abstract</h3><p>Sign in to read available research abstracts.</p></li><li><span aria-hidden="true">03</span><h3>Cite</h3><p>Sign in to access the citation tools on a paper.</p></li></ol></div></section>
- <section className="section recent-section" aria-labelledby="recent-research"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">LATEST IN THE COLLECTION</p><h2 id="recent-research" tabIndex={-1}>Recently archived research</h2><p>Records are shown here after their metadata has been verified and added.</p></div></div><RecentRecords/></div></section>
- <section className="purpose-band"><div className="wrap purpose-inner"><div><p className="eyebrow">ABOUT THE PROJECT</p><h2>A home for campus research, past and future.</h2></div><p>This digital archive is designed to make SLSU Gumaca research easier to organize, find, and reference. It is a student research project; publication of institutional records requires verification and authorization.</p><Link className="button button-light" href="/about">About the archive</Link></div></section></main>;
+ <section className="section how-it-works" aria-labelledby="how-title"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">A SIMPLE PATH TO DISCOVERY</p><h2 id="how-title">How It Works</h2></div></div><ol className="how-steps"><li><span aria-hidden="true">01</span><h3>Search</h3><p>Find research by title, author, program, or keyword.</p></li><li><span aria-hidden="true">02</span><h3>Read the Abstract</h3><p>Sign in to read available research abstracts.</p></li><li><span aria-hidden="true">03</span><h3>Cite</h3><p>Sign in to access the citation tools on a paper.</p></li></ol></div></section>
+ <section className="section recent-section" aria-labelledby="recent-research"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">LATEST IN THE COLLECTION</p><h2 id="recent-research" tabIndex={-1}>Recently Archived Research</h2><p>Records are shown here after their metadata has been verified and added.</p></div></div><RecentRecords/></div></section>
+ <section className="purpose-band"><div className="wrap purpose-inner"><div><p className="eyebrow">ABOUT THE PROJECT</p><h2>A Home for Campus Research, Past and Future.</h2></div><p>This digital archive is designed to make SLSU Gumaca research easier to organize, find, and reference. It is a student research project; publication of institutional records requires verification and authorization.</p><Link className="button button-light" href="/about">About the archive</Link></div></section></main>;
 }
 
 
