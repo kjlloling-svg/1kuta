@@ -32,7 +32,6 @@ export default function Home() {
    <div className="reference-hero-copy">
     <p className="hero-eyebrow">SLSU GUMACA · RESEARCH ARCHIVE</p>
     <h1 id="kuta-title"><span className="sr-only">Knowledge &amp; Universal Technology Archive. </span>Every SLSU Gumaca study, <em>one search away.</em></h1>
-    <p className="hero-description">Find campus research by title, author, program, or keyword.</p>
     <HomeSearch/>
     <nav className="hero-programs" aria-label="Research by program">
      {programs.map(program=>(

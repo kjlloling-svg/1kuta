@@ -16,7 +16,6 @@ html body .reference-hero h1{font-size:var(--type-display);max-width:20ch;font-w
 .reference-hero .hero-eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#805900,#f5c451)}
 .hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .reference-hero h1 em{font-family:"KUTA Fraunces Italic",Georgia,serif;color:light-dark(#006b40,#72e29b)}
-.reference-hero .hero-description{font-size:17px;line-height:1.45;max-width:52ch;margin:10px 0 16px;color:light-dark(#435f4e,#b5ccbe)}
 .hero-programs{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:8px}
 .hero-programs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .hero-programs a span{display:inline-flex;align-items:center;gap:5px;height:36px;padding-inline:8px;border-radius:999px;font-size:13px;line-height:1;font-weight:600;background:light-dark(rgb(0 107 64 / .05),rgb(242 250 245 / .06));border:1px solid light-dark(rgb(0 107 64 / .22),rgb(242 250 245 / .14));color:light-dark(#183626,#f2faf5)}
