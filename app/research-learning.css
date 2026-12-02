@@ -65,6 +65,8 @@
 .learning-static>div{margin-block:24px}
 @media(max-width:800px){.learning-pair{grid-template-columns:1fr}.learning-cite{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:540px){.learning-block,.learning-static{padding:24px 16px}.learning-anatomy-layout{grid-template-columns:1fr;gap:24px}.learning-paper{width:190px}.learning-results{gap:12px}.learning-results p{min-height:104px}.learning-footer{padding:16px}.learning-tabs{gap:6px}.learning-tabs button{padding-inline:10px}.learning-notice{min-height:88px}}
+/* Phones: paper parts stack down the left edge with the paper drawing beside them; wider screens keep the wrapped row. */
+@media(max-width:540px){.learning-anatomy{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}.learning-anatomy>.learning-block-heading{grid-column:1/-1}.learning-anatomy>.learning-tabs{grid-column:1;flex-direction:column;flex-wrap:nowrap;align-items:stretch;align-self:center;margin-bottom:0}.learning-anatomy>.learning-anatomy-layout{display:contents}.learning-anatomy .learning-paper{grid-column:2;width:100%;max-width:190px}.learning-anatomy .learning-panel-stack{grid-column:1/-1;margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.learning-pointer{display:none}}
 @media(forced-colors:active){.learning-surface [data-kind],.learning-paper-part{color:CanvasText}.learning-region{fill:Canvas;stroke:CanvasText}.learning-paper-part[data-current=true]{color:Highlight}.learning-tabs button[aria-selected=true]{outline:2px solid Highlight}.learning-pointer{display:none}}
 @media print{.learning-pointer,.learning-scan{display:none}.learning-tabs{display:none}.learning-panel[aria-hidden=true]{display:none}}
