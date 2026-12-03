@@ -2,6 +2,8 @@ import type {Metadata} from 'next';
 import {programs,isCatalogProgram} from '@/lib/programs';
 import {database} from '@/lib/archive';
 import {ProgramCard,type ProgramCardData} from '@/components/program-card';
+import {ArchiveFlow} from '@/components/archive-flow';
+import {KutaLogo} from '@/components/kuta-logo';
 import './programs.css';
 export const metadata:Metadata={title:'Academic Programs'};
 async function catalog():Promise<ProgramCardData[]>{
@@ -24,9 +26,13 @@ export default async function Programs() {
           <h1>Programs in the Archive</h1>
           <p>Research is organized by program and, where applicable, its major. Select a program to explore its records.</p>
         </div>
-        <div className="programs-showcase-grid">
+        {/* The flow layout is drawn for the four catalog programs; any other count uses the plain grid. */}
+        {records.length===4?<figure className="archive-flow">
+          <ArchiveFlow description="Four academic programs contribute research to the KUTA archive." center={<KutaLogo className="archive-flow-logo" priority alt="KUTA archive"/>}
+            items={records.map(program=>({id:program.slug,content:<ProgramCard program={program}/>}))}/>
+        </figure>:<div className="programs-showcase-grid">
           {records.map(program => <ProgramCard key={program.slug} program={program}/>)}
-        </div>
+        </div>}
       </div>
     </main>
   );

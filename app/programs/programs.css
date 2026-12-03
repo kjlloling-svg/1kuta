@@ -62,3 +62,225 @@
 @keyframes program-wave {to {transform:translateX(-80px)}}
 @keyframes program-gear {to {transform:rotate(360deg)}}
 @keyframes program-piston {from {transform:translateY(-5px)} to {transform:translateY(6px)}}
+
+/* Programs flow map (from the KUTA Programs design): cards wired to the archive hub. */
+.vcf {
+  --wire: var(--line-light);
+  --pulse: var(--pulse-light);
+  --glow: var(--glow-light);
+  --nw: var(--node);
+  --nh: var(--node);
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  height: 360px;
+}
+:root[data-theme="dark"] .vcf {
+  --wire: var(--line-dark); --pulse: var(--pulse-dark); --glow: var(--glow-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vcf {
+    --wire: var(--line-dark); --pulse: var(--pulse-dark); --glow: var(--glow-dark);
+  }
+}
+.vcf-node, .vcf-hub {
+  position: absolute; z-index: 1; box-sizing: border-box;
+  display: grid; place-items: center; transform: translate(-50%, -50%);
+}
+.vcf-node {
+  left: var(--bank); top: var(--cross); width: var(--nw); height: var(--nh);
+  background: var(--surface, Canvas); color: var(--ink, CanvasText);
+  border: 1px solid var(--wire); border-radius: 12px;
+}
+.vcf-node > img {max-width: 100%; max-height: 100%; object-fit: contain}
+.vcf-hub {left: 50%; top: 50%; width: var(--hub); height: var(--hub)}
+.vcf-hub::before {
+  content: ""; position: absolute; inset: -34%; border-radius: 50%;
+  background: radial-gradient(ellipse, var(--glow) 18%, transparent 72%);
+  opacity: calc(var(--intensity) * (.35 + .65 * var(--arrival, 0)));
+}
+.vcf-center {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%;
+  box-sizing: border-box; border-radius: var(--radius);
+  background: var(--surface, Canvas); border: 1px solid var(--wire);
+}
+.vcf-wire {
+  position: absolute; overflow: visible; pointer-events: none; transform-origin: right bottom;
+}
+.vcf-wide {
+  right: calc(50% - var(--bank-sign) * var(--hub) / 2);
+  bottom: calc(50% - var(--cross-sign) * var(--port));
+  width: max(.01px, calc(var(--bank-gap) - var(--hub) / 2 - var(--nw) / 2));
+  height: max(.01px, calc(var(--cross-gap) - var(--port)));
+  transform: scale(calc(-1 * var(--bank-sign)), calc(-1 * var(--cross-sign)));
+}
+.vcf-narrow {
+  display: none;
+  bottom: calc(50% - var(--bank-sign) * var(--hub) / 2);
+  right: calc(50% - var(--cross-sign) * var(--port));
+  height: max(.01px, calc(var(--bank-gap) - var(--hub) / 2 - var(--nh) / 2));
+  width: max(.01px, calc(var(--cross-gap) - var(--port)));
+  transform: scale(calc(-1 * var(--cross-sign)), calc(-1 * var(--bank-sign)));
+}
+.vcf-line {stroke: var(--wire)}
+.vcf-pulse {stroke: var(--pulse); stroke-dashoffset: var(--dash-offset, 0); visibility: var(--pulse-visible, hidden)}
+.vcf-halo {filter: blur(var(--blur)); opacity: .42}
+@container (max-width: 600px) {
+  .vcf-wide {display: none}
+  .vcf-narrow {display: block}
+  .vcf-node {left: var(--cross); top: var(--bank)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .vcf .vcf-pulse {visibility: hidden}
+  .vcf-hub::before {opacity: calc(var(--intensity) * .35)}
+}
+.archive-flow {container-type: inline-size; margin: clamp(20px, 3vw, 40px) 0}
+.archive-flow-map {
+  --hub-edge: calc(var(--hub) * .468375); --corridor: clamp(195px, 26%, 320px); --row-gap: 22px;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--corridor) minmax(0, 1fr);
+  grid-template-rows: repeat(2, 1fr); row-gap: var(--row-gap); height: auto;
+}
+.archive-flow-map .vcf-route {display: contents}
+.archive-flow-map .vcf-node {
+  position: relative; inset: auto; transform: none; width: auto; height: auto;
+  place-items: stretch; min-width: 0; border: 0; padding: 0; background: transparent;
+}
+.archive-flow-map .vcf-route:nth-child(1) .vcf-node {grid-area: 1 / 1}
+.archive-flow-map .vcf-route:nth-child(2) .vcf-node {grid-area: 2 / 1}
+.archive-flow-map .vcf-route:nth-child(3) .vcf-node {grid-area: 1 / 3}
+.archive-flow-map .vcf-route:nth-child(4) .vcf-node {grid-area: 2 / 3}
+.archive-flow-map .vcf-wide {
+  display: block; right: calc(50% - var(--bank-sign) * var(--hub-edge)); width: calc(var(--corridor) / 2 - var(--hub-edge));
+  height: calc(25% + var(--row-gap) / 4 - var(--port));
+}
+.archive-flow-map .vcf-narrow {display: none}
+.archive-flow-map .vcf-center {
+  background: var(--kuta-logo-canvas); border-color: color-mix(in srgb, var(--wire) 65%, transparent);
+  box-shadow: 0 6px 26px #102d1912;
+}
+.archive-flow-map .vcf-center::before {
+  content: ''; position: absolute; inset: -8px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--wire) 28%, transparent); border-radius: inherit;
+}
+.archive-flow-map .archive-flow-logo {--kuta-logo-height: calc(var(--hub) * .65)}
+.archive-flow-map .program-art * {animation-play-state: var(--art-play-state, paused)}
+html body :is(.archive-flow-map,.programs-showcase-grid) .program-showcase-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) 36%;
+  grid-template-rows: 1fr auto; align-content: stretch; isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--program-text) 31%, var(--surface));
+  border-radius: 17px; color: var(--ink); text-decoration: none; overflow: hidden;
+  background: var(--surface); box-shadow: 0 5px 16px #0c24100b;
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-showcase-card:is(:hover, :focus-visible) {
+  outline: 2px solid var(--program-text); outline-offset: 2px;
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-art-stage {
+  grid-area: 1 / 2; display: grid; place-items: center; padding: 0; overflow: hidden;
+  color: var(--program-text); border: 0;
+  background: radial-gradient(ellipse at 65% 40%, var(--program-tint), transparent 87%);
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-art-stage > svg {width: 100%; height: auto; overflow: visible}
+:is(.archive-flow-map,.programs-showcase-grid) .program-card-copy {
+  grid-area: 1 / 1; padding: clamp(14px, 1.45vw, 22px) 0 clamp(12px, 1.2vw, 18px) clamp(14px, 1.45vw, 22px);
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-card-copy h2 {
+  margin: 10px 0 5px; color: var(--ink); overflow-wrap: break-word;
+  font: 570 clamp(1.2rem, 1.8vw, 1.6rem)/1.12 var(--font-display, Georgia), Georgia, serif;
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-badge {
+  width: fit-content; display: inline-flex; gap: 5px; align-items: center;
+  font: 700 .77rem/1.2 var(--font-inter, system-ui), sans-serif;
+  letter-spacing: .055em; color: var(--ink); background: var(--program-tint);
+  border: 0; padding: 4px 8px; border-radius: 6px;
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-degree, :is(.archive-flow-map,.programs-showcase-grid) .program-learn, :is(.archive-flow-map,.programs-showcase-grid) .program-card-footer {
+  font-family: var(--font-inter, system-ui), sans-serif; line-height: 1.4;
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-degree {margin: 0; font-size: .87rem; color: var(--ink)}
+:is(.archive-flow-map,.programs-showcase-grid) .program-learn {margin: 8px 0 0; font-size: .82rem; color: var(--muted)}
+:is(.archive-flow-map,.programs-showcase-grid) .program-card-footer {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; flex-wrap: wrap; padding: 10px clamp(14px, 1.45vw, 22px);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+}
+:is(.archive-flow-map,.programs-showcase-grid) .program-count {font-size: .79rem; color: var(--muted)}
+:is(.archive-flow-map,.programs-showcase-grid) .program-explore {
+  display: inline-flex; gap: 4px; align-items: center; color: var(--ink); font-size: .85rem; font-weight: 650;
+}
+@container (max-width: 790px) {
+  .archive-flow-map {
+    --corridor: 182px; --col-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr var(--corridor) 1fr;
+    gap: 0 var(--col-gap);
+  }
+  .archive-flow-map .vcf-route, .archive-flow-map .vcf-hub {--hub: 104px; --hub-edge: calc(var(--hub) * .468375)}
+  .archive-flow-map .vcf-route:nth-child(2) .vcf-node {grid-area: 1 / 2}
+  .archive-flow-map .vcf-route:nth-child(3) .vcf-node {grid-area: 3 / 1}
+  .archive-flow-map .vcf-route:nth-child(4) .vcf-node {grid-area: 3 / 2}
+  .archive-flow-map .vcf-wide {display: none}
+  .archive-flow-map .vcf-narrow {
+    display: block; width: calc(25% + var(--col-gap) / 4 - var(--port));
+    bottom: calc(50% - var(--bank-sign) * var(--hub-edge)); height: calc(var(--corridor) / 2 - var(--hub-edge));
+  }
+}
+@container (max-width: 530px) {
+  html body :is(.archive-flow-map,.programs-showcase-grid) .program-showcase-card {grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto}
+  :is(.archive-flow-map,.programs-showcase-grid) .program-art-stage {grid-area: 1 / 1; background: var(--program-tint)}
+  :is(.archive-flow-map,.programs-showcase-grid) .program-art-stage > svg {height: 82px; width: 100%}
+  :is(.archive-flow-map,.programs-showcase-grid) .program-card-copy {grid-area: 2 / 1; padding: 12px 10px}
+  :is(.archive-flow-map,.programs-showcase-grid) .program-card-copy h2 {font-size: 1.12rem; line-height: 1.16; margin-block: 8px 5px}
+  :is(.archive-flow-map,.programs-showcase-grid) .program-card-footer {padding: 8px 10px; justify-content: start; gap: 4px 10px}
+}
+/* Revision: entrance, hover and artwork motion. Everything starts visible; motion is added only when allowed. */
+.vcf-route.is-active .vcf-line{stroke:var(--pulse);stroke-width:2.4px;transition:stroke .25s ease}
+.archive-flow-map .vcf-node{transition:translate .35s cubic-bezier(.22,1,.36,1)}
+.archive-flow-map .vcf-route.is-active .vcf-node{translate:0 -4px}
+html body :is(.archive-flow-map,.programs-showcase-grid) .program-showcase-card{transition:box-shadow .3s ease,border-color .3s ease}
+:is(.archive-flow-map,.programs-showcase-grid) .program-showcase-card:hover{box-shadow:0 14px 34px color-mix(in srgb,var(--program-text) 22%,transparent);border-color:color-mix(in srgb,var(--program-text) 55%,var(--surface))}
+.archive-flow-map .program-art-stage>svg{transition:scale .45s cubic-bezier(.22,1,.36,1)}
+.archive-flow-map .vcf-route.is-active .program-art-stage>svg{scale:1.06}
+.archive-flow-map .vcf-hub{transition:scale .3s ease}
+.archive-flow-map:has(.vcf-route.is-active) .vcf-hub{scale:1.04}
+.archive-flow-map .vcf-center::after{content:'';position:absolute;inset:-8px;border-radius:inherit;border:2px solid var(--glow);opacity:calc(var(--arrival,0) * .9);scale:calc(1 + var(--arrival,0) * .1);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .programs-intro>*{animation:programs-rise .7s cubic-bezier(.22,1,.36,1) both}
+ .programs-intro>:nth-child(2){animation-delay:.08s}
+ .programs-intro>:nth-child(3){animation-delay:.16s}
+ /* Before the map is seen: hub small, wires undrawn, cards set back toward the outside. */
+ .archive-flow-map:not([data-entered]) .vcf-hub{opacity:0;scale:.6}
+ .archive-flow-map:not([data-entered]) .vcf-line{stroke-dashoffset:1}
+ .archive-flow-map:not([data-entered]) .vcf-node{opacity:0;filter:blur(6px);transform:translate(calc(var(--bank-sign) * 48px),0)}
+ .archive-flow-map .vcf-line{stroke-dasharray:1 1;transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1) calc(.35s + var(--order) * .08s),stroke .25s ease}
+ .archive-flow-map .vcf-hub{transition:opacity .5s ease,scale .6s cubic-bezier(.34,1.56,.64,1)}
+ .archive-flow-map .vcf-node{transition:opacity .6s ease calc(.75s + var(--order) * .12s),filter .6s ease calc(.75s + var(--order) * .12s),transform .8s cubic-bezier(.22,1,.36,1) calc(.75s + var(--order) * .12s),translate .35s cubic-bezier(.22,1,.36,1)}
+ .archive-flow-map[data-entered] .vcf-center{animation:programs-hub-bloom 1.1s ease-out .2s 1 both}
+ @container (max-width:790px){.archive-flow-map:not([data-entered]) .vcf-node{transform:translate(0,calc(var(--bank-sign) * 40px))}}
+ /* Artwork details that were still. */
+ .program-art .math-symbol{transform-box:fill-box;transform-origin:center;animation:program-float 4.9s ease-in-out infinite}
+ .program-art .timeline-dot{transform-box:fill-box;transform-origin:center;animation:program-dot 2s ease-in-out infinite;fill:currentColor}
+ .program-art .compass-sweep{transform-box:fill-box;transform-origin:18.75% 90.9%;animation:program-sweep 2.4s ease-in-out infinite alternate}
+ .program-art .geometry-orbit{animation:program-orbit 5s linear infinite}
+ .program-art .pythagoras{transform-box:fill-box;transform-origin:center;animation:program-tilt 3.2s ease-in-out infinite alternate}
+ .program-art .badge-swing{transform-box:fill-box;transform-origin:7% 0;animation:program-swing 2.2s ease-in-out infinite alternate}
+ .program-art .map-pins{animation:program-hop 1.4s ease-in-out infinite alternate}
+ .program-art .data-pulse,.program-art .board-led{animation:program-blink 1.2s steps(2,jump-none) infinite}
+ .program-art .code-caret{animation:program-blink 1s steps(2,jump-none) infinite}
+ .program-art .book-page{transform-box:fill-box;transform-origin:0 50%;animation:program-page 3s ease-in-out infinite alternate}
+ .program-art .paper-stack{animation:program-hop 2.2s ease-in-out infinite alternate}
+ .program-art .art-trace{stroke-dasharray:420;animation:program-trace 3.4s linear infinite}
+ .program-art .art-spark{transform-box:fill-box;transform-origin:center;animation:program-twinkle 2.4s ease-in-out infinite}
+}
+@keyframes programs-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes programs-hub-bloom{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--glow) 55%,transparent)}100%{box-shadow:0 0 0 34px transparent}}
+@keyframes program-float{0%,100%{transform:translateY(2px);opacity:.35}50%{transform:translateY(-6px);opacity:.95}}
+@keyframes program-dot{0%,100%{transform:scale(.8);opacity:.45}40%{transform:scale(1.35);opacity:1}}
+@keyframes program-sweep{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+@keyframes program-orbit{0%{transform:translate(0,0)}25%{transform:translate(5px,3px)}50%{transform:translate(0,6px)}75%{transform:translate(-5px,3px)}100%{transform:translate(0,0)}}
+@keyframes program-tilt{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes program-swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes program-hop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes program-blink{0%{opacity:1}50%{opacity:.15}}
+@keyframes program-page{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes program-trace{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@keyframes program-twinkle{0%,100%{transform:scale(.7);opacity:.25}50%{transform:scale(1.3);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.vcf-route.is-active .vcf-node,.archive-flow-map .vcf-route.is-active .program-art-stage>svg,.archive-flow-map:has(.vcf-route.is-active) .vcf-hub{translate:none;scale:none}}
