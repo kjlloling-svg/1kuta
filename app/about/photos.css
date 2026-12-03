@@ -47,3 +47,14 @@ html:has(.about-page) { scroll-behavior: auto; }
 }
 @media (max-width: 374px) { .about-researchers { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html:has(.about-page) { scroll-behavior: auto; } }
+/* Project researchers use the React Bits ProfileCard (components/researcher-profile-card.tsx). */
+.about-researchers .about-researcher-card { padding: 0; border: 0; background: none; display: flex; justify-content: center; align-items: flex-start; }
+.about-researchers .researcher-profile-card { width: 100%; max-width: 340px; }
+/* The site-wide image cap (max-width:100%) would stop the portrait's parallax overscan and show the backdrop at the edge. */
+.about-researchers .researcher-profile-card .profile-card__photo { max-width: none; }
+.about-researchers .researcher-profile-card { text-align: left; }
+/* Phones: one card per row, at the card's natural size. */
+@media (max-width: 620px) { .about-researchers { grid-template-columns: 1fr; gap: 20px; } }
+/* Keep the card's own white name and role over the photo; the About page's person text styles would recolor them. */
+.about-researchers .about-person .profile-card__name { color: #ffffff; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
+.about-researchers .about-person .profile-card__title { color: rgba(255, 255, 255, 0.78); font-size: 14px; line-height: 1.45; margin: 4px 0 0; }

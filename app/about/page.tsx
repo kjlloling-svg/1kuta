@@ -1,22 +1,13 @@
 import {team} from '@/lib/project-people';
 import type { Metadata } from 'next';
 import Link from '@/components/native-link';
-import { PersonPortrait } from '@/components/person-portrait';
+import { ResearcherProfileCard } from '@/components/researcher-profile-card';
 import { stats } from '@/lib/archive';
 import { AboutNavigation } from './about-navigation';
 import './photos.css';
 
 export const metadata: Metadata = { title: 'About the Archive' };
 export const dynamic = 'force-dynamic';
-type Person = { name: string; role: string; image?: string; webp?: string; alt?: string; imageWidth?: number; imageHeight?: number };
-function PersonCard({ person, researcher = false }: { person: Person; researcher?: boolean }) {
-  const Heading = researcher ? 'h3' : 'h4';
-  const webp = person.webp ?? (person.image ? `${person.image}.webp` : undefined);
-  return <li className="about-person">
-    <PersonPortrait {...person} webp={webp} alt={person.alt ?? `${person.name}, ${researcher ? 'Researcher' : person.role}`} className="about-portrait" />
-    <div className="about-person-copy"><Heading>{person.name}</Heading><p>{person.role}</p></div>
-  </li>;
-}
 const values = [
   ['Preservation', 'Keep research records organized for future discovery.'],
   ['Accuracy', 'Check research details before marking a record as verified.'],
@@ -43,7 +34,7 @@ export default async function About() {
       <section id="team" className="about-section" aria-labelledby="team-title" data-about-section="team">
         <p className="about-label">02 / THE PEOPLE</p>
         <h2 id="team-title">Project Researchers</h2>
-        <ul className="about-people about-researchers">{team.map(person => <PersonCard key={person.name} person={person} researcher />)}</ul>
+        <ul className="about-people about-researchers">{team.map(person => <li key={person.name} className="about-person about-researcher-card"><ResearcherProfileCard name={person.name} title="Researcher & Developer" image={person.image.endsWith('.webp') ? person.image : `${person.image}.webp`} /></li>)}</ul>
       </section>
       <section id="archive-facts" className="about-section" aria-labelledby="facts-title" data-about-section="facts">
         <p className="about-label">03 / ARCHIVE FACTS</p>
