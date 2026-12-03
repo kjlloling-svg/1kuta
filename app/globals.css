@@ -652,3 +652,6 @@ html.theme-ready .theme-rays{transition:transform .45s cubic-bezier(.7,0,.2,1),o
 html.theme-ready .theme-crescent{transition:transform .55s cubic-bezier(.7,0,.2,1)}
 html.theme-ready[data-theme="dark"] .theme-icon{transform:rotate(-375deg) scale(1.08)}
 @media (prefers-reduced-motion:reduce){html.theme-ready :is(.theme-knob,.theme-icon,.theme-rays,.theme-crescent){transition:none}}
+/* Mobile header: three-bar menu button on the left; phones show only the KUTA name. */
+@media(max-width:1279px){html body .header-inner .mobile-navigation{order:-1;margin:0}html body .header-inner .menu-trigger{width:44px;min-width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:0}}
+@media(max-width:767px){html body .header-inner .brand-text small{display:none}}
