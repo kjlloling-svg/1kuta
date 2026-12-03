@@ -655,3 +655,9 @@ html.theme-ready[data-theme="dark"] .theme-icon{transform:rotate(-375deg) scale(
 /* Mobile header: three-bar menu button on the left; phones show only the KUTA name. */
 @media(max-width:1279px){html body .header-inner .mobile-navigation{order:-1;margin:0}html body .header-inner .menu-trigger{width:44px;min-width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:0}}
 @media(max-width:767px){html body .header-inner .brand-text small{display:none}}
+/* Page-bottom gradual blur (components/page-gradual-blur.tsx). It sits under the header, menus and dialogs (z-index 40). */
+/* Keyboard focus and in-page jumps stop above the blurred band, so a focused element is never under it. */
+html{scroll-padding-bottom:clamp(3rem,7vh,6rem)}
+@media(prefers-reduced-motion:reduce){.page-gradual-blur,.page-gradual-blur *{transition:none!important}}
+/* Without backdrop blur, only the theme-colored gradient (the last layer) remains. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.page-gradual-blur>div:not(:last-child){display:none}}
