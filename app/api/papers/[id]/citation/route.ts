@@ -11,7 +11,7 @@ export async function GET(request:NextRequest,{params}:{params:Promise<{id:strin
  try{
   const user=await getCurrentUser();if(!user)return authRequired(request);
   const paper=await getPaper((await params).id,user.role);if(!paper)return json({error:'Record not found'},404);
-  // Papers younger than five years cannot be cited, whatever the format.
+  // Papers more than five years old cannot be cited, whatever the format.
   if(!isCitable(paper.year))return json({error:HONOR_MESSAGE,type:'citation_unavailable'},403);
   const style=request.nextUrl.searchParams.get('style')||'apa';if(!citationStyles.some(([key])=>key===style))return json({error:'Choose an available citation format'},400);
   const reference=Number(request.nextUrl.searchParams.get('number')||1);if(!Number.isInteger(reference)||reference<1||reference>9999)return json({error:'Reference number must be between 1 and 9999'},400);
