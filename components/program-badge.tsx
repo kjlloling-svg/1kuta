@@ -1,7 +1,7 @@
-import {BriefcaseBusiness, Calculator, Cpu, Globe, GraduationCap, HeartPulse, Monitor, Wrench} from 'lucide-react';
+import {BriefcaseBusiness, Calculator, Globe, GraduationCap, Monitor} from 'lucide-react';
 import {programFor} from '@/lib/programs';
 
-const icons={BriefcaseBusiness, Calculator, Cpu, Globe, HeartPulse, Monitor, Wrench};
+const icons={BriefcaseBusiness, Calculator, Globe, Monitor};
 export function ProgramBadge({slug,label}:{slug:string;label?:string}){
  const program=programFor(slug);
  const Icon=program?icons[program.icon]:GraduationCap;

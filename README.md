@@ -10,7 +10,7 @@ The dashboard now contains only title, authors, program, year, department, categ
 
 Public pages and metadata APIs allow anonymous browsing. Abstracts and citation APIs require Google sign-in. Signed-in public accounts can read abstracts and cite in all formats. They receive no file information or private full text from paper APIs. Full-text/PDF endpoints return 403 for non-admins, and uploaded PDFs are kept outside public static files. Administrators can view PDFs inline or download them, including pending/demo records.
 
-The program group is **BS Nursing / Diploma in Midwifery** (`bs-nursing-midwifery`). Old `bs-nursing` and `diploma-midwifery` filter URLs still resolve to the merged group. The catalog has five programs.
+The catalog has four programs: BSBA – HRDM, BSIT – Computer Technology, BSEd – Social Studies and BSEd – Mathematics. BS Nursing / Diploma in Midwifery, DIT – Computer Technology and DIT – Mechanical Technology are retired: their filter links (including the old `bs-nursing` and `diploma-midwifery` ones) open the archive with the program filter cleared, and any database rows for them are hidden rather than deleted.
 
 Stop a running server with Ctrl+C before updating a database from an older code version. Then run:
 

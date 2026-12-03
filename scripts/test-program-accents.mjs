@@ -5,13 +5,13 @@ import {themeTestServer} from './theme-test-server.mjs';
 const require=createRequire(import.meta.url),{chromium}=require('C:/Users/KurtJohn/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const out='verification/program-showcase';fs.mkdirSync(out,{recursive:true});
 const server=await themeTestServer(),{sqlite}=await import('./local-database.mjs');let browser;
-const diplomas=['dit-computer-technology','dit-mechanical-technology'];
+const synced=['bsit-computer-technology','bsed-mathematics'],retired=['bs-nursing-midwifery','bs-nursing','diploma-midwifery','dit-computer-technology','dit-mechanical-technology'];
 // Legacy rows must not prevent the catalog from adding the new programs.
-for(const slug of diplomas)sqlite.prepare('DELETE FROM programs WHERE slug=?').run(slug);
+for(const slug of synced)sqlite.prepare('DELETE FROM programs WHERE slug=?').run(slug);
 for(const slug of ['legacy-one','legacy-two'])sqlite.prepare('INSERT INTO programs(slug,name) VALUES(?,?)').run(slug,slug);
 const response=await fetch(server.base+'/api/programs');assert.equal(response.status,200);const catalog=(await response.json()).programs;
-for(const slug of diplomas)assert.ok(catalog.some(p=>p.slug===slug),'new program synchronized despite existing row count');
-await fetch(server.base+'/api/programs');for(const slug of diplomas)assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM programs WHERE slug=?').get(slug).n,1,'idempotent catalog insertion');
+for(const slug of synced)assert.ok(catalog.some(p=>p.slug===slug),'program synchronized despite existing row count');assert.equal(catalog.length,4,'four programs');assert.equal(catalog.some(p=>retired.includes(p.slug)),false,'retired programs hidden');
+await fetch(server.base+'/api/programs');for(const slug of synced)assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM programs WHERE slug=?').get(slug).n,1,'idempotent catalog insertion');
 const luminance=hex=>{if(hex.length===4)hex='#'+[...hex.slice(1)].map(x=>x+x).join('');const values=hex.match(/[a-f\d]{2}/gi).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*values[0]+.7152*values[1]+.0722*values[2];};
 const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
 const matrix=[],errors=[];
@@ -43,7 +43,7 @@ try{
   assert.ok(seam<.1,'last-frame copy aligns with first-frame original');
   await p.mouse.move(0,0);await track.locator('a').first().evaluate(e=>e.blur());
   const showcase=await track.locator('ul').first().locator('li').evaluateAll(es=>es.map(e=>({text:getComputedStyle(e).getPropertyValue('--dept-text').trim(),surface:getComputedStyle(e).getPropertyValue('--surface').trim(),pulse:getComputedStyle(e.querySelector('span')).animationName,glow:getComputedStyle(e.querySelector('span')).filter,height:e.getBoundingClientRect().height})));
-  assert.equal(new Set(showcase.map(t=>t.text)).size,7,'seven distinct showcase accents');
+  assert.equal(new Set(showcase.map(t=>t.text)).size,4,'four distinct showcase accents');
   for(const t of showcase){assert.ok(contrast(t.text,t.surface)>=4.5,'showcase text contrast');assert.equal(t.pulse,'department-pulse');assert.ok(t.glow.includes('drop-shadow'));assert.equal(t.height,44);}
   await p.locator('.program-marquee').screenshot({path:`${out}/moving-${width}-${theme}.png`});
   await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await track.evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await track.locator('ul[aria-hidden]').isVisible(),false);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'static marquee wraps');
@@ -51,9 +51,9 @@ try{
   assert.ok(await track.locator('li span').first().evaluate(e=>getComputedStyle(e).filter.includes('drop-shadow')),'static glow');
   assert.equal(await p.locator('.marquee-window').evaluate(e=>getComputedStyle(e).maskImage),'none','static text has no fade');
   if(width===375||width===1440)await p.locator('.program-marquee').screenshot({path:`${out}/static-${width}-${theme}.png`});
-  await p.goto(server.base+'/programs',{waitUntil:'load'});assert.equal(await p.locator('.directory-card').count(),7);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'directory overflow');
+  await p.goto(server.base+'/programs',{waitUntil:'load'});assert.equal(await p.locator('.directory-card').count(),4);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'directory overflow');
   if(width===1440){await p.locator('.program-directory').screenshot({path:`${out}/programs-${theme}.png`});await p.addScriptTag({path:'node_modules/.design-audit-tools/node_modules/axe-core/axe.min.js'});const axeResult=await p.evaluate(()=>axe.run(document.querySelector('.program-directory'),{runOnly:{type:'rule',values:['color-contrast','link-name']}}));assert.deepEqual(axeResult.violations.map(v=>v.id),[],'rendered contrast');}
-  await p.goto(server.base+'/research-papers?program=dit-mechanical-technology',{waitUntil:'load'});await p.waitForFunction(()=>document.querySelector('#program option[value="dit-mechanical-technology"]'));assert.equal(await p.locator('#program').inputValue(),'dit-mechanical-technology');assert.equal(await p.locator('.filters').evaluate(e=>getComputedStyle(e).getPropertyValue('--dept-text').trim()),showcase[2].text);await p.getByRole('heading',{name:'No Papers Match These Filters',exact:true}).waitFor();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'filter overflow');
+  await p.goto(server.base+'/research-papers?program=dit-mechanical-technology',{waitUntil:'load'});assert.equal(new URL(p.url()).searchParams.has('program'),false,'retired link cleared');await p.goto(server.base+'/research-papers?program=bsit-computer-technology',{waitUntil:'load'});await p.waitForFunction(()=>document.querySelector('#program option[value="bsit-computer-technology"]'));assert.equal(await p.locator('#program').inputValue(),'bsit-computer-technology');assert.equal(await p.locator('.filters').evaluate(e=>getComputedStyle(e).getPropertyValue('--dept-text').trim()),showcase[1].text);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'filter overflow');
   matrix.push({width,theme,passed:true});await c.close();console.log('PASS',width,theme);
  }
  const noJs=await browser.newContext({javaScriptEnabled:false,reducedMotion:'no-preference'});const noJsPage=await noJs.newPage();await noJsPage.goto(server.base);assert.equal(await noJsPage.locator('.marquee-track').evaluate(e=>getComputedStyle(e).animationName),'program-flow','runs with JavaScript disabled');await noJs.close(); assert.deepEqual(errors,[]);fs.writeFileSync(out+'/matrix.json',JSON.stringify(matrix,null,2));console.log('PASS catalog sync, seven programs, automatic motion without interaction restart, seamless boundary, reduced motion, static glow, responsive layout, contrast and filters');

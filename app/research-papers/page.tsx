@@ -1,4 +1,6 @@
 import type {Metadata} from 'next';
+import {redirect} from 'next/navigation';
+import {isRetiredProgram} from '@/lib/programs';
 import {getCurrentUser} from '@/lib/auth';
 import {archiveFilter} from '@/lib/archive-filter';
 import {searchPapers} from '@/lib/archive';
@@ -10,6 +12,8 @@ export const metadata:Metadata={title:'Research Papers'};
 export default async function Research({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const user=await getCurrentUser(),params=new URLSearchParams();
  for(const [key,value] of Object.entries(await searchParams))if(typeof value==='string')params.set(key,value);
+ // Bookmarks to a retired program open the archive with that filter cleared.
+ if(isRetiredProgram(params.get('program')||'')){params.delete('program');params.delete('page');const rest=params.toString();redirect('/research-papers'+(rest?'?'+rest:''));}
  const filter=archiveFilter(params);
  let data;
  try{

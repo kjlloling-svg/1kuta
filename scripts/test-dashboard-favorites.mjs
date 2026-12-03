@@ -8,9 +8,9 @@ const {sqlite,localDatabase}=await import('./local-database.mjs');const {migrate
 const {newSession,SESSION_COOKIE,digest}=await import('./fixture-session.mjs');
 const users={};for(const role of ['admin','public','other']){const id=randomUUID();sqlite.prepare("INSERT INTO users(id,email,name,google_sub,password_hash,password_salt,role,created_at) VALUES(?,?,?,?,?,?,?,0)").run(id,role+'@slsu.edu.ph',role+' Reader',id,'','',role==='admin'?'admin':'public');users[role]={id,token:await newSession(id)};}
 const {programs:catalog}=await import('../lib/programs.ts');for(const p of catalog)sqlite.prepare('INSERT OR IGNORE INTO programs(slug,name,major) VALUES(?,?,?)').run(p.slug,p.name,p.major);
-const programs=sqlite.prepare('SELECT * FROM programs ORDER BY id').all();const nursing=programs.find(p=>p.slug==='bs-nursing-midwifery'),math=programs.find(p=>p.slug==='bsed-mathematics');
+const programs=sqlite.prepare('SELECT * FROM programs ORDER BY id').all();const bsit=programs.find(p=>p.slug==='bsit-computer-technology'),math=programs.find(p=>p.slug==='bsed-mathematics');
 const author=Number(sqlite.prepare("INSERT INTO authors(name,given_name,family_name) VALUES('Maria Santos','Maria','Santos')").run().lastInsertRowid);
-const insert=(slug,title,status,program=nursing.id,year=2025)=>{const id=Number(sqlite.prepare('INSERT INTO research_papers(slug,title,status,program_id,year,keywords,created_at) VALUES(?,?,?,?,?,?,?)').run(slug,title,status,program,year,'["diabetes","100%_literal"]',new Date().toISOString()).lastInsertRowid);sqlite.prepare('INSERT INTO research_paper_authors(paper_id,author_id,position) VALUES(?,?,0)').run(id,author);return id;};
+const insert=(slug,title,status,program=bsit.id,year=2025)=>{const id=Number(sqlite.prepare('INSERT INTO research_papers(slug,title,status,program_id,year,keywords,created_at) VALUES(?,?,?,?,?,?,?)').run(slug,title,status,program,year,'["diabetes","100%_literal"]',new Date().toISOString()).lastInsertRowid);sqlite.prepare('INSERT INTO research_paper_authors(paper_id,author_id,position) VALUES(?,?,0)').run(id,author);return id;};
 const pending=insert('pending-diabetes','Diabetes Review','pending'),verified=insert('verified-health','Verified Health Study','verified'),demo=insert('demo-only','Demo Only','demo'),second=insert('verified-math','Mathematics Study','verified',math.id,2024);
 for(let i=0;i<23;i++)insert('queue-'+i,'Queue '+i,'pending',math.id,2024);
 sqlite.exec('PRAGMA foreign_keys=OFF');const orphan=insert('uncategorized','Uncategorized fixture','pending',99999);sqlite.exec('PRAGMA foreign_keys=ON');
@@ -23,12 +23,12 @@ try{
  let ready=false;for(let i=0;i<120;i++){try{if((await request('/login')).status===200){ready=true;break;}}catch{}await delay(250);}assert.ok(ready,'Test server did not start');
  for(const role of ['','public'])assert.equal((await request('/api/admin/records',role)).status,role?403:401);
  let r=await data('/api/admin/records');assert.equal(r.total,25);assert.equal(r.papers.length,20);assert.equal(r.statuses.all,28);assert.equal(r.statuses.verified,2);
- for(const q of [' DIABETES REVIEW ','sAnToS','100%_literal','Nursing','2025'])assert.ok((await data('/api/admin/records?q='+encodeURIComponent(q))).total>0,q);
+ for(const q of [' DIABETES REVIEW ','sAnToS','100%_literal','Industrial Technology','2025'])assert.ok((await data('/api/admin/records?q='+encodeURIComponent(q))).total>0,q);
  assert.equal((await data('/api/admin/records?q='+encodeURIComponent("' OR 1=1 --"))).total,0);
- assert.equal((await data('/api/admin/records?q=diabetes&program=bs-nursing-midwifery&status=pending')).total,1);
+ assert.equal((await data('/api/admin/records?q=diabetes&program=bsit-computer-technology&status=pending')).total,1);
  assert.equal((await data('/api/admin/records?program=uncategorized')).papers[0].id,orphan);
  assert.equal((await data('/api/admin/records?page=2')).papers.length,5);
- const body={title:'Diabetes reviewed',authors:[{given:'Maria',family:'Santos'}],program_id:nursing.id,year:2025,category:'Research Paper',keywords:['diabetes'],status:'verified',abstract:'Private test abstract'};
+ const body={title:'Diabetes reviewed',authors:[{given:'Maria',family:'Santos'}],program_id:bsit.id,year:2025,category:'Research Paper',keywords:['diabetes'],status:'verified',abstract:'Private test abstract'};
  assert.equal((await request('/api/papers/'+pending,'public','PUT',body)).status,403);
  assert.equal((await request('/api/papers/'+pending,'admin','PUT',body)).status,200);
  assert.equal((await data('/api/admin/records')).statuses.verified,3);
@@ -59,7 +59,7 @@ try{
    for(const width of [375,768,1920])for(const theme of ['light','dark']){
     for(const role of ['admin','public']){
      const c=await browser.newContext({viewport:{width,height:1000},colorScheme:theme,reducedMotion:'reduce'});await c.addCookies([{name:SESSION_COOKIE,value:users[role].token,url:base}]);await c.addInitScript(()=>{window.testCLS=0;new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.testCLS+=e.value;}).observe({type:'layout-shift',buffered:true});});const p=await c.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
-     const path=role==='admin'?'/admin?status=pending&program=bs-nursing-midwifery&q=diabetes':'/profile';await p.goto(base+path,{waitUntil:'domcontentloaded'});
+     const path=role==='admin'?'/admin?status=pending&program=bsit-computer-technology&q=diabetes':'/profile';await p.goto(base+path,{waitUntil:'domcontentloaded'});
      if(role==='admin'){await p.getByText('1 matching record',{exact:true}).waitFor();await p.reload({waitUntil:'domcontentloaded'});await p.getByText('1 matching record',{exact:true}).waitFor();assert.equal(await p.locator('#review-search').inputValue(),'diabetes');assert.equal(await p.getByRole('button',{name:'Add to favorites',exact:true}).count(),0);}
      else{await p.getByRole('button',{name:'Remove from favorites',exact:true}).waitFor();}
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${browserName} ${width} ${theme} ${role} overflow`);assert.equal(await p.locator('html').getAttribute('data-theme'),theme);assert.deepEqual(errors,[]);

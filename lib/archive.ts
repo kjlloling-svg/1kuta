@@ -1,6 +1,6 @@
 import {toAuthorDTO,toPaperDTO,toPublicPaperDTO,type PaperDTO,type AuthorDTO,type PaperAccess} from './archive-dto';
 import { env } from '@/lib/local-env';
-import { programs as catalog, canonicalProgram } from './programs';
+import { programs as catalog, canonicalProgram, isCatalogProgram } from './programs';
 import { cachedRead } from './archive-cache';
 
 export type Paper=PaperDTO;
@@ -108,7 +108,7 @@ export async function getProtectedSections(id:string){
 export async function allPrograms(){
   await ensurePrograms();
   const rows=await database().prepare('SELECT id,slug,name,major,description FROM programs ORDER BY id').all<{id:number;slug:string;name:string;major:string|null;description:string|null}>();
-  return rows.results.map(row=>({id:Number(row.id),slug:String(row.slug),name:String(row.name),major:row.major==null?null:String(row.major),description:row.description==null?null:String(row.description)})).sort((a,b)=>catalog.findIndex(p=>p.slug===a.slug)-catalog.findIndex(p=>p.slug===b.slug));
+  return rows.results.map(row=>({id:Number(row.id),slug:String(row.slug),name:String(row.name),major:row.major==null?null:String(row.major),description:row.description==null?null:String(row.description)})).filter(program=>isCatalogProgram(program.slug)).sort((a,b)=>catalog.findIndex(p=>p.slug===a.slug)-catalog.findIndex(p=>p.slug===b.slug));
 }
 export async function ensurePrograms(){
   const db=database();
