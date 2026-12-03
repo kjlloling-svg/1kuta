@@ -73,11 +73,10 @@ html body .reference-footer .footer-bottom{display:flex;align-items:center;justi
   html body .reference-hero .hero-search{flex-wrap:nowrap;padding:8px;gap:8px}
   html body .reference-hero .hero-search input{font-size:var(--type-body);width:auto}
   html body .kuta-welcome.reference-hero .hero-search button{width:auto;font-size:var(--type-body);padding-inline:14px}
-  .hero-archive-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;padding-top:20px}
+  .hero-archive-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;padding-top:20px}
   html body .reference-hero-art{gap:10px}
   .hero-archive-frame{padding:3px 12px}
   .hero-archive-frame::before,.hero-archive-frame::after{width:16px;height:16px}
-  .hero-archive-stats:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
   .reference-hero-art figcaption{font-size:var(--type-small)}
   html body .reference-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .footer-intro{grid-column:1/-1}
