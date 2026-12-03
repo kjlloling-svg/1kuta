@@ -216,6 +216,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .director-card p{margin:0}
 .cite-section{border-top:1px solid var(--line);padding-top:30px;margin-top:35px}
 .cite-section>p{color:var(--muted);margin:0 0 19px}
+.honor-section .honor-note{margin:0;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--brand,var(--ink));border-radius:var(--radius);background:var(--soft);color:var(--ink);font-size:var(--type-body);line-height:1.6}
 .citation-dialog{width:min(620px,calc(100% - 28px));max-height:min(90vh,820px);overflow:auto;padding:30px;border:1px solid var(--line);border-radius:13px;color:var(--ink);box-shadow:none;background:var(--surface)}
 .citation-dialog::backdrop{background:var(--surface)}
 .dialog-head{display:flex;justify-content:space-between;align-items:start;gap:20px}
