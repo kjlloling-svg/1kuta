@@ -1,5 +1,7 @@
 import {paperInput,type PaperInput} from './record-validation.ts';
 import {clearArchiveCache} from './archive-cache.ts';
+import {groupKeywordEntries,normalizeKeywords} from './keywords.mjs';
+import {IncompletePaperError,isPublishing,missingForVerified} from './paper-requirements.ts';
 export class DuplicatePaperError extends Error {constructor(){super('A record with this title, year, and program already exists.');}}
 export function slugify(title:string,year:number){return `${title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)}-${year}-${crypto.randomUUID()}`;}
 export async function findDuplicate(db:D1Database,input:PaperInput,exclude=0){
@@ -8,7 +10,13 @@ export async function findDuplicate(db:D1Database,input:PaperInput,exclude=0){
 export async function writePaper(db:D1Database,raw:PaperInput,existingId?:number){
  const input=paperInput.parse(raw),now=new Date().toISOString();
  if(!await db.prepare('SELECT id FROM programs WHERE id=?').bind(input.program_id).first())throw new Error('Select a valid program');
- const existing=existingId?await db.prepare('SELECT title,year,program_id FROM research_papers WHERE id=?').bind(existingId).first<{title:string;year:number;program_id:number}>():null;
+ const existing=existingId?await db.prepare('SELECT title,year,program_id,status,keywords FROM research_papers WHERE id=?').bind(existingId).first<{title:string;year:number;program_id:number;status:string;keywords:string|null}>():null;
+ if(existingId&&!existing)throw new Error('Record not found');
+ // Verified records must be complete when they are first published or promoted from pending.
+ if(isPublishing(input.status,existing?.status)){const missing=missingForVerified(input);if(missing.length)throw new IncompletePaperError(missing);}
+ // Keywords hold at most two meaningful words; entries already stored on this record stay as they are.
+ input.keywords=groupKeywordEntries(input.keywords,normalizeKeywords(existing?.keywords));
+ if(input.keywords.length>30)throw new Error('Keywords: use 30 or fewer entries');
  // Historical duplicates remain editable when their identity is unchanged.
  const identityChanged=!existing||existing.title.trim().toLowerCase()!==input.title.toLowerCase()||existing.year!==input.year||existing.program_id!==input.program_id;
  if(identityChanged&&await findDuplicate(db,input,existingId))throw new DuplicatePaperError();

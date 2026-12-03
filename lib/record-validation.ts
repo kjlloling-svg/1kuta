@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {normalizeKeywords} from './keywords.mjs';
+import {isPublishing,missingForVerified,requirementLabel} from './paper-requirements.ts';
 
 export const FIRST_RESEARCH_YEAR=2009;
 export const currentResearchYear=()=>Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Manila'}).format(new Date()));
@@ -42,7 +43,10 @@ export function importInput(row:ImportRow,programs:ProgramOption[]):PaperInput{
  const matches=programs.filter(p=>[p.slug,`${p.name}${p.major?` — ${p.major}`:''}`].some(s=>s.toLowerCase()===name));
  if(matches.length!==1)throw new Error('Program: use a program code from the template instructions.');
  if(!/^\d{4}$/.test((v.year||'').trim()))throw new Error('Year: enter a four-digit year.');
- return paperInput.parse({title:v.title||'',authors:parseAuthors(v.authors||''),program_id:matches[0].id,year:Number(v.year),abstract:v.abstract||'',keywords:v.keywords||'',status:(v.status||'pending').trim().toLowerCase()});
+ const input=paperInput.parse({title:v.title||'',authors:parseAuthors(v.authors||''),program_id:matches[0].id,year:Number(v.year),abstract:v.abstract||'',keywords:v.keywords||'',status:(v.status||'pending').trim().toLowerCase()});
+ const missing=isPublishing(input.status)?missingForVerified(input):[];
+ if(missing.length)throw new Error(`Complete the required details before publishing as verified: ${missing.map(requirementLabel).join(', ')}. Add them or set the status to pending.`);
+ return input;
 }
 export function csvCell(value:unknown){const text=String(value??'');const safe=/^[\s\uFEFF]*[=+@-]/.test(text)?`'${text}`:text;return `"${safe.replace(/"/g,'""')}"`;}
 export function csvDocument(rows:unknown[][]){return '\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');}

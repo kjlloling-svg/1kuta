@@ -23,6 +23,7 @@
     "test:ui": "node --experimental-strip-types scripts/test-ui.mjs",
     "test:layout": "node --experimental-strip-types scripts/test-layout.mjs",
     "test:access": "node --experimental-strip-types scripts/test-theme-access.mjs",
+    "test:publish": "node --experimental-strip-types scripts/test-paper-publish.mjs",
     "test:auth:http": "node scripts/test-institutional-http.mjs",
     "admin:grant": "node scripts/admin-grant.mjs",
     "build:logos": "node scripts/build-logos.mjs"
